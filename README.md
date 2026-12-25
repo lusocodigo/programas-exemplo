@@ -30,8 +30,19 @@ python -m pip install lusocodigo
 ### Compilar e Jogar em Ambiente 2D Real (`Super Mário Luso 2D`)
 
 ```powershell
+# Windows
 lusocodigo compilar jogos/super_mario_luso/super_mario_luso_2d.luso arquitetura x86_64 formato executavel_windows saida super_mario_luso_2d.exe
 .\super_mario_luso_2d.exe
+```
+
+```bash
+# Linux (X11)
+lusocodigo compilar jogos/super_mario_luso/super_mario_luso_2d.luso arquitetura x86_64 formato executavel_linux saida super_mario_luso_2d
+chmod +x super_mario_luso_2d && ./super_mario_luso_2d
+
+# macOS (AppKit / CoreGraphics)
+lusocodigo compilar jogos/super_mario_luso/super_mario_luso_2d.luso arquitetura x86_64 formato executavel_macos saida super_mario_luso_2d
+chmod +x super_mario_luso_2d && ./super_mario_luso_2d
 ```
 
 ### Verificar sintaxe e tipos de um ficheiro `.luso`

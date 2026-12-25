@@ -6,12 +6,32 @@ Jogo de plataformas inspirado no clássico *Mundo 1-1*, escrito **100% em LusoC�
 
 ## Como Compilar e Jogar em Ambiente 2D Real (`super_mario_luso_2d.luso`)
 
-Um único ficheiro `.luso` compila diretamente para um executável nativo Windows (`.exe`) com janela gráfica 2D (`320 × 192` a escala `3×` = `960 × 576`), fundo com paralaxe, sprites coloridos e teclado em tempo real:
+Um único ficheiro `.luso` compila diretamente para executável nativo sem Python e sem bibliotecas externas:
+
+### Windows (`x86_64` — GDI32 / User32)
 
 ```powershell
 lusocodigo compilar jogos/super_mario_luso/super_mario_luso_2d.luso arquitetura x86_64 formato executavel_windows saida super_mario_luso_2d.exe
 .\super_mario_luso_2d.exe
 ```
+
+### Linux (`x86_64` — X11 direto via chamadas ao sistema)
+
+```bash
+lusocodigo compilar jogos/super_mario_luso/super_mario_luso_2d.luso arquitetura x86_64 formato executavel_linux saida super_mario_luso_2d
+chmod +x super_mario_luso_2d
+./super_mario_luso_2d
+```
+
+### macOS (`x86_64` — Mach-O com AppKit / CoreGraphics)
+
+```bash
+lusocodigo compilar jogos/super_mario_luso/super_mario_luso_2d.luso arquitetura x86_64 formato executavel_macos saida super_mario_luso_2d
+chmod +x super_mario_luso_2d
+./super_mario_luso_2d
+```
+
+> **Nota de compatibilidade:** A versão Windows foi testada em execução gráfica real; os empacotadores Linux (`ELF64` X11) e macOS (`Mach-O` AppKit/CoreGraphics) foram validados estruturalmente e beneficiam de teste em máquina Linux/macOS real.
 
 ### Controlos na Janela 2D
 
