@@ -141,7 +141,7 @@ função criar_bolas_fogo devolve lista[BolaFogo]:
         i = i + 1
     devolver bs
 
-função iniciar_nivel(Jogo j, inteiro_64 num_nivel) devolve vazio:
+função iniciar_nivel(Jogo j, inteiro_64 num_nivel, booleano manter_poder) devolve vazio:
     DefinicaoNivel def = carregar_nivel(num_nivel)
     j.ecra = 1
     j.nivel_atual = def.numero
@@ -167,8 +167,32 @@ função iniciar_nivel(Jogo j, inteiro_64 num_nivel) devolve vazio:
     inteiro_64 vidas_act = j.jogador.vidas
     se vidas_act menor_ou_igual 0:
         vidas_act = 3
-    j.jogador = Jogador(32, 9 * 16 + 2, 0, 0, 1, falso, 0, 0, falso, falso, falso, falso, falso, 0, 0, falso, 0, verdadeiro, falso, 4, 0, 0, vidas_act, j.jogador.moedas, j.jogador.pontos, falso, falso, falso)
+    booleano grande_act = falso
+    inteiro_64 poder_act = 0
+    se manter_poder:
+        grande_act = j.jogador.grande
+        poder_act = j.jogador.poder
+    inteiro_64 y_ini = 9 * 16 + 2
+    se grande_act:
+        y_ini = 9 * 16 - 6
+    booleano salto_ant = j.jogador.salto_anterior
+    j.jogador = Jogador(32, y_ini, 0, 0, 1, grande_act, poder_act, 0, falso, falso, falso, falso, falso, 0, 0, falso, 0, verdadeiro, salto_ant, 4, 0, 0, vidas_act, j.jogador.moedas, j.jogador.pontos, falso, falso, falso)
     tocar_efeito(j, 523, 659, 784)
+
+função reiniciar_jogo_completo(Jogo j) devolve vazio:
+    j.nivel_desbloqueado = 1
+    j.nivel_selecionado = 1
+    j.nivel_atual = 1
+    j.jogador.vidas = 3
+    j.jogador.moedas = 0
+    j.jogador.pontos = 0
+    j.jogador.grande = falso
+    j.jogador.poder = 0
+    j.jogador.fim_jogo = falso
+    j.jogador.vitoria = falso
+    j.jogador.segurando_casco = falso
+    iniciar_nivel(j, 1, falso)
+    j.jogador.salto_anterior = verdadeiro
 
 função criar_jogo devolve Jogo:
     DefinicaoNivel def1 = carregar_nivel(1)

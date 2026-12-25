@@ -64,7 +64,7 @@ função principal devolve inteiro_64:
                 jogo.nivel_selecionado = jogo.nivel_selecionado + 1
                 tocar_efeito(jogo, 659, 0, 0)
             se conf_novo:
-                iniciar_nivel(jogo, jogo.nivel_selecionado)
+                iniciar_nivel(jogo, jogo.nivel_selecionado, verdadeiro)
                 jogo.jogador.salto_anterior = verdadeiro
 
             atualizar_audio(jogo)
@@ -76,12 +76,15 @@ função principal devolve inteiro_64:
             jogo.confirmar_anterior = confirmar
 
             se tecla_premida(82):
-                iniciar_nivel(jogo, jogo.nivel_atual)
+                iniciar_nivel(jogo, jogo.nivel_atual, falso)
 
             se jogo.jogador.vitoria ou jogo.jogador.fim_jogo:
                 jogo.tempo_vitoria = jogo.tempo_vitoria + 1
                 se jogo.tempo_vitoria maior_que 110 ou (confirmar e jogo.tempo_vitoria maior_que 30):
-                    jogo.ecra = 0
+                    se jogo.jogador.fim_jogo:
+                        reiniciar_jogo_completo(jogo)
+                    se_não:
+                        jogo.ecra = 0
             se_não:
                 booleano correr = tecla_premida(49) ou tecla_premida(188)
                 booleano disparar = tecla_premida(50) ou tecla_premida(190)

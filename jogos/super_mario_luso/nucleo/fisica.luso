@@ -174,13 +174,9 @@ função aplicar_dano(Jogo j, booleano queda_abismo) devolve vazio:
     j.jogador.vidas = j.jogador.vidas - 1
     tocar_efeito(j, 260, 196, 130)
     se j.jogador.vidas maior_que 0:
-        j.jogador.x = 32
-        j.jogador.y = 9 * 16 + 2
-        j.jogador.vx = 0
-        j.jogador.vy = 0
-        j.jogador.no_chao = verdadeiro
-        j.jogador.coyote = 4
+        iniciar_nivel(j, j.nivel_atual, falso)
         j.jogador.invencivel = 45
+        tocar_efeito(j, 260, 196, 130)
     se_não:
         j.jogador.fim_jogo = verdadeiro
         j.indice_fanfarra = 0
