@@ -20,14 +20,14 @@ importar "graficos/cenario.luso"
 importar "graficos/interface.luso"
 
 função principal devolve inteiro_64:
-    ponteiro jan = janela_criar("Super Mário Luso 2D (LusoCódigo Puro)", 960, 576, 1)
+    ponteiro jan = sistema_criar_janela("Super Mário Luso 2D (LusoCódigo Puro)", 960, 576, 1)
     se jan igual 0:
         devolver 1
 
     Jogo jogo = criar_jogo()
 
-    enquanto janela_ativa(jan):
-        booleano tecla_esc = tecla_premida(27)
+    enquanto sistema_janela_ativa(jan):
+        booleano tecla_esc = sistema_tecla_premida(27)
         booleano esc_nova = tecla_esc e não jogo.esc_anterior
         jogo.esc_anterior = tecla_esc
 
@@ -37,17 +37,17 @@ função principal devolve inteiro_64:
             se_não:
                 quebrar
 
-        booleano tecla_m = tecla_premida(77)
+        booleano tecla_m = sistema_tecla_premida(77)
         se tecla_m e não jogo.tecla_m_anterior:
             jogo.musica_ativa = não jogo.musica_ativa
         jogo.tecla_m_anterior = tecla_m
 
-        booleano esq = tecla_premida(37) ou tecla_premida(65)
-        booleano dir = tecla_premida(39) ou tecla_premida(68)
-        booleano cima = tecla_premida(38) ou tecla_premida(87)
-        booleano baixo = tecla_premida(40) ou tecla_premida(83)
-        booleano saltar = tecla_premida(32)
-        booleano confirmar = saltar ou tecla_premida(13) ou cima
+        booleano esq = sistema_tecla_premida(37) ou sistema_tecla_premida(65)
+        booleano dir = sistema_tecla_premida(39) ou sistema_tecla_premida(68)
+        booleano cima = sistema_tecla_premida(38) ou sistema_tecla_premida(87)
+        booleano baixo = sistema_tecla_premida(40) ou sistema_tecla_premida(83)
+        booleano saltar = sistema_tecla_premida(32)
+        booleano confirmar = saltar ou sistema_tecla_premida(13) ou cima
 
         se jogo.ecra igual 0:
             booleano esq_novo = esq e não jogo.esq_anterior
@@ -75,7 +75,7 @@ função principal devolve inteiro_64:
             jogo.dir_anterior = dir
             jogo.confirmar_anterior = confirmar
 
-            se tecla_premida(82):
+            se sistema_tecla_premida(82):
                 iniciar_nivel(jogo, jogo.nivel_atual, falso)
 
             se jogo.jogador.vitoria ou jogo.jogador.fim_jogo:
@@ -86,8 +86,8 @@ função principal devolve inteiro_64:
                     se_não:
                         jogo.ecra = 0
             se_não:
-                booleano correr = tecla_premida(49) ou tecla_premida(188)
-                booleano disparar = tecla_premida(50) ou tecla_premida(190)
+                booleano correr = sistema_tecla_premida(49) ou sistema_tecla_premida(188)
+                booleano disparar = sistema_tecla_premida(50) ou sistema_tecla_premida(190)
                 atualizar_jogador(jogo, esq, dir, cima, baixo, saltar, correr, disparar)
                 se não jogo.jogador.vitoria e não jogo.jogador.fim_jogo:
                     atualizar_cogumelo(jogo)
@@ -106,6 +106,6 @@ função principal devolve inteiro_64:
             jogo.quadro = jogo.quadro + 1
             desenhar_tudo(jan, jogo)
 
-        esperar_milissegundos(33)
+        sistema_esperar_milissegundos(33)
 
     devolver 0

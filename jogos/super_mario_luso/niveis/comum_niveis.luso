@@ -38,7 +38,7 @@ estrutura Inimigo:
     inteiro_64 esmagado
     inteiro_64 estado_casco
     inteiro_64 tempo_reviver
-    inteiro_64 cooldown_chute
+    inteiro_64 espera_chute
 
 estrutura DefinicaoNivel:
     inteiro_64 numero

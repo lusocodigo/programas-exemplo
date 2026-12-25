@@ -4,56 +4,56 @@
 
 função desenhar_digito(ponteiro jan, inteiro_64 x, inteiro_64 y, inteiro_64 d, inteiro_64 cor) devolve vazio:
     se d igual 0:
-        janela_retângulo(jan, x, y, 9, 3, cor)
-        janela_retângulo(jan, x, y + 12, 9, 3, cor)
-        janela_retângulo(jan, x, y, 3, 15, cor)
-        janela_retângulo(jan, x + 6, y, 3, 15, cor)
+        sistema_desenhar_retângulo(jan, x, y, 9, 3, cor)
+        sistema_desenhar_retângulo(jan, x, y + 12, 9, 3, cor)
+        sistema_desenhar_retângulo(jan, x, y, 3, 15, cor)
+        sistema_desenhar_retângulo(jan, x + 6, y, 3, 15, cor)
     se_não_se d igual 1:
-        janela_retângulo(jan, x + 3, y, 3, 15, cor)
-        janela_retângulo(jan, x, y + 3, 3, 3, cor)
-        janela_retângulo(jan, x, y + 12, 9, 3, cor)
+        sistema_desenhar_retângulo(jan, x + 3, y, 3, 15, cor)
+        sistema_desenhar_retângulo(jan, x, y + 3, 3, 3, cor)
+        sistema_desenhar_retângulo(jan, x, y + 12, 9, 3, cor)
     se_não_se d igual 2:
-        janela_retângulo(jan, x, y, 9, 3, cor)
-        janela_retângulo(jan, x + 6, y + 3, 3, 3, cor)
-        janela_retângulo(jan, x, y + 6, 9, 3, cor)
-        janela_retângulo(jan, x, y + 9, 3, 3, cor)
-        janela_retângulo(jan, x, y + 12, 9, 3, cor)
+        sistema_desenhar_retângulo(jan, x, y, 9, 3, cor)
+        sistema_desenhar_retângulo(jan, x + 6, y + 3, 3, 3, cor)
+        sistema_desenhar_retângulo(jan, x, y + 6, 9, 3, cor)
+        sistema_desenhar_retângulo(jan, x, y + 9, 3, 3, cor)
+        sistema_desenhar_retângulo(jan, x, y + 12, 9, 3, cor)
     se_não_se d igual 3:
-        janela_retângulo(jan, x, y, 9, 3, cor)
-        janela_retângulo(jan, x, y + 6, 9, 3, cor)
-        janela_retângulo(jan, x, y + 12, 9, 3, cor)
-        janela_retângulo(jan, x + 6, y, 3, 15, cor)
+        sistema_desenhar_retângulo(jan, x, y, 9, 3, cor)
+        sistema_desenhar_retângulo(jan, x, y + 6, 9, 3, cor)
+        sistema_desenhar_retângulo(jan, x, y + 12, 9, 3, cor)
+        sistema_desenhar_retângulo(jan, x + 6, y, 3, 15, cor)
     se_não_se d igual 4:
-        janela_retângulo(jan, x, y, 3, 9, cor)
-        janela_retângulo(jan, x, y + 6, 9, 3, cor)
-        janela_retângulo(jan, x + 6, y, 3, 15, cor)
+        sistema_desenhar_retângulo(jan, x, y, 3, 9, cor)
+        sistema_desenhar_retângulo(jan, x, y + 6, 9, 3, cor)
+        sistema_desenhar_retângulo(jan, x + 6, y, 3, 15, cor)
     se_não_se d igual 5:
-        janela_retângulo(jan, x, y, 9, 3, cor)
-        janela_retângulo(jan, x, y + 3, 3, 3, cor)
-        janela_retângulo(jan, x, y + 6, 9, 3, cor)
-        janela_retângulo(jan, x + 6, y + 9, 3, 3, cor)
-        janela_retângulo(jan, x, y + 12, 9, 3, cor)
+        sistema_desenhar_retângulo(jan, x, y, 9, 3, cor)
+        sistema_desenhar_retângulo(jan, x, y + 3, 3, 3, cor)
+        sistema_desenhar_retângulo(jan, x, y + 6, 9, 3, cor)
+        sistema_desenhar_retângulo(jan, x + 6, y + 9, 3, 3, cor)
+        sistema_desenhar_retângulo(jan, x, y + 12, 9, 3, cor)
     se_não_se d igual 6:
-        janela_retângulo(jan, x, y, 9, 3, cor)
-        janela_retângulo(jan, x, y, 3, 15, cor)
-        janela_retângulo(jan, x, y + 6, 9, 3, cor)
-        janela_retângulo(jan, x + 6, y + 6, 3, 9, cor)
-        janela_retângulo(jan, x, y + 12, 9, 3, cor)
+        sistema_desenhar_retângulo(jan, x, y, 9, 3, cor)
+        sistema_desenhar_retângulo(jan, x, y, 3, 15, cor)
+        sistema_desenhar_retângulo(jan, x, y + 6, 9, 3, cor)
+        sistema_desenhar_retângulo(jan, x + 6, y + 6, 3, 9, cor)
+        sistema_desenhar_retângulo(jan, x, y + 12, 9, 3, cor)
     se_não_se d igual 7:
-        janela_retângulo(jan, x, y, 9, 3, cor)
-        janela_retângulo(jan, x + 6, y, 3, 15, cor)
+        sistema_desenhar_retângulo(jan, x, y, 9, 3, cor)
+        sistema_desenhar_retângulo(jan, x + 6, y, 3, 15, cor)
     se_não_se d igual 8:
-        janela_retângulo(jan, x, y, 9, 3, cor)
-        janela_retângulo(jan, x, y + 6, 9, 3, cor)
-        janela_retângulo(jan, x, y + 12, 9, 3, cor)
-        janela_retângulo(jan, x, y, 3, 15, cor)
-        janela_retângulo(jan, x + 6, y, 3, 15, cor)
+        sistema_desenhar_retângulo(jan, x, y, 9, 3, cor)
+        sistema_desenhar_retângulo(jan, x, y + 6, 9, 3, cor)
+        sistema_desenhar_retângulo(jan, x, y + 12, 9, 3, cor)
+        sistema_desenhar_retângulo(jan, x, y, 3, 15, cor)
+        sistema_desenhar_retângulo(jan, x + 6, y, 3, 15, cor)
     se_não_se d igual 9:
-        janela_retângulo(jan, x, y, 9, 3, cor)
-        janela_retângulo(jan, x, y, 3, 9, cor)
-        janela_retângulo(jan, x, y + 6, 9, 3, cor)
-        janela_retângulo(jan, x + 6, y, 3, 15, cor)
-        janela_retângulo(jan, x, y + 12, 9, 3, cor)
+        sistema_desenhar_retângulo(jan, x, y, 9, 3, cor)
+        sistema_desenhar_retângulo(jan, x, y, 3, 9, cor)
+        sistema_desenhar_retângulo(jan, x, y + 6, 9, 3, cor)
+        sistema_desenhar_retângulo(jan, x + 6, y, 3, 15, cor)
+        sistema_desenhar_retângulo(jan, x, y + 12, 9, 3, cor)
 
 função desenhar_numero(ponteiro jan, inteiro_64 x, inteiro_64 y, inteiro_64 valor, inteiro_64 qtd_digitos, inteiro_64 cor) devolve vazio:
     inteiro_64 v = valor
@@ -68,78 +68,78 @@ função desenhar_numero(ponteiro jan, inteiro_64 x, inteiro_64 y, inteiro_64 va
 
 
 função desenhar_hud(ponteiro jan, Jogo j) devolve vazio:
-    janela_retângulo(jan, 0, 0, 960, 42, 0x141424)
-    janela_retângulo(jan, 0, 39, 960, 3, 0x303050)
+    sistema_desenhar_retângulo(jan, 0, 0, 960, 42, 0x141424)
+    sistema_desenhar_retângulo(jan, 0, 39, 960, 3, 0x303050)
 
     inteiro_64 v = 0
     enquanto v menor_que j.jogador.vidas:
         inteiro_64 cx = 18 + v * 33
-        janela_retângulo(jan, cx + 3, 12, 6, 6, 0xE02020)
-        janela_retângulo(jan, cx + 12, 12, 6, 6, 0xE02020)
-        janela_retângulo(jan, cx, 15, 21, 6, 0xE02020)
-        janela_retângulo(jan, cx + 3, 21, 15, 3, 0xE02020)
-        janela_retângulo(jan, cx + 6, 24, 9, 3, 0xE02020)
-        janela_retângulo(jan, cx + 9, 27, 3, 3, 0xE02020)
+        sistema_desenhar_retângulo(jan, cx + 3, 12, 6, 6, 0xE02020)
+        sistema_desenhar_retângulo(jan, cx + 12, 12, 6, 6, 0xE02020)
+        sistema_desenhar_retângulo(jan, cx, 15, 21, 6, 0xE02020)
+        sistema_desenhar_retângulo(jan, cx + 3, 21, 15, 3, 0xE02020)
+        sistema_desenhar_retângulo(jan, cx + 6, 24, 9, 3, 0xE02020)
+        sistema_desenhar_retângulo(jan, cx + 9, 27, 3, 3, 0xE02020)
         v = v + 1
 
     desenhar_digito(jan, 132, 13, j.nivel_atual, 0x80E0FF)
 
-    janela_retângulo(jan, 178, 11, 16, 12, 0xE5B94E)
-    janela_retângulo(jan, 180, 23, 12, 5, 0xE5B94E)
-    janela_retângulo(jan, 183, 28, 6, 3, 0xE5B94E)
-    janela_retângulo(jan, 180, 13, 12, 10, 0x0D9488)
+    sistema_desenhar_retângulo(jan, 178, 11, 16, 12, 0xE5B94E)
+    sistema_desenhar_retângulo(jan, 180, 23, 12, 5, 0xE5B94E)
+    sistema_desenhar_retângulo(jan, 183, 28, 6, 3, 0xE5B94E)
+    sistema_desenhar_retângulo(jan, 180, 13, 12, 10, 0x0D9488)
     desenhar_numero(jan, 201, 13, j.jogador.moedas, 2, 0xFFD700)
     desenhar_numero(jan, 270, 13, j.jogador.pontos, 5, 0xFFFFFF)
 
-    janela_retângulo(jan, 390, 15, 420, 12, 0x2C2C44)
+    sistema_desenhar_retângulo(jan, 390, 15, 420, 12, 0x2C2C44)
     inteiro_64 prog = (j.jogador.x * 420) / (j.meta_x * 16)
     se prog maior_que 420:
         prog = 420
-    janela_retângulo(jan, 390, 15, prog, 12, 0x00D840)
-    janela_retângulo(jan, 807, 9, 6, 21, 0xFFD700)
+    sistema_desenhar_retângulo(jan, 390, 15, prog, 12, 0x00D840)
+    sistema_desenhar_retângulo(jan, 807, 9, 6, 21, 0xFFD700)
 
     inteiro_64 cor_mus = 0x505068
     se j.musica_ativa:
         cor_mus = 0x40E080
-    janela_retângulo(jan, 846, 12, 6, 18, cor_mus)
-    janela_retângulo(jan, 840, 24, 9, 6, cor_mus)
-    janela_retângulo(jan, 846, 12, 15, 6, cor_mus)
+    sistema_desenhar_retângulo(jan, 846, 12, 6, 18, cor_mus)
+    sistema_desenhar_retângulo(jan, 840, 24, 9, 6, cor_mus)
+    sistema_desenhar_retângulo(jan, 846, 12, 15, 6, cor_mus)
     desenhar_numero(jan, 888, 13, j.tempo_restante, 3, 0x80E0FF)
 
     se j.jogador.vitoria:
-        janela_retângulo(jan, 270, 216, 420, 96, 0x00A800)
-        janela_retângulo(jan, 279, 225, 402, 78, 0x102210)
+        sistema_desenhar_retângulo(jan, 270, 216, 420, 96, 0x00A800)
+        sistema_desenhar_retângulo(jan, 279, 225, 402, 78, 0x102210)
         desenhar_numero(jan, 444, 255, j.jogador.pontos, 5, 0xFFD700)
     se_não_se j.jogador.fim_jogo:
-        janela_retângulo(jan, 270, 216, 420, 96, 0xE02020)
-        janela_retângulo(jan, 279, 225, 402, 78, 0x241010)
+        sistema_desenhar_retângulo(jan, 270, 216, 420, 96, 0xE02020)
+        sistema_desenhar_retângulo(jan, 279, 225, 402, 78, 0x241010)
         desenhar_numero(jan, 444, 255, j.jogador.pontos, 5, 0xFFFFFF)
 
 função desenhar_mapa_mundo(ponteiro jan, Jogo j) devolve vazio:
-    janela_limpar(jan, 0x2558C4)
-    janela_retângulo(jan, 0, 105, 960, 120, 0x4580EC)
-    janela_retângulo(jan, 0, 225, 960, 165, 0x1F8A4C)
-    janela_retângulo(jan, 0, 225, 960, 12, 0x52D678)
-    janela_retângulo(jan, 0, 390, 960, 186, 0x12448C)
-    janela_retângulo(jan, 0, 390, 960, 9, 0x3894E8)
+    sistema_limpar_janela(jan, 0x2558C4)
+    sistema_desenhar_retângulo(jan, 0, 105, 960, 120, 0x4580EC)
+    sistema_desenhar_retângulo(jan, 0, 225, 960, 165, 0x1F8A4C)
+    sistema_desenhar_retângulo(jan, 0, 225, 960, 12, 0x52D678)
+    sistema_desenhar_retângulo(jan, 0, 390, 960, 186, 0x12448C)
+    sistema_desenhar_retângulo(jan, 0, 390, 960, 9, 0x3894E8)
 
-    janela_retângulo(jan, 90, 72, 129, 27, 0xFFFFFF)
-    janela_retângulo(jan, 117, 57, 75, 21, 0xFFFFFF)
-    janela_retângulo(jan, 705, 84, 141, 27, 0xFFFFFF)
-    janela_retângulo(jan, 738, 66, 78, 24, 0xFFFFFF)
+    sistema_desenhar_retângulo(jan, 90, 72, 129, 27, 0xFFFFFF)
+    sistema_desenhar_retângulo(jan, 117, 57, 75, 21, 0xFFFFFF)
+    sistema_desenhar_retângulo(jan, 705, 84, 141, 27, 0xFFFFFF)
+    sistema_desenhar_retângulo(jan, 738, 66, 78, 24, 0xFFFFFF)
 
-    janela_retângulo(jan, 0, 0, 960, 48, 0x101424)
-    janela_retângulo(jan, 0, 45, 960, 3, 0x384468)
+    sistema_desenhar_retângulo(jan, 0, 0, 960, 48, 0x101424)
+    sistema_desenhar_retângulo(jan, 0, 45, 960, 3, 0x384468)
     desenhar_digito(jan, 27, 16, j.nivel_desbloqueado, 0xFFD700)
-    janela_retângulo(jan, 45, 22, 9, 3, 0x90A0C0)
+    sistema_desenhar_retângulo(jan, 45, 22, 9, 3, 0x90A0C0)
     desenhar_digito(jan, 63, 16, j.total_niveis_disp, 0x80E0FF)
     desenhar_numero(jan, 420, 16, j.jogador.pontos, 5, 0xFFFFFF)
     inteiro_64 cor_mus = 0x505068
     se j.musica_ativa:
         cor_mus = 0x40E080
-    janela_retângulo(jan, 897, 15, 6, 18, cor_mus)
-    janela_retângulo(jan, 891, 27, 9, 6, cor_mus)
-    janela_retângulo(jan, 897, 15, 15, 6, cor_mus)
+    sistema_desenhar_retângulo(jan, 897, 15, 6, 18, cor_mus)
+    sistema_desenhar_retângulo(jan, 891, 27, 9, 6, cor_mus)
+    sistema_desenhar_retângulo(jan, 897, 15, 15, 6, cor_mus)
 
     inteiro_64 n_tot = j.total_niveis_disp
     inteiro_64 passo_x = 720 / (n_tot + 1)
@@ -152,8 +152,8 @@ função desenhar_mapa_mundo(ponteiro jan, Jogo j) devolve vazio:
         inteiro_64 cor_cam = 0x485870
         se i menor_que j.nivel_desbloqueado:
             cor_cam = 0xF5C242
-        janela_retângulo(jan, x1, y1 - 4, x2 - x1, 9, cor_cam)
-        janela_retângulo(jan, x2 - 4, y1, 9, y2 - y1, cor_cam)
+        sistema_desenhar_retângulo(jan, x1, y1 - 4, x2 - x1, 9, cor_cam)
+        sistema_desenhar_retângulo(jan, x2 - 4, y1, 9, y2 - y1, cor_cam)
         i = i + 1
 
     i = 1
@@ -165,34 +165,34 @@ função desenhar_mapa_mundo(ponteiro jan, Jogo j) devolve vazio:
         booleano sel = i igual j.nivel_selecionado
 
         se sel e ((j.quadro / 6) resto 2) igual 0:
-            janela_retângulo(jan, nx - 39, ny - 39, 78, 78, 0xFFF2A0)
+            sistema_desenhar_retângulo(jan, nx - 39, ny - 39, 78, 78, 0xFFF2A0)
 
-        janela_retângulo(jan, nx - 33, ny - 33, 66, 66, 0x101828)
+        sistema_desenhar_retângulo(jan, nx - 33, ny - 33, 66, 66, 0x101828)
         inteiro_64 cor_no = 0x4A5568
         se concl:
             cor_no = 0x22C55E
         se_não_se desbloq:
             cor_no = 0xE5B94E
-        janela_retângulo(jan, nx - 27, ny - 27, 54, 54, cor_no)
+        sistema_desenhar_retângulo(jan, nx - 27, ny - 27, 54, 54, cor_no)
         desenhar_numero(jan, nx - 12, ny - 8, i, 2, 0xFFFFFF)
 
         se não desbloq:
-            janela_retângulo(jan, nx - 8, ny + 15, 15, 12, 0xCBD5E1)
-            janela_retângulo(jan, nx - 5, ny + 9, 9, 6, 0x94A3B8)
+            sistema_desenhar_retângulo(jan, nx - 8, ny + 15, 15, 12, 0xCBD5E1)
+            sistema_desenhar_retângulo(jan, nx - 5, ny + 9, 9, 6, 0x94A3B8)
         se_não_se concl:
-            janela_retângulo(jan, nx - 5, ny - 22, 9, 9, 0xFFD700)
+            sistema_desenhar_retângulo(jan, nx - 5, ny - 22, 9, 9, 0xFFD700)
 
         se sel:
-            desenhar_mario_sprite(jan, nx - 18, ny - 80, 42, 1, verdadeiro, 0, j.quadro, 0, 0, falso, falso, falso, falso, 0, 0, falso, falso)
+            desenhar_mario(jan, nx - 18, ny - 80, 42, 1, verdadeiro, 0, j.quadro, 0, 0, falso, falso, falso, falso, 0, 0, falso, falso)
 
         i = i + 1
 
-    janela_retângulo(jan, 210, 474, 540, 66, 0x0D1526)
-    janela_retângulo(jan, 213, 477, 534, 60, 0x18243C)
+    sistema_desenhar_retângulo(jan, 210, 474, 540, 66, 0x0D1526)
+    sistema_desenhar_retângulo(jan, 213, 477, 534, 60, 0x18243C)
     desenhar_brasao_lusocodigo_grande(jan, 448, 62)
     desenhar_brasao_lusocodigo(jan, 228, 491)
     desenhar_numero(jan, 465, 500, j.nivel_selecionado, 2, 0xFFD700)
-    janela_apresentar(jan)
+    sistema_mostrar_janela(jan)
 
 função desenhar_tudo(ponteiro jan, Jogo j) devolve vazio:
     inteiro_64 alvo_cam = j.jogador.x - 106
@@ -230,5 +230,5 @@ função desenhar_tudo(ponteiro jan, Jogo j) devolve vazio:
     desenhar_inimigos(jan, j)
     desenhar_jogador(jan, j)
     desenhar_hud(jan, j)
-    janela_apresentar(jan)
+    sistema_mostrar_janela(jan)
 

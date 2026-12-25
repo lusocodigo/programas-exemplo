@@ -4,22 +4,22 @@
 
 função atualizar_audio(Jogo j) devolve vazio:
     ; Canal 1: efeitos sonoros curtos (< 110 ms), em paralelo com a música.
-    se j.sfx_passo maior_que 0:
+    se j.efeito_passo maior_que 0:
         se (j.quadro resto 2) igual 0:
             inteiro_64 freq_sfx = 0
-            se j.sfx_passo igual 1:
-                freq_sfx = j.sfx_f1
-            se_não_se j.sfx_passo igual 2:
-                freq_sfx = j.sfx_f2
-            se_não_se j.sfx_passo igual 3:
-                freq_sfx = j.sfx_f3
-            se_não_se j.sfx_passo igual 4:
-                freq_sfx = j.sfx_f4
+            se j.efeito_passo igual 1:
+                freq_sfx = j.efeito_nota_1
+            se_não_se j.efeito_passo igual 2:
+                freq_sfx = j.efeito_nota_2
+            se_não_se j.efeito_passo igual 3:
+                freq_sfx = j.efeito_nota_3
+            se_não_se j.efeito_passo igual 4:
+                freq_sfx = j.efeito_nota_4
             se freq_sfx maior_que 0:
-                som_tocar(freq_sfx, 70)
-            j.sfx_passo = j.sfx_passo + 1
-            se j.sfx_passo maior_que 4:
-                j.sfx_passo = 0
+                sistema_tocar_som(freq_sfx, 70)
+            j.efeito_passo = j.efeito_passo + 1
+            se j.efeito_passo maior_que 4:
+                j.efeito_passo = 0
 
     ; Canal 2: fanfarra da bandeira, melodia de Game Over ou música completa (464 tempos).
     se não j.musica_ativa:
@@ -28,14 +28,14 @@ função atualizar_audio(Jogo j) devolve vazio:
         se (j.quadro resto 3) igual 0 e j.indice_fanfarra menor_que comprimento(j.fanfarra_vitoria):
             inteiro_64 fn = j.fanfarra_vitoria[j.indice_fanfarra]
             se fn maior_que 0:
-                som_tocar(fn, 125)
+                sistema_tocar_som(fn, 125)
             j.indice_fanfarra = j.indice_fanfarra + 1
         devolver
     se j.ecra igual 1 e j.jogador.fim_jogo:
         se (j.quadro resto 5) igual 0 e j.indice_fanfarra menor_que comprimento(j.melodia_derrota):
             inteiro_64 fd = j.melodia_derrota[j.indice_fanfarra]
             se fd maior_que 0:
-                som_tocar(fd, 130)
+                sistema_tocar_som(fd, 130)
             j.indice_fanfarra = j.indice_fanfarra + 1
         devolver
     se j.ecra igual 1 e j.jogador.tempo_estrela maior_que 0:
@@ -44,9 +44,9 @@ função atualizar_audio(Jogo j) devolve vazio:
             inteiro_64 fe = j.melodia_estrela[j.indice_estrela]
             inteiro_64 fbe = j.baixo_estrela[j.indice_estrela]
             se fe maior_que 0:
-                som_tocar(fe, 125)
+                sistema_tocar_som(fe, 125)
             se fbe maior_que 0:
-                som_tocar(fbe, 130)
+                sistema_tocar_som(fbe, 130)
             j.indice_estrela = j.indice_estrela + 1
             se j.indice_estrela maior_ou_igual n_est:
                 j.indice_estrela = 0
@@ -61,9 +61,9 @@ função atualizar_audio(Jogo j) devolve vazio:
         inteiro_64 freq = j.melodia[j.indice_nota]
         inteiro_64 freq_bx = j.baixo[j.indice_nota]
         se freq maior_que 0:
-            som_tocar(freq, 135)
+            sistema_tocar_som(freq, 135)
         se freq_bx maior_que 0:
-            som_tocar(freq_bx, 145)
+            sistema_tocar_som(freq_bx, 145)
         j.indice_nota = j.indice_nota + 1
         se j.indice_nota maior_ou_igual n_notas:
             ; Loop contínuo: Tema 1 regressa após a introdução (índice 16); restantes temas ao índice 0.

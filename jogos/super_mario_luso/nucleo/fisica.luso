@@ -125,9 +125,9 @@ função verificar_coletaveis_e_meta(Jogo j) devolve vazio:
 
 função ativar_bloco_por_baixo(Jogo j, inteiro_64 bx, inteiro_64 by) devolve vazio:
     inteiro_64 bloco = obter_bloco(j, bx, by)
-    j.bump_bx = bx
-    j.bump_by = by
-    j.bump_vida = 6
+    j.batida_bloco_x = bx
+    j.batida_bloco_y = by
+    j.batida_vida = 6
     se bloco igual 3:
         alterar_bloco(j, bx, by, 4)
         j.jogador.moedas = j.jogador.moedas + 1
@@ -265,7 +265,7 @@ função entrar_tunel_se_cano(Jogo j, inteiro_64 h) devolve booleano:
     j.jogador.no_chao = falso
     j.jogador.agachado = falso
     j.jogador.olhar_baixo = falso
-    j.jogador.cooldown_tunel = 45
+    j.jogador.espera_tunel = 45
     j.jogador.moedas = j.jogador.moedas + 3
     j.jogador.pontos = j.jogador.pontos + 300
     gerar_fogo_artificio(j, j.jogador.x, j.jogador.y)
@@ -285,8 +285,8 @@ função atualizar_jogador(Jogo j, booleano esq, booleano dir, booleano cima, bo
             se_não_se fas_est igual 2:
                 cor_est = 0xFFFFFF
             gerar_brilho(j, j.jogador.x + 6, j.jogador.y + 6, cor_est)
-    se j.jogador.cooldown_tunel maior_que 0:
-        j.jogador.cooldown_tunel = j.jogador.cooldown_tunel - 1
+    se j.jogador.espera_tunel maior_que 0:
+        j.jogador.espera_tunel = j.jogador.espera_tunel - 1
     se j.jogador.tempo_transformar maior_que 0:
         j.jogador.tempo_transformar = j.jogador.tempo_transformar - 1
     se j.jogador.tempo_disparo maior_que 0:
@@ -302,7 +302,7 @@ função atualizar_jogador(Jogo j, booleano esq, booleano dir, booleano cima, bo
     j.jogador.olhar_baixo = baixo e j.jogador.no_chao
     booleano quer_agachar = baixo e j.jogador.no_chao
 
-    se quer_agachar e j.jogador.cooldown_tunel igual 0:
+    se quer_agachar e j.jogador.espera_tunel igual 0:
         se entrar_tunel_se_cano(j, h_antes):
             devolver
 
@@ -334,7 +334,7 @@ função atualizar_jogador(Jogo j, booleano esq, booleano dir, booleano cima, bo
             se (j.quadro resto 3) igual 0:
                 gerar_poeira(j, j.jogador.x + 6, j.jogador.y + h_antes - 3)
             se (j.quadro resto 4) igual 0:
-                som_tocar(290, 35)
+                sistema_tocar_som(290, 35)
         j.jogador.dir = -1
         se j.jogador.vx maior_que 0 - vel_max:
             j.jogador.vx = j.jogador.vx - 1
@@ -346,7 +346,7 @@ função atualizar_jogador(Jogo j, booleano esq, booleano dir, booleano cima, bo
             se (j.quadro resto 3) igual 0:
                 gerar_poeira(j, j.jogador.x + 2, j.jogador.y + h_antes - 3)
             se (j.quadro resto 4) igual 0:
-                som_tocar(290, 35)
+                sistema_tocar_som(290, 35)
         j.jogador.dir = 1
         se j.jogador.vx menor_que vel_max:
             j.jogador.vx = j.jogador.vx + 1
@@ -362,23 +362,23 @@ função atualizar_jogador(Jogo j, booleano esq, booleano dir, booleano cima, bo
     j.jogador.salto_anterior = saltar
 
     se salto_novo:
-        j.jogador.buffer_salto = 5
-    se_não_se j.jogador.buffer_salto maior_que 0:
-        j.jogador.buffer_salto = j.jogador.buffer_salto - 1
+        j.jogador.reserva_salto = 5
+    se_não_se j.jogador.reserva_salto maior_que 0:
+        j.jogador.reserva_salto = j.jogador.reserva_salto - 1
 
     se j.jogador.no_chao:
-        j.jogador.coyote = 4
-    se_não_se j.jogador.coyote maior_que 0:
-        j.jogador.coyote = j.jogador.coyote - 1
+        j.jogador.margem_salto = 4
+    se_não_se j.jogador.margem_salto maior_que 0:
+        j.jogador.margem_salto = j.jogador.margem_salto - 1
 
-    se j.jogador.buffer_salto maior_que 0 e j.jogador.coyote maior_que 0:
+    se j.jogador.reserva_salto maior_que 0 e j.jogador.margem_salto maior_que 0:
         se correr:
             j.jogador.vy = -12
         se_não:
             j.jogador.vy = -11
         j.jogador.no_chao = falso
-        j.jogador.coyote = 0
-        j.jogador.buffer_salto = 0
+        j.jogador.margem_salto = 0
+        j.jogador.reserva_salto = 0
         se j.jogador.grande:
             tocar_efeito(j, 330, 523, 0)
         se_não:
@@ -549,15 +549,15 @@ função atualizar_inimigos(Jogo j, booleano correr) devolve vazio:
         se não ini.vivo:
             continuar
 
-        se ini.cooldown_chute maior_que 0:
-            ini.cooldown_chute = ini.cooldown_chute - 1
+        se ini.espera_chute maior_que 0:
+            ini.espera_chute = ini.espera_chute - 1
 
         se ini.estado_casco igual 3:
             se não j.jogador.segurando_casco:
                 ini.estado_casco = 1
                 ini.vx = 0
                 ini.tempo_reviver = 180
-                ini.cooldown_chute = 10
+                ini.espera_chute = 10
                 continuar
             ini.x = j.jogador.x + j.jogador.dir * 10
             ini.y = j.jogador.y + jh - 14
@@ -573,7 +573,7 @@ função atualizar_inimigos(Jogo j, booleano correr) devolve vazio:
             se não correr:
                 ini.estado_casco = 2
                 ini.vx = j.jogador.dir * 6
-                ini.cooldown_chute = 10
+                ini.espera_chute = 10
                 j.jogador.segurando_casco = falso
                 j.jogador.tempo_disparo = 8
                 tocar_efeito(j, 523, 784, 0)
@@ -644,7 +644,7 @@ função atualizar_inimigos(Jogo j, booleano correr) devolve vazio:
                 gerar_brilho(j, ini.x + 4, ini.y + 4, 0xFFD700)
                 tocar_efeito(j, 659, 988, 0)
             se_não_se ini.estado_casco igual 1:
-                se ini.cooldown_chute igual 0:
+                se ini.espera_chute igual 0:
                     se correr e não j.jogador.segurando_casco:
                         ini.estado_casco = 3
                         ini.vx = 0
@@ -653,7 +653,7 @@ função atualizar_inimigos(Jogo j, booleano correr) devolve vazio:
                         tocar_efeito(j, 440, 587, 0)
                     se_não:
                         ini.estado_casco = 2
-                        ini.cooldown_chute = 10
+                        ini.espera_chute = 10
                         se j.jogador.x + 6 menor_que ini.x + 6:
                             ini.vx = 6
                         se_não:
@@ -666,11 +666,11 @@ função atualizar_inimigos(Jogo j, booleano correr) devolve vazio:
                     ini.estado_casco = 1
                     ini.vx = 0
                     ini.tempo_reviver = 180
-                    ini.cooldown_chute = 8
+                    ini.espera_chute = 8
                     j.jogador.vy = -7
                     j.jogador.pontos = j.jogador.pontos + 100
                     tocar_efeito(j, 330, 587, 0)
-                se_não_se ini.cooldown_chute igual 0:
+                se_não_se ini.espera_chute igual 0:
                     aplicar_dano(j, falso)
             se_não:
                 booleano pisou = j.jogador.vy maior_que 0 e (j.jogador.y + jh - j.jogador.vy) menor_ou_igual (ini.y + 6)
@@ -682,7 +682,7 @@ função atualizar_inimigos(Jogo j, booleano correr) devolve vazio:
                         ini.estado_casco = 1
                         ini.vx = 0
                         ini.tempo_reviver = 180
-                        ini.cooldown_chute = 8
+                        ini.espera_chute = 8
                         j.jogador.pontos = j.jogador.pontos + 100
                     j.jogador.vy = -7
                     tocar_efeito(j, 330, 587, 0)
@@ -691,8 +691,8 @@ função atualizar_inimigos(Jogo j, booleano correr) devolve vazio:
                     aplicar_dano(j, falso)
 
 função atualizar_efeitos(Jogo j) devolve vazio:
-    se j.bump_vida maior_que 0:
-        j.bump_vida = j.bump_vida - 1
+    se j.batida_vida maior_que 0:
+        j.batida_vida = j.batida_vida - 1
 
     se j.efeito_moeda.ativo:
         j.efeito_moeda.y = j.efeito_moeda.y - 2
@@ -714,7 +714,7 @@ função atualizar_efeitos(Jogo j) devolve vazio:
         se j.altura_bandeira menor_que 9 * 16:
             j.altura_bandeira = j.altura_bandeira + 2
             se (j.quadro resto 4) igual 0:
-                som_tocar(880 - j.altura_bandeira * 3, 45)
+                sistema_tocar_som(880 - j.altura_bandeira * 3, 45)
         se j.jogador.y menor_que chao_y:
             j.jogador.y = j.jogador.y + 3
             se j.jogador.y maior_ou_igual chao_y:
@@ -729,5 +729,5 @@ função atualizar_efeitos(Jogo j) devolve vazio:
                 j.jogador.vx = 0
     se j.jogador.vitoria e (j.quadro resto 22) igual 0:
         gerar_fogo_artificio(j, (j.meta_x + 1) * 16, 4 * 16)
-        som_tocar(1319, 60)
+        sistema_tocar_som(1319, 60)
 
