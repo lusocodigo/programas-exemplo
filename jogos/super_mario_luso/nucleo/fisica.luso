@@ -98,7 +98,13 @@ função verificar_coletaveis_e_meta(Jogo j) devolve vazio:
                 alterar_bloco(j, bx, by, 0)
                 j.jogador.moedas = j.jogador.moedas + 1
                 j.jogador.pontos = j.jogador.pontos + 100
-                tocar_efeito(j, 988, 1319, 0)
+                se j.jogador.moedas maior_ou_igual 100:
+                    j.jogador.moedas = j.jogador.moedas - 100
+                    j.jogador.vidas = j.jogador.vidas + 1
+                    tocar_efeito4(j, 659, 784, 1319, 1568)
+                    gerar_fogo_artificio(j, j.jogador.x, j.jogador.y)
+                se_não:
+                    tocar_efeito(j, 988, 1319, 0)
             se_não_se bloco igual 7 e não j.jogador.vitoria:
                 j.jogador.vitoria = verdadeiro
                 j.jogador.no_mastro = verdadeiro
@@ -130,7 +136,13 @@ função ativar_bloco_por_baixo(Jogo j, inteiro_64 bx, inteiro_64 by) devolve va
         j.efeito_moeda.x = bx * 16 + 4
         j.efeito_moeda.y = (by - 1) * 16 + 2
         j.efeito_moeda.vida = 14
-        tocar_efeito(j, 988, 1319, 0)
+        se j.jogador.moedas maior_ou_igual 100:
+            j.jogador.moedas = j.jogador.moedas - 100
+            j.jogador.vidas = j.jogador.vidas + 1
+            tocar_efeito4(j, 659, 784, 1319, 1568)
+            gerar_fogo_artificio(j, j.jogador.x, j.jogador.y)
+        se_não:
+            tocar_efeito(j, 988, 1319, 0)
     se_não_se bloco igual 9:
         alterar_bloco(j, bx, by, 4)
         j.cogumelo.ativo = verdadeiro
@@ -194,6 +206,18 @@ função gerar_poeira(Jogo j, inteiro_64 px, inteiro_64 py) devolve vazio:
             p.cor = 0xE2E8F0
             devolver
 
+função gerar_brilho(Jogo j, inteiro_64 px, inteiro_64 py, inteiro_64 cor) devolve vazio:
+    para_cada Particula p em j.particulas:
+        se não p.ativa:
+            p.ativa = verdadeiro
+            p.x = px
+            p.y = py
+            p.vx = 0
+            p.vy = -2
+            p.vida = 10
+            p.cor = cor
+            devolver
+
 função lancar_bola_fogo(Jogo j) devolve vazio:
     para_cada BolaFogo b em j.bolas_fogo:
         se não b.ativa:
@@ -206,7 +230,7 @@ função lancar_bola_fogo(Jogo j) devolve vazio:
             b.vy = 1
             b.vida = 75
             j.jogador.tempo_disparo = 8
-            tocar_efeito(j, 784, 523, 0)
+            tocar_efeito(j, 880, 587, 392)
             devolver
 
 função entrar_tunel_se_cano(Jogo j, inteiro_64 h) devolve booleano:
@@ -253,6 +277,14 @@ função atualizar_jogador(Jogo j, booleano esq, booleano dir, booleano cima, bo
         j.jogador.invencivel = j.jogador.invencivel - 1
     se j.jogador.tempo_estrela maior_que 0:
         j.jogador.tempo_estrela = j.jogador.tempo_estrela - 1
+        se (j.quadro resto 3) igual 0:
+            inteiro_64 cor_est = 0xFFD700
+            inteiro_64 fas_est = (j.quadro / 3) resto 3
+            se fas_est igual 1:
+                cor_est = 0x38BDF8
+            se_não_se fas_est igual 2:
+                cor_est = 0xFFFFFF
+            gerar_brilho(j, j.jogador.x + 6, j.jogador.y + 6, cor_est)
     se j.jogador.cooldown_tunel maior_que 0:
         j.jogador.cooldown_tunel = j.jogador.cooldown_tunel - 1
     se j.jogador.tempo_transformar maior_que 0:
@@ -301,6 +333,8 @@ função atualizar_jogador(Jogo j, booleano esq, booleano dir, booleano cima, bo
             j.jogador.travar = verdadeiro
             se (j.quadro resto 3) igual 0:
                 gerar_poeira(j, j.jogador.x + 6, j.jogador.y + h_antes - 3)
+            se (j.quadro resto 4) igual 0:
+                som_tocar(290, 35)
         j.jogador.dir = -1
         se j.jogador.vx maior_que 0 - vel_max:
             j.jogador.vx = j.jogador.vx - 1
@@ -311,6 +345,8 @@ função atualizar_jogador(Jogo j, booleano esq, booleano dir, booleano cima, bo
             j.jogador.travar = verdadeiro
             se (j.quadro resto 3) igual 0:
                 gerar_poeira(j, j.jogador.x + 2, j.jogador.y + h_antes - 3)
+            se (j.quadro resto 4) igual 0:
+                som_tocar(290, 35)
         j.jogador.dir = 1
         se j.jogador.vx menor_que vel_max:
             j.jogador.vx = j.jogador.vx + 1
@@ -343,7 +379,10 @@ função atualizar_jogador(Jogo j, booleano esq, booleano dir, booleano cima, bo
         j.jogador.no_chao = falso
         j.jogador.coyote = 0
         j.jogador.buffer_salto = 0
-        tocar_efeito(j, 440, 660, 0)
+        se j.jogador.grande:
+            tocar_efeito(j, 330, 523, 0)
+        se_não:
+            tocar_efeito(j, 440, 620, 0)
 
     se não saltar e j.jogador.vy menor_que -4:
         j.jogador.vy = -4
@@ -439,8 +478,10 @@ função atualizar_cogumelo(Jogo j) devolve vazio:
         j.cogumelo.ativo = falso
         se j.cogumelo.tipo igual 2:
             j.jogador.tempo_estrela = 240
+            j.indice_estrela = 0
             j.jogador.pontos = j.jogador.pontos + 1000
-            tocar_efeito(j, 784, 1047, 1568)
+            tocar_efeito4(j, 784, 1047, 1319, 1568)
+            gerar_fogo_artificio(j, j.jogador.x, j.jogador.y)
         se_não_se j.cogumelo.tipo igual 1:
             se não j.jogador.grande:
                 j.jogador.grande = verdadeiro
@@ -448,7 +489,8 @@ função atualizar_cogumelo(Jogo j) devolve vazio:
             j.jogador.poder = 2
             j.jogador.tempo_transformar = 18
             j.jogador.pontos = j.jogador.pontos + 750
-            tocar_efeito(j, 659, 880, 1319)
+            tocar_efeito4(j, 587, 740, 880, 1175)
+            gerar_fogo_artificio(j, j.jogador.x, j.jogador.y)
         se_não:
             se não j.jogador.grande:
                 j.jogador.grande = verdadeiro
@@ -458,7 +500,8 @@ função atualizar_cogumelo(Jogo j) devolve vazio:
                 j.jogador.pontos = j.jogador.pontos + 500
             se_não:
                 j.jogador.pontos = j.jogador.pontos + 300
-            tocar_efeito(j, 523, 784, 1046)
+            tocar_efeito4(j, 523, 659, 784, 1047)
+            gerar_brilho(j, j.jogador.x + 6, j.jogador.y, 0xFFD700)
 
 função atualizar_bolas_fogo(Jogo j) devolve vazio:
     para_cada BolaFogo b em j.bolas_fogo:
@@ -491,6 +534,7 @@ função atualizar_bolas_fogo(Jogo j) devolve vazio:
                     ini.vivo = falso
                     b.ativa = falso
                     j.jogador.pontos = j.jogador.pontos + 250
+                    gerar_brilho(j, ini.x + 4, ini.y + 4, 0xFB923C)
                     tocar_efeito(j, 523, 784, 0)
                     quebrar
 
@@ -524,6 +568,7 @@ função atualizar_inimigos(Jogo j, booleano correr) devolve vazio:
                     se bat_x e bat_y:
                         outro.vivo = falso
                         j.jogador.pontos = j.jogador.pontos + 200
+                        gerar_brilho(j, outro.x + 4, outro.y + 4, 0xFFD700)
                         tocar_efeito(j, 523, 784, 0)
             se não correr:
                 ini.estado_casco = 2
@@ -587,6 +632,7 @@ função atualizar_inimigos(Jogo j, booleano correr) devolve vazio:
                     se col_x e col_y:
                         outro.vivo = falso
                         j.jogador.pontos = j.jogador.pontos + 200
+                        gerar_brilho(j, outro.x + 4, outro.y + 4, 0xFFD700)
                         tocar_efeito(j, 523, 784, 0)
 
         booleano sobrepoe_x = j.jogador.x menor_que ini.x + 12 e j.jogador.x + 12 maior_que ini.x
@@ -595,6 +641,7 @@ função atualizar_inimigos(Jogo j, booleano correr) devolve vazio:
             se j.jogador.tempo_estrela maior_que 0:
                 ini.vivo = falso
                 j.jogador.pontos = j.jogador.pontos + 300
+                gerar_brilho(j, ini.x + 4, ini.y + 4, 0xFFD700)
                 tocar_efeito(j, 659, 988, 0)
             se_não_se ini.estado_casco igual 1:
                 se ini.cooldown_chute igual 0:

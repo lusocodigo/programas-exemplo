@@ -95,6 +95,8 @@ função principal devolve inteiro_64:
                     atualizar_inimigos(jogo, correr)
                 se (jogo.quadro resto 30) igual 29 e jogo.tempo_restante maior_que 0:
                     jogo.tempo_restante = jogo.tempo_restante - 1
+                    se jogo.tempo_restante igual 100:
+                        tocar_efeito4(jogo, 784, 988, 1175, 1568)
                     se jogo.tempo_restante igual 0:
                         jogo.jogador.vidas = 1
                         aplicar_dano(jogo, verdadeiro)

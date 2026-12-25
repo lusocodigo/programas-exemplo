@@ -13,10 +13,12 @@ função atualizar_audio(Jogo j) devolve vazio:
                 freq_sfx = j.sfx_f2
             se_não_se j.sfx_passo igual 3:
                 freq_sfx = j.sfx_f3
+            se_não_se j.sfx_passo igual 4:
+                freq_sfx = j.sfx_f4
             se freq_sfx maior_que 0:
                 som_tocar(freq_sfx, 70)
             j.sfx_passo = j.sfx_passo + 1
-            se j.sfx_passo maior_que 3:
+            se j.sfx_passo maior_que 4:
                 j.sfx_passo = 0
 
     ; Canal 2: fanfarra da bandeira, melodia de Game Over ou música completa (464 tempos).
@@ -36,7 +38,23 @@ função atualizar_audio(Jogo j) devolve vazio:
                 som_tocar(fd, 130)
             j.indice_fanfarra = j.indice_fanfarra + 1
         devolver
-    se (j.quadro resto 5) igual 0:
+    se j.ecra igual 1 e j.jogador.tempo_estrela maior_que 0:
+        se (j.quadro resto 3) igual 0:
+            inteiro_64 n_est = comprimento(j.melodia_estrela)
+            inteiro_64 fe = j.melodia_estrela[j.indice_estrela]
+            inteiro_64 fbe = j.baixo_estrela[j.indice_estrela]
+            se fe maior_que 0:
+                som_tocar(fe, 115)
+            se fbe maior_que 0:
+                som_tocar(fbe, 120)
+            j.indice_estrela = j.indice_estrela + 1
+            se j.indice_estrela maior_ou_igual n_est:
+                j.indice_estrela = 0
+        devolver
+    inteiro_64 passo_ritmo = 5
+    se j.ecra igual 1 e j.tempo_restante menor_ou_igual 100:
+        passo_ritmo = 4
+    se (j.quadro resto passo_ritmo) igual 0:
         inteiro_64 n_notas = comprimento(j.melodia)
         inteiro_64 freq = j.melodia[j.indice_nota]
         inteiro_64 freq_bx = j.baixo[j.indice_nota]

@@ -82,9 +82,12 @@ estrutura Jogo:
     lista[Particula] particulas
     lista melodia
     lista baixo
+    lista melodia_estrela
+    lista baixo_estrela
     lista fanfarra_vitoria
     lista melodia_derrota
     inteiro_64 indice_nota
+    inteiro_64 indice_estrela
     inteiro_64 indice_fanfarra
     booleano musica_ativa
     booleano tecla_m_anterior
@@ -95,6 +98,7 @@ estrutura Jogo:
     inteiro_64 sfx_f1
     inteiro_64 sfx_f2
     inteiro_64 sfx_f3
+    inteiro_64 sfx_f4
     inteiro_64 sfx_passo
     inteiro_64 bump_bx
     inteiro_64 bump_by
@@ -123,6 +127,14 @@ função tocar_efeito(Jogo j, inteiro_64 f1, inteiro_64 f2, inteiro_64 f3) devol
     j.sfx_f1 = f1
     j.sfx_f2 = f2
     j.sfx_f3 = f3
+    j.sfx_f4 = 0
+    j.sfx_passo = 1
+
+função tocar_efeito4(Jogo j, inteiro_64 f1, inteiro_64 f2, inteiro_64 f3, inteiro_64 f4) devolve vazio:
+    j.sfx_f1 = f1
+    j.sfx_f2 = f2
+    j.sfx_f3 = f3
+    j.sfx_f4 = f4
     j.sfx_passo = 1
 
 função criar_particulas devolve lista[Particula]:
@@ -163,6 +175,7 @@ função iniciar_nivel(Jogo j, inteiro_64 num_nivel, booleano manter_poder) devo
     j.efeito_moeda = EfeitoMoeda(falso, 0, 0, 0)
     j.particulas = criar_particulas()
     j.indice_fanfarra = 0
+    j.indice_estrela = 0
 
     inteiro_64 vidas_act = j.jogador.vidas
     se vidas_act menor_ou_igual 0:
@@ -203,10 +216,12 @@ função criar_jogo devolve Jogo:
     lista[Particula] parts = criar_particulas()
     lista mel = criar_melodia_completa()
     lista bx_mus = criar_baixo_completo()
+    lista mel_e = criar_melodia_estrela()
+    lista bx_e = criar_baixo_estrela()
     lista fan_v = criar_fanfarra_vitoria()
     lista mel_d = criar_melodia_derrota()
     inteiro_64 tot = total_niveis()
-    devolver Jogo(0, 1, 1, 1, tot, def1.tema, def1.largura, def1.altura, def1.meta_x, def1.mapa, jog, cog, bs_fogo, def1.inimigos, ef_m, parts, mel, bx_mus, fan_v, mel_d, 0, 0, verdadeiro, falso, falso, falso, falso, falso, 0, 0, 0, 0, -1, -1, 0, 0, def1.tempo_limite, 0, 0, 4 * 16 + 3)
+    devolver Jogo(0, 1, 1, 1, tot, def1.tema, def1.largura, def1.altura, def1.meta_x, def1.mapa, jog, cog, bs_fogo, def1.inimigos, ef_m, parts, mel, bx_mus, mel_e, bx_e, fan_v, mel_d, 0, 0, 0, verdadeiro, falso, falso, falso, falso, falso, 0, 0, 0, 0, 0, -1, -1, 0, 0, def1.tempo_limite, 0, 0, 4 * 16 + 3)
 
 função altura_jogador(Jogador jog) devolve inteiro_64:
     se jog.grande e não jog.agachado:

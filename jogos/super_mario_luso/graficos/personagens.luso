@@ -2,9 +2,15 @@
 ; Módulo Gráfico: Sprites dos Personagens e Poderes — Super Mário Luso 2D
 ; ============================================================================
 
-função desenhar_mario_sprite(ponteiro jan, inteiro_64 sx, inteiro_64 sy, inteiro_64 h, inteiro_64 dir, booleano no_chao, inteiro_64 vx, inteiro_64 quadro, inteiro_64 poder, inteiro_64 tempo_estrela, booleano agachado, booleano olhar_cima, booleano olhar_baixo, booleano travar, inteiro_64 tempo_transformar, inteiro_64 tempo_disparo, booleano no_mastro) devolve vazio:
+função desenhar_mario_sprite(ponteiro jan, inteiro_64 sx, inteiro_64 sy, inteiro_64 h, inteiro_64 dir, booleano no_chao, inteiro_64 vx, inteiro_64 quadro, inteiro_64 poder, inteiro_64 tempo_estrela, booleano agachado, booleano olhar_cima, booleano olhar_baixo, booleano travar, inteiro_64 tempo_transformar, inteiro_64 tempo_disparo, booleano no_mastro, booleano segurando_casco) devolve vazio:
     se tempo_transformar maior_que 0 e (tempo_transformar resto 4) igual 1:
         devolver
+    inteiro_64 h_ef = h
+    se tempo_transformar maior_que 0:
+        se ((tempo_transformar / 2) resto 2) igual 0:
+            h_ef = 42
+        se_não:
+            h_ef = 66
 
     inteiro_64 dy_rosto = 0
     se olhar_cima:
@@ -119,7 +125,7 @@ função desenhar_mario_sprite(ponteiro jan, inteiro_64 sx, inteiro_64 sy, intei
         janela_retângulo(jan, sx + 18, sy + 19, 3, 2, 0x4A2008)
 
     ; 3. Camisola, luvas arredondadas com linha de dedos e jardineiras.
-    inteiro_64 corpo_h = h - 33
+    inteiro_64 corpo_h = h_ef - 33
     janela_retângulo(jan, sx + 3, sy + 25, 30, corpo_h, c_bone_esc)
     janela_retângulo(jan, sx + 4, sy + 25, 28, corpo_h - 1, c_bone)
     janela_retângulo(jan, sx + 12, sy + 25, 12, 2, c_bone_brilho)
@@ -135,6 +141,13 @@ função desenhar_mario_sprite(ponteiro jan, inteiro_64 sx, inteiro_64 sy, intei
     se no_mastro:
         janela_retângulo(jan, sx + 28, sy + 22, 8, 6, 0xFFFFFF)
         janela_retângulo(jan, sx + 28, sy + 29, 8, 6, 0xDCE6F2)
+    se_não_se segurando_casco:
+        se dir maior_ou_igual 0:
+            janela_retângulo(jan, sx + 28, sy + 26, 12, 6, c_bone)
+            janela_retângulo(jan, sx + 37, sy + 25, 7, 7, 0xFFFFFF)
+        se_não:
+            janela_retângulo(jan, sx - 4, sy + 26, 12, 6, c_bone)
+            janela_retângulo(jan, sx - 8, sy + 25, 7, 7, 0xFFFFFF)
     se_não_se tempo_disparo maior_que 0:
         se dir maior_ou_igual 0:
             janela_retângulo(jan, sx + 30, sy + 26, 9, 6, c_bone)
@@ -179,14 +192,14 @@ função desenhar_mario_sprite(ponteiro jan, inteiro_64 sx, inteiro_64 sy, intei
     janela_retângulo(jan, sx + 23, sy + 31, 1, 1, 0xFFFFFF)
 
     ; 4. Botas arredondadas com sola e brilho.
-    janela_retângulo(jan, sx + 3 - passo, sy + h - 9, 12, 9, 0x280E04)
-    janela_retângulo(jan, sx + 2 - passo, sy + h - 7, 14, 7, 0x280E04)
-    janela_retângulo(jan, sx + 4 - passo, sy + h - 8, 10, 5, 0x6E3212)
-    janela_retângulo(jan, sx + 5 - passo, sy + h - 7, 5, 2, 0xAD5E30)
-    janela_retângulo(jan, sx + 21 + passo, sy + h - 9, 12, 9, 0x280E04)
-    janela_retângulo(jan, sx + 20 + passo, sy + h - 7, 14, 7, 0x280E04)
-    janela_retângulo(jan, sx + 22 + passo, sy + h - 8, 10, 5, 0x6E3212)
-    janela_retângulo(jan, sx + 23 + passo, sy + h - 7, 5, 2, 0xAD5E30)
+    janela_retângulo(jan, sx + 3 - passo, sy + h_ef - 9, 12, 9, 0x280E04)
+    janela_retângulo(jan, sx + 2 - passo, sy + h_ef - 7, 14, 7, 0x280E04)
+    janela_retângulo(jan, sx + 4 - passo, sy + h_ef - 8, 10, 5, 0x6E3212)
+    janela_retângulo(jan, sx + 5 - passo, sy + h_ef - 7, 5, 2, 0xAD5E30)
+    janela_retângulo(jan, sx + 21 + passo, sy + h_ef - 9, 12, 9, 0x280E04)
+    janela_retângulo(jan, sx + 20 + passo, sy + h_ef - 7, 14, 7, 0x280E04)
+    janela_retângulo(jan, sx + 22 + passo, sy + h_ef - 8, 10, 5, 0x6E3212)
+    janela_retângulo(jan, sx + 23 + passo, sy + h_ef - 7, 5, 2, 0xAD5E30)
 
 função desenhar_goomba_esmagado_sprite(ponteiro jan, inteiro_64 sx, inteiro_64 sy) devolve vazio:
     ; Goomba esmagado após ser pisado pelo Mário.

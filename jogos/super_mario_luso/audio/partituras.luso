@@ -88,3 +88,11 @@ função criar_fanfarra_vitoria devolve lista:
 função criar_melodia_derrota devolve lista:
     ; Cadência descendente clássica de fim de jogo.
     devolver [523, 0, 392, 0, 330, 0, 440, 494, 440, 415, 466, 415, 392, 349, 392, 0]
+
+função criar_melodia_estrela devolve lista:
+    ; Tema energético clássico de invencibilidade (Estrela, 32 tempos).
+    devolver [1047, 1047, 1047, 880, 1047, 0, 1047, 880, 988, 988, 988, 784, 988, 0, 988, 784, 1047, 1047, 1047, 880, 1047, 1319, 1047, 880, 988, 988, 988, 784, 988, 1175, 988, 784]
+
+função criar_baixo_estrela devolve lista:
+    ; Linha de baixo da Estrela sincronizada (32 tempos).
+    devolver [175, 0, 262, 175, 0, 262, 220, 262, 165, 0, 247, 165, 0, 247, 196, 247, 175, 0, 262, 175, 0, 262, 220, 262, 165, 0, 247, 165, 0, 247, 196, 247]
