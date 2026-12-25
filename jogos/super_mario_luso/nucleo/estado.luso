@@ -155,9 +155,14 @@ função criar_bolas_fogo devolve lista[BolaFogo]:
 
 função iniciar_nivel(Jogo j, inteiro_64 num_nivel, booleano manter_poder) devolve vazio:
     DefinicaoNivel def = carregar_nivel(num_nivel)
+    inteiro_64 tema_anterior = j.tema
     j.ecra = 1
     j.nivel_atual = def.numero
     j.tema = def.tema
+    se def.tema diferente tema_anterior:
+        j.melodia = criar_melodia_tema(def.tema)
+        j.baixo = criar_baixo_tema(def.tema)
+        j.indice_nota = 0
     j.largura = def.largura
     j.altura = def.altura
     j.meta_x = def.meta_x
@@ -214,8 +219,8 @@ função criar_jogo devolve Jogo:
     lista[BolaFogo] bs_fogo = criar_bolas_fogo()
     EfeitoMoeda ef_m = EfeitoMoeda(falso, 0, 0, 0)
     lista[Particula] parts = criar_particulas()
-    lista mel = criar_melodia_completa()
-    lista bx_mus = criar_baixo_completo()
+    lista mel = criar_melodia_tema(def1.tema)
+    lista bx_mus = criar_baixo_tema(def1.tema)
     lista mel_e = criar_melodia_estrela()
     lista bx_e = criar_baixo_estrela()
     lista fan_v = criar_fanfarra_vitoria()

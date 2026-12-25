@@ -52,8 +52,10 @@ função atualizar_audio(Jogo j) devolve vazio:
                 j.indice_estrela = 0
         devolver
     inteiro_64 passo_ritmo = 5
-    se j.ecra igual 1 e j.tempo_restante menor_ou_igual 100:
+    se j.ecra igual 1 e j.tema igual 5:
         passo_ritmo = 4
+    se j.ecra igual 1 e j.tempo_restante menor_ou_igual 100:
+        passo_ritmo = passo_ritmo - 1
     se (j.quadro resto passo_ritmo) igual 0:
         inteiro_64 n_notas = comprimento(j.melodia)
         inteiro_64 freq = j.melodia[j.indice_nota]
@@ -64,6 +66,9 @@ função atualizar_audio(Jogo j) devolve vazio:
             som_tocar(freq_bx, 145)
         j.indice_nota = j.indice_nota + 1
         se j.indice_nota maior_ou_igual n_notas:
-            ; Loop contínuo regressa ao início da Secção A (índice 16), sem repetir a introdução.
-            j.indice_nota = 16
+            ; Loop contínuo: Tema 1 regressa após a introdução (índice 16); restantes temas ao índice 0.
+            se j.tema igual 1:
+                j.indice_nota = 16
+            se_não:
+                j.indice_nota = 0
 
