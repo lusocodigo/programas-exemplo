@@ -2,7 +2,7 @@
 
 # Programas de Exemplo em LusoCódigo (`.luso`)
 
-[![Linguagem LusoCódigo](https://img.shields.io/badge/LusoC%C3%B3digo-%3E%3D0.4.1-0d9488?style=for-the-badge)](https://github.com/lusocodigo/lusocodigo)
+[![Linguagem LusoCódigo](https://img.shields.io/badge/LusoC%C3%B3digo-%3E%3D0.4.2-0d9488?style=for-the-badge)](https://github.com/lusocodigo/lusocodigo)
 [![Jogar Demo WebAssembly](https://img.shields.io/badge/%E2%96%B6%20Jogar%20no%20Navegador-Super%20M%C3%A1rio%20Luso%202D-22c55e?style=for-the-badge)](https://lusocodigo.org/jogos/super-mario-luso/)
 [![Licença MIT](https://img.shields.io/badge/licen%C3%A7a-MIT-e5b94e?style=for-the-badge)](LICENSE)
 
@@ -18,7 +18,7 @@ Repositório oficial de programas de exemplo, jogos e demonstrações escritos e
 
 ## Requisitos
 
-- **Compilador LusoCódigo** (`>= 0.4.1`), disponível **sem Python** (download direto em [lusocodigo.org/transferencias/](https://lusocodigo.org/transferencias/)) ou através do **PyPI**:
+- **Compilador LusoCódigo** (`>= 0.4.2`), disponível **sem Python** (download direto em [lusocodigo.org/transferencias/](https://lusocodigo.org/transferencias/)) ou através do **PyPI**:
 
 ```bash
 python -m pip install lusocodigo
