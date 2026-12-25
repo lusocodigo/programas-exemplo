@@ -2,9 +2,8 @@
 ; Super Mário Luso 2D — Jogo Gráfico Nativo e Autónomo em LusoCódigo (Nível 3)
 ; ============================================================================
 ; 100% LusoCódigo puro, sem Python e sem bibliotecas externas.
-; Compila diretamente para um único executável Windows (.exe) com janela 2D
-; (320x192 a escala 3x = 960x576), pixel-art, partículas, HUD numérica e
-; teclado em tempo real.
+; Mapa 100x12 em 3 zonas, música chiptune sequenciada, efeitos sonoros em
+; arpejo, partículas festivas, flores, sol, montanhas e suporte táctil web.
 ;
 ; Controlos:
 ;   Setas Esquerda/Direita ou A/D : Mover
@@ -74,6 +73,13 @@ estrutura Jogo:
     inteiro_64 indice_nota
     booleano musica_ativa
     booleano tecla_m_anterior
+    inteiro_64 sfx_f1
+    inteiro_64 sfx_f2
+    inteiro_64 sfx_f3
+    inteiro_64 sfx_passo
+    inteiro_64 bump_bx
+    inteiro_64 bump_by
+    inteiro_64 bump_vida
     inteiro_64 quadro
     inteiro_64 tempo_restante
     inteiro_64 camara_x
@@ -102,6 +108,12 @@ função preencher_faixa(lista[inteiro_64] mapa, inteiro_64 largura, inteiro_64 
         mapa[indice_mapa(largura, bx, by)] = codigo
         bx = bx + 1
 
+função tocar_efeito(Jogo j, inteiro_64 f1, inteiro_64 f2, inteiro_64 f3) devolve vazio:
+    j.sfx_f1 = f1
+    j.sfx_f2 = f2
+    j.sfx_f3 = f3
+    j.sfx_passo = 1
+
 função construir_mapa(inteiro_64 largura, inteiro_64 altura) devolve lista[inteiro_64]:
     lista[inteiro_64] mapa = []
     inteiro_64 total = largura * altura
@@ -110,18 +122,20 @@ função construir_mapa(inteiro_64 largura, inteiro_64 altura) devolve lista[int
         adicionar(mapa, 0)
         i = i + 1
 
-    ; Chão principal (linhas 10 e 11) com dois abismos (23..24 e 40..41).
+    ; Chão em 4 troços com 3 abismos (23..24, 40..41, 66..68, 74..76).
     preencher_faixa(mapa, largura, 10, 0, 22, 1)
     preencher_faixa(mapa, largura, 11, 0, 22, 1)
     preencher_faixa(mapa, largura, 10, 25, 39, 1)
     preencher_faixa(mapa, largura, 11, 25, 39, 1)
-    preencher_faixa(mapa, largura, 10, 42, 59, 1)
-    preencher_faixa(mapa, largura, 11, 42, 59, 1)
+    preencher_faixa(mapa, largura, 10, 42, 65, 1)
+    preencher_faixa(mapa, largura, 11, 42, 65, 1)
+    preencher_faixa(mapa, largura, 10, 69, 73, 1)
+    preencher_faixa(mapa, largura, 11, 69, 73, 1)
+    preencher_faixa(mapa, largura, 10, 77, 99, 1)
+    preencher_faixa(mapa, largura, 11, 77, 99, 1)
 
-    ; Bloco ? inicial.
+    ; --- Zona 1 (0..32) ---
     mapa[indice_mapa(largura, 6, 7)] = 3
-
-    ; Plataforma de tijolos e blocos surpresa (cogumelo em x=11).
     mapa[indice_mapa(largura, 9, 7)] = 2
     mapa[indice_mapa(largura, 10, 7)] = 3
     mapa[indice_mapa(largura, 11, 7)] = 9
@@ -129,55 +143,73 @@ função construir_mapa(inteiro_64 largura, inteiro_64 altura) devolve lista[int
     mapa[indice_mapa(largura, 13, 7)] = 3
     mapa[indice_mapa(largura, 11, 4)] = 3
 
-    ; Primeiro cano (largura 2 blocos = 32 px).
-    mapa[indice_mapa(largura, 16, 8)] = 6
-    mapa[indice_mapa(largura, 16, 9)] = 6
-    mapa[indice_mapa(largura, 17, 8)] = 6
-    mapa[indice_mapa(largura, 17, 9)] = 6
+    ; 1.º cano (altura 2).
+    preencher_faixa(mapa, largura, 8, 16, 17, 6)
+    preencher_faixa(mapa, largura, 9, 16, 17, 6)
 
-    ; Moedas sobre o primeiro abismo.
+    ; Moedas sobre o 1.º abismo.
     mapa[indice_mapa(largura, 23, 7)] = 5
     mapa[indice_mapa(largura, 24, 7)] = 5
 
-    ; Segundo cano e plataforma elevada.
-    mapa[indice_mapa(largura, 27, 7)] = 6
-    mapa[indice_mapa(largura, 27, 8)] = 6
-    mapa[indice_mapa(largura, 27, 9)] = 6
-    mapa[indice_mapa(largura, 28, 7)] = 6
-    mapa[indice_mapa(largura, 28, 8)] = 6
-    mapa[indice_mapa(largura, 28, 9)] = 6
+    ; 2.º cano (altura 3).
+    preencher_faixa(mapa, largura, 7, 27, 28, 6)
+    preencher_faixa(mapa, largura, 8, 27, 28, 6)
+    preencher_faixa(mapa, largura, 9, 27, 28, 6)
 
+    ; --- Zona 2 (33..68): Plataformas em 2 andares e 2.º cogumelo ---
     preencher_faixa(mapa, largura, 7, 31, 36, 2)
     mapa[indice_mapa(largura, 33, 7)] = 3
     mapa[indice_mapa(largura, 34, 7)] = 3
-    mapa[indice_mapa(largura, 32, 5)] = 5
-    mapa[indice_mapa(largura, 33, 5)] = 5
-    mapa[indice_mapa(largura, 34, 5)] = 5
-    mapa[indice_mapa(largura, 35, 5)] = 5
+    preencher_faixa(mapa, largura, 5, 32, 35, 5)
 
-    ; Moedas sobre o segundo abismo.
     mapa[indice_mapa(largura, 40, 6)] = 5
     mapa[indice_mapa(largura, 41, 6)] = 5
 
-    ; Escada de pedra antes da bandeira.
-    mapa[indice_mapa(largura, 46, 9)] = 8
-    mapa[indice_mapa(largura, 47, 8)] = 8
-    mapa[indice_mapa(largura, 47, 9)] = 8
-    mapa[indice_mapa(largura, 48, 7)] = 8
-    mapa[indice_mapa(largura, 48, 8)] = 8
-    mapa[indice_mapa(largura, 48, 9)] = 8
-    mapa[indice_mapa(largura, 49, 6)] = 8
-    mapa[indice_mapa(largura, 49, 7)] = 8
-    mapa[indice_mapa(largura, 49, 8)] = 8
-    mapa[indice_mapa(largura, 49, 9)] = 8
+    preencher_faixa(mapa, largura, 7, 45, 51, 2)
+    mapa[indice_mapa(largura, 47, 7)] = 3
+    mapa[indice_mapa(largura, 49, 7)] = 9
+    preencher_faixa(mapa, largura, 4, 47, 53, 2)
+    mapa[indice_mapa(largura, 50, 4)] = 3
+    preencher_faixa(mapa, largura, 2, 48, 52, 5)
 
-    ; Mastro e bandeira de meta na coluna 54.
-    mapa[indice_mapa(largura, 54, 4)] = 7
-    mapa[indice_mapa(largura, 54, 5)] = 7
-    mapa[indice_mapa(largura, 54, 6)] = 7
-    mapa[indice_mapa(largura, 54, 7)] = 7
-    mapa[indice_mapa(largura, 54, 8)] = 7
-    mapa[indice_mapa(largura, 54, 9)] = 7
+    ; Corredor de moedas e 3.º cano (altura 3).
+    mapa[indice_mapa(largura, 56, 7)] = 3
+    mapa[indice_mapa(largura, 58, 7)] = 5
+    mapa[indice_mapa(largura, 59, 7)] = 5
+    preencher_faixa(mapa, largura, 7, 62, 63, 6)
+    preencher_faixa(mapa, largura, 8, 62, 63, 6)
+    preencher_faixa(mapa, largura, 9, 62, 63, 6)
+
+    ; --- Zona 3 (69..99): Ponte elevada, escada final e bandeira ---
+    preencher_faixa(mapa, largura, 6, 66, 68, 5)
+    preencher_faixa(mapa, largura, 7, 73, 77, 2)
+    mapa[indice_mapa(largura, 75, 7)] = 3
+    preencher_faixa(mapa, largura, 5, 74, 76, 5)
+
+    ; Escada de pedra (5 degraus antes da bandeira).
+    mapa[indice_mapa(largura, 83, 9)] = 8
+    preencher_faixa(mapa, largura, 8, 84, 84, 8)
+    preencher_faixa(mapa, largura, 9, 84, 84, 8)
+    preencher_faixa(mapa, largura, 7, 85, 85, 8)
+    preencher_faixa(mapa, largura, 8, 85, 85, 8)
+    preencher_faixa(mapa, largura, 9, 85, 85, 8)
+    preencher_faixa(mapa, largura, 6, 86, 86, 8)
+    preencher_faixa(mapa, largura, 7, 86, 86, 8)
+    preencher_faixa(mapa, largura, 8, 86, 86, 8)
+    preencher_faixa(mapa, largura, 9, 86, 86, 8)
+    preencher_faixa(mapa, largura, 5, 87, 88, 8)
+    preencher_faixa(mapa, largura, 6, 87, 88, 8)
+    preencher_faixa(mapa, largura, 7, 87, 88, 8)
+    preencher_faixa(mapa, largura, 8, 87, 88, 8)
+    preencher_faixa(mapa, largura, 9, 87, 88, 8)
+
+    ; Mastro e bandeira de meta na coluna 92.
+    mapa[indice_mapa(largura, 92, 4)] = 7
+    mapa[indice_mapa(largura, 92, 5)] = 7
+    mapa[indice_mapa(largura, 92, 6)] = 7
+    mapa[indice_mapa(largura, 92, 7)] = 7
+    mapa[indice_mapa(largura, 92, 8)] = 7
+    mapa[indice_mapa(largura, 92, 9)] = 7
 
     devolver mapa
 
@@ -188,7 +220,11 @@ função criar_inimigos devolve lista[Inimigo]:
     adicionar(lista_ini, Inimigo(verdadeiro, 32 * 16, 9 * 16 + 2, -1, 0))
     adicionar(lista_ini, Inimigo(verdadeiro, 34 * 16, 6 * 16 + 2, 1, 0))
     adicionar(lista_ini, Inimigo(verdadeiro, 37 * 16, 9 * 16 + 2, 1, 0))
-    adicionar(lista_ini, Inimigo(verdadeiro, 44 * 16, 9 * 16 + 2, -1, 0))
+    adicionar(lista_ini, Inimigo(verdadeiro, 48 * 16, 9 * 16 + 2, -1, 0))
+    adicionar(lista_ini, Inimigo(verdadeiro, 50 * 16, 3 * 16 + 2, -1, 0))
+    adicionar(lista_ini, Inimigo(verdadeiro, 58 * 16, 9 * 16 + 2, 1, 0))
+    adicionar(lista_ini, Inimigo(verdadeiro, 71 * 16, 9 * 16 + 2, -1, 0))
+    adicionar(lista_ini, Inimigo(verdadeiro, 80 * 16, 9 * 16 + 2, -1, 0))
     devolver lista_ini
 
 função criar_particulas devolve lista[Particula]:
@@ -200,11 +236,11 @@ função criar_particulas devolve lista[Particula]:
     devolver ps
 
 função criar_melodia devolve lista:
-    ; Tema chiptune alegre em Dó maior (0 = pausa).
-    devolver [659, 659, 0, 659, 0, 523, 659, 0, 784, 0, 0, 0, 392, 0, 0, 0, 523, 0, 0, 392, 0, 0, 330, 0, 0, 440, 0, 494, 0, 466, 440, 0]
+    ; Melodia chiptune em Dó maior (frequências em Hz, 0 = pausa).
+    devolver [659, 659, 0, 659, 0, 523, 659, 0, 784, 0, 0, 0, 392, 0, 0, 0, 523, 0, 0, 392, 0, 0, 330, 0, 0, 440, 0, 494, 0, 466, 440, 0, 392, 659, 784, 880, 0, 698, 784, 0, 659, 0, 523, 587, 494, 0, 0, 0]
 
 função criar_jogo devolve Jogo:
-    inteiro_64 largura = 60
+    inteiro_64 largura = 100
     inteiro_64 altura = 12
     lista[inteiro_64] mapa = construir_mapa(largura, altura)
     Jogador jog = Jogador(32, 9 * 16 + 2, 0, 0, 1, falso, verdadeiro, 4, 0, 0, 3, 0, 0, falso, falso)
@@ -213,7 +249,7 @@ função criar_jogo devolve Jogo:
     EfeitoMoeda ef_m = EfeitoMoeda(falso, 0, 0, 0)
     lista[Particula] parts = criar_particulas()
     lista mel = criar_melodia()
-    devolver Jogo(largura, altura, mapa, jog, cog, inimigos, ef_m, parts, mel, 0, verdadeiro, falso, 0, 300, 0, 4 * 16 + 3)
+    devolver Jogo(largura, altura, mapa, jog, cog, inimigos, ef_m, parts, mel, 0, verdadeiro, falso, 0, 0, 0, 0, -1, -1, 0, 0, 400, 0, 4 * 16 + 3)
 
 função altura_jogador(Jogador jog) devolve inteiro_64:
     se jog.grande:
@@ -316,21 +352,20 @@ função verificar_coletaveis_e_meta(Jogo j) devolve vazio:
                 alterar_bloco(j, bx, by, 0)
                 j.jogador.moedas = j.jogador.moedas + 1
                 j.jogador.pontos = j.jogador.pontos + 100
-                som_tocar(988, 45)
-                som_tocar(1319, 80)
+                tocar_efeito(j, 988, 1319, 0)
             se_não_se bloco igual 7 e não j.jogador.vitoria:
                 j.jogador.vitoria = verdadeiro
                 j.jogador.pontos = j.jogador.pontos + 1000 + j.jogador.vidas * 500 + j.jogador.moedas * 50 + j.tempo_restante * 5
-                som_tocar(523, 80)
-                som_tocar(659, 80)
-                som_tocar(784, 80)
-                som_tocar(1046, 180)
+                tocar_efeito(j, 523, 659, 1046)
                 gerar_fogo_artificio(j, j.jogador.x, j.jogador.y - 16)
             bx = bx + 1
         by = by + 1
 
 função ativar_bloco_por_baixo(Jogo j, inteiro_64 bx, inteiro_64 by) devolve vazio:
     inteiro_64 bloco = obter_bloco(j, bx, by)
+    j.bump_bx = bx
+    j.bump_by = by
+    j.bump_vida = 6
     se bloco igual 3:
         alterar_bloco(j, bx, by, 4)
         j.jogador.moedas = j.jogador.moedas + 1
@@ -339,8 +374,7 @@ função ativar_bloco_por_baixo(Jogo j, inteiro_64 bx, inteiro_64 by) devolve va
         j.efeito_moeda.x = bx * 16 + 4
         j.efeito_moeda.y = (by - 1) * 16 + 2
         j.efeito_moeda.vida = 14
-        som_tocar(988, 45)
-        som_tocar(1319, 80)
+        tocar_efeito(j, 988, 1319, 0)
     se_não_se bloco igual 9:
         alterar_bloco(j, bx, by, 4)
         j.cogumelo.ativo = verdadeiro
@@ -348,13 +382,15 @@ função ativar_bloco_por_baixo(Jogo j, inteiro_64 bx, inteiro_64 by) devolve va
         j.cogumelo.y = (by - 1) * 16 + 2
         j.cogumelo.vx = 2
         j.cogumelo.vy = 0
-        som_tocar(523, 50)
-        som_tocar(784, 70)
-    se_não_se bloco igual 2 e j.jogador.grande:
-        alterar_bloco(j, bx, by, 0)
-        j.jogador.pontos = j.jogador.pontos + 50
-        gerar_estilhacos(j, bx, by)
-        som_tocar(150, 60)
+        tocar_efeito(j, 523, 659, 784)
+    se_não_se bloco igual 2:
+        se j.jogador.grande:
+            alterar_bloco(j, bx, by, 0)
+            j.jogador.pontos = j.jogador.pontos + 50
+            gerar_estilhacos(j, bx, by)
+            tocar_efeito(j, 180, 120, 0)
+        se_não:
+            tocar_efeito(j, 160, 0, 0)
 
 função aplicar_dano(Jogo j, booleano queda_abismo) devolve vazio:
     se não queda_abismo e j.jogador.invencivel maior_que 0:
@@ -363,13 +399,11 @@ função aplicar_dano(Jogo j, booleano queda_abismo) devolve vazio:
         j.jogador.grande = falso
         j.jogador.y = j.jogador.y + 8
         j.jogador.invencivel = 45
-        som_tocar(300, 60)
-        som_tocar(180, 110)
+        tocar_efeito(j, 330, 247, 185)
         devolver
     j.jogador.grande = falso
     j.jogador.vidas = j.jogador.vidas - 1
-    som_tocar(260, 70)
-    som_tocar(150, 140)
+    tocar_efeito(j, 260, 196, 130)
     se j.jogador.vidas maior_que 0:
         j.jogador.x = 32
         j.jogador.y = 9 * 16 + 2
@@ -407,7 +441,6 @@ função atualizar_jogador(Jogo j, booleano esq, booleano dir, booleano saltar, 
         se_não_se j.jogador.vx menor_que 0:
             j.jogador.vx = j.jogador.vx + 1
 
-    ; Jump buffering + coyote time para saltos mais responsivos.
     se saltar:
         j.jogador.buffer_salto = 5
     se_não_se j.jogador.buffer_salto maior_que 0:
@@ -426,8 +459,7 @@ função atualizar_jogador(Jogo j, booleano esq, booleano dir, booleano saltar, 
         j.jogador.no_chao = falso
         j.jogador.coyote = 0
         j.jogador.buffer_salto = 0
-        som_tocar(440, 45)
-        som_tocar(660, 55)
+        tocar_efeito(j, 440, 660, 0)
 
     se não saltar e j.jogador.vy menor_que -4:
         j.jogador.vy = -4
@@ -523,10 +555,7 @@ função atualizar_cogumelo(Jogo j) devolve vazio:
             j.jogador.pontos = j.jogador.pontos + 500
         se_não:
             j.jogador.pontos = j.jogador.pontos + 300
-        som_tocar(523, 50)
-        som_tocar(659, 50)
-        som_tocar(784, 50)
-        som_tocar(1046, 90)
+        tocar_efeito(j, 523, 784, 1046)
 
 função atualizar_inimigos(Jogo j) devolve vazio:
     inteiro_64 jh = altura_jogador(j.jogador)
@@ -565,13 +594,15 @@ função atualizar_inimigos(Jogo j) devolve vazio:
                 ini.vivo = falso
                 j.jogador.vy = -7
                 j.jogador.pontos = j.jogador.pontos + 200
-                som_tocar(330, 40)
-                som_tocar(587, 65)
+                tocar_efeito(j, 330, 587, 0)
             se_não:
                 ini.vx = 0 - ini.vx
                 aplicar_dano(j, falso)
 
 função atualizar_efeitos(Jogo j) devolve vazio:
+    se j.bump_vida maior_que 0:
+        j.bump_vida = j.bump_vida - 1
+
     se j.efeito_moeda.ativo:
         j.efeito_moeda.y = j.efeito_moeda.y - 2
         j.efeito_moeda.vida = j.efeito_moeda.vida - 1
@@ -589,20 +620,36 @@ função atualizar_efeitos(Jogo j) devolve vazio:
 
     se j.jogador.vitoria e j.altura_bandeira menor_que 9 * 16:
         j.altura_bandeira = j.altura_bandeira + 2
-    se j.jogador.vitoria e (j.quadro resto 24) igual 0:
-        gerar_fogo_artificio(j, 55 * 16, 4 * 16)
+    se j.jogador.vitoria e (j.quadro resto 22) igual 0:
+        gerar_fogo_artificio(j, 93 * 16, 4 * 16)
 
-função atualizar_musica(Jogo j) devolve vazio:
+função atualizar_audio(Jogo j) devolve vazio:
+    ; Sequenciador de efeitos sonoros (1 nota limpa por intervalo, sem choque).
+    se j.sfx_passo maior_que 0:
+        se (j.quadro resto 2) igual 0:
+            inteiro_64 freq_sfx = 0
+            se j.sfx_passo igual 1:
+                freq_sfx = j.sfx_f1
+            se_não_se j.sfx_passo igual 2:
+                freq_sfx = j.sfx_f2
+            se_não_se j.sfx_passo igual 3:
+                freq_sfx = j.sfx_f3
+            se freq_sfx maior_que 0:
+                som_tocar(freq_sfx, 75)
+            j.sfx_passo = j.sfx_passo + 1
+            se j.sfx_passo maior_que 3:
+                j.sfx_passo = 0
+        devolver
+
     se não j.musica_ativa ou j.jogador.vitoria ou j.jogador.fim_jogo:
         devolver
-    se (j.quadro resto 6) igual 0:
+    se (j.quadro resto 5) igual 0:
         inteiro_64 n_notas = comprimento(j.melodia)
         inteiro_64 freq = j.melodia[j.indice_nota]
         se freq maior_que 0:
-            som_tocar(freq, 105)
+            som_tocar(freq, 130)
         j.indice_nota = (j.indice_nota + 1) resto n_notas
 
-; Desenha um dígito 0..9 em pixel-art 3x5.
 função desenhar_digito(ponteiro jan, inteiro_64 x, inteiro_64 y, inteiro_64 d, inteiro_64 cor) devolve vazio:
     se d igual 0:
         janela_retângulo(jan, x, y, 3, 1, cor)
@@ -668,12 +715,11 @@ função desenhar_numero(ponteiro jan, inteiro_64 x, inteiro_64 y, inteiro_64 va
         pos = pos - 1
 
 função desenhar_fundo(ponteiro jan, Jogo j) devolve vazio:
-    ; Céu em gradiente suave (3 faixas horizontais).
     janela_limpar(jan, 0x3C78F0)
     janela_retângulo(jan, 0, 56, 320, 64, 0x5C94FC)
     janela_retângulo(jan, 0, 120, 320, 72, 0x82B4FF)
 
-    ; Sol pixel-art no canto superior direito.
+    ; Sol pixel-art.
     janela_retângulo(jan, 274, 22, 18, 18, 0xFCE040)
     janela_retângulo(jan, 277, 20, 12, 22, 0xFFF090)
     janela_retângulo(jan, 272, 25, 22, 12, 0xFFF090)
@@ -690,7 +736,7 @@ função desenhar_fundo(ponteiro jan, Jogo j) devolve vazio:
         janela_retângulo(jan, mx + 58, 100, 16, 6, 0xDCEBFF)
         im = im + 1
 
-    ; Colinas em degraus suaves estilo NES com contorno e relevo.
+    ; Colinas em degraus estilo NES.
     inteiro_64 desloc_col = (j.camara_x / 3) resto 180
     inteiro_64 i = -1
     enquanto i menor_que 3:
@@ -716,9 +762,9 @@ função desenhar_fundo(ponteiro jan, Jogo j) devolve vazio:
         janela_retângulo(jan, nx + 12, ny, 14, 4, 0xFFFFFF)
         i = i + 1
 
-    ; Pássaros animados a voar no céu.
+    ; Pássaros animados a voar.
     inteiro_64 asa = (j.quadro / 8) resto 2
-    inteiro_64 px_p = (320 - ((j.quadro + j.camara_x / 4) resto 340))
+    inteiro_64 px_p = 320 - ((j.quadro + j.camara_x / 4) resto 340)
     janela_retângulo(jan, px_p, 44 + asa, 3, 1, 0x203050)
     janela_retângulo(jan, px_p + 3, 45, 2, 1, 0x203050)
     janela_retângulo(jan, px_p + 5, 44 + asa, 3, 1, 0x203050)
@@ -736,6 +782,8 @@ função desenhar_fundo(ponteiro jan, Jogo j) devolve vazio:
 função desenhar_bloco(ponteiro jan, Jogo j, inteiro_64 bx, inteiro_64 by, inteiro_64 cod) devolve vazio:
     inteiro_64 sx = bx * 16 - j.camara_x
     inteiro_64 sy = by * 16
+    se j.bump_vida maior_que 0 e bx igual j.bump_bx e by igual j.bump_by:
+        sy = sy - 3
     se sx + 16 menor_que 0 ou sx maior_que 320:
         devolver
 
@@ -749,6 +797,10 @@ função desenhar_bloco(ponteiro jan, Jogo j, inteiro_64 bx, inteiro_64 by, inte
             janela_retângulo(jan, sx, sy, 16, 1, 0x60E860)
             janela_retângulo(jan, sx + 2, sy + 3, 4, 1, 0x1E781E)
             janela_retângulo(jan, sx + 10, sy + 3, 4, 1, 0x1E781E)
+            se (bx resto 5) igual 2 e obter_bloco(j, bx, 9) igual 0:
+                janela_retângulo(jan, sx + 7, sy - 2, 2, 2, 0x2CA82C)
+                janela_retângulo(jan, sx + 6, sy - 4, 4, 2, 0xFFE040)
+                janela_retângulo(jan, sx + 7, sy - 3, 2, 1, 0xFF5050)
     se_não_se cod igual 2:
         janela_retângulo(jan, sx, sy, 16, 16, 0x581800)
         janela_retângulo(jan, sx, sy, 15, 15, 0xC04818)
@@ -789,7 +841,6 @@ função desenhar_bloco(ponteiro jan, Jogo j, inteiro_64 bx, inteiro_64 by, inte
         janela_retângulo(jan, mx, sy + 3, lw, 10, 0xFFD700)
         janela_retângulo(jan, mx + 1, sy + 5, lw / 2, 6, 0xFFF8DC)
     se_não_se cod igual 6:
-        ; Cano largo unificado (deteta esquerda/direita para não partir ao meio).
         booleano tem_esq = bx maior_que 0 e obter_bloco(j, bx - 1, by) igual 6
         booleano tem_dir = bx + 1 menor_que j.largura e obter_bloco(j, bx + 1, by) igual 6
         booleano eh_topo = by maior_que 0 e obter_bloco(j, bx, by - 1) diferente 6
@@ -827,10 +878,12 @@ função desenhar_bloco(ponteiro jan, Jogo j, inteiro_64 bx, inteiro_64 by, inte
         janela_retângulo(jan, sx + 4, sy + 4, 8, 8, 0xB0B0B8)
 
 função desenhar_castelo(ponteiro jan, Jogo j) devolve vazio:
-    inteiro_64 sx = 56 * 16 - j.camara_x
+    inteiro_64 sx = 95 * 16 - j.camara_x
     inteiro_64 sy = 7 * 16
     se sx + 48 menor_que 0 ou sx maior_que 320:
         devolver
+    janela_retângulo(jan, sx + 23, sy - 12, 2, 12, 0xE8E8E8)
+    janela_retângulo(jan, sx + 25, sy - 11, 10, 6, 0xE02020)
     janela_retângulo(jan, sx + 4, sy + 14, 40, 34, 0xB85020)
     janela_retângulo(jan, sx + 4, sy + 14, 40, 2, 0x602008)
     janela_retângulo(jan, sx + 12, sy, 24, 14, 0xC85C28)
@@ -848,6 +901,7 @@ função desenhar_cogumelo(ponteiro jan, Jogo j) devolve vazio:
         devolver
     inteiro_64 sx = j.cogumelo.x - j.camara_x
     inteiro_64 sy = j.cogumelo.y
+    janela_retângulo(jan, sx + 1, sy - 1, 10, 9, 0x581010)
     janela_retângulo(jan, sx + 1, sy, 10, 8, 0xE02020)
     janela_retângulo(jan, sx, sy + 2, 12, 5, 0xE02020)
     janela_retângulo(jan, sx + 2, sy + 2, 3, 3, 0xFFFFFF)
@@ -865,7 +919,6 @@ função desenhar_inimigos(ponteiro jan, Jogo j) devolve vazio:
         inteiro_64 sy = ini.y
         se sx + 14 menor_que 0 ou sx maior_que 320:
             continuar
-        ; Chapéu arredondado de Goomba com sobrancelhas zangadas.
         janela_retângulo(jan, sx + 2, sy, 8, 2, 0x984818)
         janela_retângulo(jan, sx, sy + 2, 12, 7, 0x984818)
         janela_retângulo(jan, sx + 2, sy + 9, 8, 3, 0xF0C898)
@@ -888,7 +941,6 @@ função desenhar_jogador(ponteiro jan, Jogo j) devolve vazio:
     inteiro_64 sy = j.jogador.y
     inteiro_64 h = altura_jogador(j.jogador)
 
-    ; Boné vermelho e pala.
     janela_retângulo(jan, sx + 2, sy, 8, 2, 0xE02020)
     janela_retângulo(jan, sx + 1, sy + 2, 10, 2, 0xE02020)
     se j.jogador.dir maior_ou_igual 0:
@@ -896,7 +948,6 @@ função desenhar_jogador(ponteiro jan, Jogo j) devolve vazio:
     se_não:
         janela_retângulo(jan, sx - 1, sy + 2, 8, 2, 0xE02020)
 
-    ; Rosto, cabelo, olho, nariz e bigode.
     janela_retângulo(jan, sx + 2, sy + 4, 8, 4, 0xF8C898)
     se j.jogador.dir maior_ou_igual 0:
         janela_retângulo(jan, sx + 1, sy + 4, 2, 3, 0x582808)
@@ -909,7 +960,6 @@ função desenhar_jogador(ponteiro jan, Jogo j) devolve vazio:
         janela_retângulo(jan, sx, sy + 5, 2, 2, 0xF8C898)
         janela_retângulo(jan, sx + 1, sy + 7, 5, 1, 0x482008)
 
-    ; Camisola vermelha, braço animado no salto e jardineiras azuis.
     inteiro_64 corpo_h = h - 11
     janela_retângulo(jan, sx + 1, sy + 8, 10, corpo_h, 0xE02020)
     se não j.jogador.no_chao:
@@ -921,7 +971,6 @@ função desenhar_jogador(ponteiro jan, Jogo j) devolve vazio:
     janela_retângulo(jan, sx + 3, sy + 10, 2, 2, 0xFFD700)
     janela_retângulo(jan, sx + 7, sy + 10, 2, 2, 0xFFD700)
 
-    ; Botas com animação de corrida.
     inteiro_64 passo = 0
     se j.jogador.vx diferente 0 e ((j.quadro / 3) resto 2) igual 0:
         passo = 1
@@ -945,7 +994,6 @@ função desenhar_hud(ponteiro jan, Jogo j) devolve vazio:
     janela_retângulo(jan, 0, 0, 320, 14, 0x141424)
     janela_retângulo(jan, 0, 13, 320, 1, 0x303050)
 
-    ; Corações pixel-art para vidas.
     inteiro_64 v = 0
     enquanto v menor_que j.jogador.vidas:
         inteiro_64 cx = 6 + v * 11
@@ -957,30 +1005,24 @@ função desenhar_hud(ponteiro jan, Jogo j) devolve vazio:
         janela_retângulo(jan, cx + 3, 9, 1, 1, 0xE02020)
         v = v + 1
 
-    ; Indicador de cogumelo / Super Mário.
     se j.jogador.grande:
         janela_retângulo(jan, 44, 4, 6, 4, 0xE02020)
         janela_retângulo(jan, 45, 8, 4, 2, 0xFCE0B0)
     se_não:
         janela_retângulo(jan, 45, 5, 4, 4, 0x505068)
 
-    ; Moeda dourada + contador numérico.
     janela_retângulo(jan, 60, 4, 4, 6, 0xFFD700)
     janela_retângulo(jan, 61, 5, 2, 4, 0xFFF8DC)
     desenhar_numero(jan, 67, 4, j.jogador.moedas, 2, 0xFFD700)
-
-    ; Pontuação numérica (5 dígitos).
     desenhar_numero(jan, 90, 4, j.jogador.pontos, 5, 0xFFFFFF)
 
-    ; Barra de progresso até à bandeira.
     janela_retângulo(jan, 130, 5, 140, 4, 0x2C2C44)
-    inteiro_64 prog = (j.jogador.x * 140) / (54 * 16)
+    inteiro_64 prog = (j.jogador.x * 140) / (92 * 16)
     se prog maior_que 140:
         prog = 140
     janela_retângulo(jan, 130, 5, prog, 4, 0x00D840)
     janela_retângulo(jan, 269, 3, 2, 7, 0xFFD700)
 
-    ; Temporizador restante (3 dígitos) e ícone de música (nota musical).
     inteiro_64 cor_mus = 0x505068
     se j.musica_ativa:
         cor_mus = 0x40E080
@@ -989,7 +1031,6 @@ função desenhar_hud(ponteiro jan, Jogo j) devolve vazio:
     janela_retângulo(jan, 282, 4, 5, 2, cor_mus)
     desenhar_numero(jan, 296, 4, j.tempo_restante, 3, 0x80E0FF)
 
-    ; Painel central de vitória ou fim de jogo.
     se j.jogador.vitoria:
         janela_retângulo(jan, 90, 72, 140, 32, 0x00A800)
         janela_retângulo(jan, 93, 75, 134, 26, 0x102210)
@@ -1006,16 +1047,23 @@ função desenhar_tudo(ponteiro jan, Jogo j) devolve vazio:
         alvo_cam = 0
     se alvo_cam maior_que max_cam:
         alvo_cam = max_cam
-    ; Seguimento suave de câmara.
     j.camara_x = j.camara_x + (alvo_cam - j.camara_x) / 3
 
     desenhar_fundo(jan, j)
     desenhar_castelo(jan, j)
 
+    ; Desenha apenas as colunas visíveis na câmara (frustum culling horizontal).
+    inteiro_64 bx_ini = j.camara_x / 16 - 1
+    se bx_ini menor_que 0:
+        bx_ini = 0
+    inteiro_64 bx_fim = bx_ini + 22
+    se bx_fim maior_ou_igual j.largura:
+        bx_fim = j.largura - 1
+
     inteiro_64 by = 0
     enquanto by menor_que j.altura:
-        inteiro_64 bx = 0
-        enquanto bx menor_que j.largura:
+        inteiro_64 bx = bx_ini
+        enquanto bx menor_ou_igual bx_fim:
             inteiro_64 cod = obter_bloco(j, bx, by)
             se cod diferente 0:
                 desenhar_bloco(jan, j, bx, by, cod)
@@ -1064,7 +1112,7 @@ função principal devolve inteiro_64:
                     aplicar_dano(jogo, verdadeiro)
 
         atualizar_efeitos(jogo)
-        atualizar_musica(jogo)
+        atualizar_audio(jogo)
         jogo.quadro = jogo.quadro + 1
         desenhar_tudo(jan, jogo)
         esperar_milissegundos(33)
