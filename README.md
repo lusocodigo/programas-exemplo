@@ -2,7 +2,7 @@
 
 # Programas de Exemplo em LusoCódigo (`.luso`)
 
-[![Linguagem LusoCódigo](https://img.shields.io/badge/LusoC%C3%B3digo-%3E%3D0.3.0-0d9488?style=for-the-badge)](https://github.com/lusocodigo/lusocodigo)
+[![Linguagem LusoCódigo](https://img.shields.io/badge/LusoC%C3%B3digo-%3E%3D0.4.1-0d9488?style=for-the-badge)](https://github.com/lusocodigo/lusocodigo)
 [![Jogar Demo WebAssembly](https://img.shields.io/badge/%E2%96%B6%20Jogar%20no%20Navegador-Super%20M%C3%A1rio%20Luso%202D-22c55e?style=for-the-badge)](https://lusocodigo.org/jogos/super-mario-luso/)
 [![Licença MIT](https://img.shields.io/badge/licen%C3%A7a-MIT-e5b94e?style=for-the-badge)](LICENSE)
 
@@ -18,7 +18,7 @@ Repositório oficial de programas de exemplo, jogos e demonstrações escritos e
 
 ## Requisitos
 
-- **Compilador LusoCódigo** (`>= 0.3.0`):
+- **Compilador LusoCódigo** (`>= 0.4.1`), disponível **sem Python** (download direto em [lusocodigo.org/transferencias/](https://lusocodigo.org/transferencias/)) ou através do **PyPI**:
 
 ```bash
 python -m pip install lusocodigo
@@ -30,7 +30,7 @@ python -m pip install lusocodigo
 
 | Programa | Nível | Pasta | Descrição |
 |----------|-------|-------|-----------|
-| **Super Mário Luso 2D** | Nível 3 | [jogos/super_mario_luso/](jogos/super_mario_luso/README.md) | Jogo de plataformas 2D nativo e autónomo (`.luso` → `.exe` sem Python nem dependências) + versão alternativa em consola |
+| **Super Mário Luso 2D** | Nível 3 | [jogos/super_mario_luso/](jogos/super_mario_luso/README.md) | Jogo de plataformas 2D nativo e autónomo (`.luso` → `.exe` / Linux / macOS / WebAssembly sem Python nem dependências) |
 
 ---
 
@@ -60,22 +60,7 @@ lusocodigo compilar jogos/super_mario_luso/super_mario_luso_2d.luso formato exec
 ### Verificar sintaxe e tipos de um ficheiro `.luso`
 
 ```bash
-lusocodigo verificar jogos/super_mario_luso/super_mario_luso.luso
-```
-
-### Compilar no Windows (`x86_64`)
-
-```powershell
-lusocodigo compilar jogos/super_mario_luso/super_mario_luso.luso arquitetura x86_64 formato executavel_windows saida super_mario_luso.exe
-.\super_mario_luso.exe
-```
-
-### Compilar no Linux (`x86_64`)
-
-```bash
-lusocodigo compilar jogos/super_mario_luso/super_mario_luso.luso arquitetura x86_64 formato executavel_linux saida super_mario_luso
-chmod +x super_mario_luso
-./super_mario_luso
+lusocodigo verificar jogos/super_mario_luso/super_mario_luso_2d.luso
 ```
 
 ---
