@@ -1,0 +1,69 @@
+; ============================================================================
+; Módulo Musical Chiptune Completo — Super Mário Luso 2D (LusoCódigo Nível 3)
+; ============================================================================
+; Composição multi-secção (~45 segundos por ciclo, 272 tempos) com melodia
+; principal (onda quadrada) e linha de baixo sincronizada (onda triangular).
+; ============================================================================
+
+função anexar_trecho(lista dest, lista origem) devolve vazio:
+    inteiro_64 n = comprimento(origem)
+    inteiro_64 i = 0
+    enquanto i menor_que n:
+        adicionar(dest, origem[i])
+        i = i + 1
+
+função criar_melodia_completa devolve lista:
+    lista mel = []
+
+    ; Introdução (16 tempos): E5 E5 - E5 - C5 E5 - G5 - - - G4 - - -
+    lista intro = [659, 659, 0, 659, 0, 523, 659, 0, 784, 0, 0, 0, 392, 0, 0, 0]
+
+    ; Secção A (32 tempos, repetida 2x)
+    lista sec_a = [523, 0, 0, 392, 0, 0, 330, 0, 0, 440, 0, 494, 0, 466, 440, 0, 392, 659, 784, 880, 0, 698, 784, 0, 659, 0, 523, 587, 494, 0, 0, 0]
+
+    ; Secção B (32 tempos, repetida 2x)
+    lista sec_b1 = [0, 0, 784, 740, 698, 622, 0, 659, 0, 415, 440, 523, 0, 440, 523, 587, 0, 0, 784, 740, 698, 622, 0, 659, 0, 1047, 0, 1047, 1047, 0, 0, 0]
+    lista sec_b2 = [0, 0, 784, 740, 698, 622, 0, 659, 0, 415, 440, 523, 0, 440, 523, 587, 0, 0, 622, 0, 0, 587, 0, 0, 523, 0, 0, 0, 0, 0, 0, 0]
+
+    ; Secção C / Ponte (32 tempos, repetida 2x)
+    lista sec_c1 = [523, 523, 0, 523, 0, 523, 587, 0, 659, 523, 0, 440, 392, 0, 0, 0, 523, 523, 0, 523, 0, 523, 587, 659, 0, 0, 0, 0, 0, 0, 0, 0]
+    lista sec_c2 = [523, 523, 0, 523, 0, 523, 587, 0, 659, 523, 0, 440, 392, 0, 0, 0, 659, 659, 0, 659, 0, 523, 659, 0, 784, 0, 0, 0, 392, 0, 0, 0]
+
+    ; Secção D / Clímax (32 tempos, repetida 2x)
+    lista sec_d1 = [659, 523, 0, 392, 0, 0, 415, 0, 440, 698, 0, 698, 440, 0, 0, 0, 494, 880, 880, 880, 784, 698, 659, 523, 0, 440, 392, 0, 0, 0, 0, 0]
+    lista sec_d2 = [659, 523, 0, 392, 0, 0, 415, 0, 440, 698, 0, 698, 440, 0, 0, 0, 494, 698, 0, 698, 698, 659, 587, 523, 0, 0, 0, 0, 0, 0, 0, 0]
+
+    anexar_trecho(mel, intro)
+    anexar_trecho(mel, sec_a)
+    anexar_trecho(mel, sec_a)
+    anexar_trecho(mel, sec_b1)
+    anexar_trecho(mel, sec_b2)
+    anexar_trecho(mel, sec_c1)
+    anexar_trecho(mel, sec_c2)
+    anexar_trecho(mel, sec_d1)
+    anexar_trecho(mel, sec_d2)
+    devolver mel
+
+função criar_baixo_completo devolve lista:
+    lista bx = []
+
+    ; Baixo sincronizado (147..330 Hz -> renderizado em onda triangular quente).
+    lista b_intro = [294, 294, 0, 294, 0, 294, 294, 0, 196, 0, 0, 0, 196, 0, 0, 0]
+    lista b_sec_a = [196, 0, 0, 165, 0, 0, 131, 0, 0, 175, 0, 196, 0, 185, 175, 0, 165, 196, 247, 262, 0, 220, 247, 0, 196, 0, 165, 196, 147, 0, 0, 0]
+    lista b_sec_b1 = [131, 0, 0, 196, 0, 0, 262, 0, 175, 0, 262, 0, 220, 0, 175, 0, 131, 0, 0, 165, 0, 0, 196, 0, 262, 0, 262, 262, 196, 0, 0, 0]
+    lista b_sec_b2 = [131, 0, 0, 196, 0, 0, 262, 0, 175, 0, 262, 0, 220, 0, 175, 0, 131, 0, 208, 0, 0, 233, 0, 0, 262, 0, 196, 0, 131, 0, 0, 0]
+    lista b_sec_c1 = [208, 0, 233, 0, 262, 0, 196, 0, 131, 0, 196, 0, 175, 0, 196, 0, 208, 0, 233, 0, 262, 0, 196, 0, 131, 0, 0, 196, 131, 0, 0, 0]
+    lista b_sec_c2 = [208, 0, 233, 0, 262, 0, 196, 0, 131, 0, 196, 0, 175, 0, 196, 0, 294, 294, 0, 294, 0, 294, 294, 0, 196, 0, 0, 0, 196, 0, 0, 0]
+    lista b_sec_d1 = [131, 0, 165, 0, 196, 0, 208, 0, 175, 0, 262, 0, 175, 0, 220, 0, 147, 0, 220, 0, 196, 0, 247, 0, 131, 0, 175, 0, 196, 0, 0, 0]
+    lista b_sec_d2 = [131, 0, 165, 0, 196, 0, 208, 0, 175, 0, 262, 0, 175, 0, 220, 0, 196, 0, 247, 0, 196, 0, 147, 0, 131, 0, 196, 0, 131, 0, 0, 0]
+
+    anexar_trecho(bx, b_intro)
+    anexar_trecho(bx, b_sec_a)
+    anexar_trecho(bx, b_sec_a)
+    anexar_trecho(bx, b_sec_b1)
+    anexar_trecho(bx, b_sec_b2)
+    anexar_trecho(bx, b_sec_c1)
+    anexar_trecho(bx, b_sec_c2)
+    anexar_trecho(bx, b_sec_d1)
+    anexar_trecho(bx, b_sec_d2)
+    devolver bx
