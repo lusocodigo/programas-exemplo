@@ -1,0 +1,51 @@
+; ============================================================================
+; Núcleo: Motor de Áudio em 2 Canais — Super Mário Luso 2D
+; ============================================================================
+
+função atualizar_audio(Jogo j) devolve vazio:
+    ; Canal 1: efeitos sonoros curtos (< 110 ms), em paralelo com a música.
+    se j.sfx_passo maior_que 0:
+        se (j.quadro resto 2) igual 0:
+            inteiro_64 freq_sfx = 0
+            se j.sfx_passo igual 1:
+                freq_sfx = j.sfx_f1
+            se_não_se j.sfx_passo igual 2:
+                freq_sfx = j.sfx_f2
+            se_não_se j.sfx_passo igual 3:
+                freq_sfx = j.sfx_f3
+            se freq_sfx maior_que 0:
+                som_tocar(freq_sfx, 70)
+            j.sfx_passo = j.sfx_passo + 1
+            se j.sfx_passo maior_que 3:
+                j.sfx_passo = 0
+
+    ; Canal 2: fanfarra da bandeira, melodia de Game Over ou música completa (464 tempos).
+    se não j.musica_ativa:
+        devolver
+    se j.ecra igual 1 e j.jogador.vitoria:
+        se (j.quadro resto 3) igual 0 e j.indice_fanfarra menor_que comprimento(j.fanfarra_vitoria):
+            inteiro_64 fn = j.fanfarra_vitoria[j.indice_fanfarra]
+            se fn maior_que 0:
+                som_tocar(fn, 125)
+            j.indice_fanfarra = j.indice_fanfarra + 1
+        devolver
+    se j.ecra igual 1 e j.jogador.fim_jogo:
+        se (j.quadro resto 5) igual 0 e j.indice_fanfarra menor_que comprimento(j.melodia_derrota):
+            inteiro_64 fd = j.melodia_derrota[j.indice_fanfarra]
+            se fd maior_que 0:
+                som_tocar(fd, 130)
+            j.indice_fanfarra = j.indice_fanfarra + 1
+        devolver
+    se (j.quadro resto 5) igual 0:
+        inteiro_64 n_notas = comprimento(j.melodia)
+        inteiro_64 freq = j.melodia[j.indice_nota]
+        inteiro_64 freq_bx = j.baixo[j.indice_nota]
+        se freq maior_que 0:
+            som_tocar(freq, 135)
+        se freq_bx maior_que 0:
+            som_tocar(freq_bx, 145)
+        j.indice_nota = j.indice_nota + 1
+        se j.indice_nota maior_ou_igual n_notas:
+            ; Loop contínuo regressa ao início da Secção A (índice 16), sem repetir a introdução.
+            j.indice_nota = 16
+

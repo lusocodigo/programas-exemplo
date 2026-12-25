@@ -58,6 +58,32 @@ Abre `super_mario_luso_2d.html` diretamente em qualquer navegador moderno (Chrom
 
 ---
 
+## Arquitetura Modular do Projeto
+
+O código-fonte está organizado em módulos pequenos e independentes para facilitar o ensino, a manutenção e novas contribuições:
+
+```text
+jogos/super_mario_luso/
+├── super_mario_luso_2d.luso   # Ponto de entrada e ciclo principal (~95 linhas)
+├── audio/
+│   └── partituras.luso        # Melodia completa, baixo, fanfarra e derrota
+├── nucleo/
+│   ├── estado.luso            # Estruturas (Jogador, Jogo, Cogumelo, BolaFogo)
+│   ├── fisica.luso            # Colisões, poderes, inimigos e partículas
+│   └── audio.luso             # Sequenciador de música e efeitos em 2 canais
+├── graficos/
+│   ├── brasao.luso            # Brasão oficial LusoCódigo (5 quinas) e moedas
+│   ├── personagens.luso       # Sprites HD (Mário, Goomba, Koopa, Flor, Estrela)
+│   ├── cenario.luso           # 5 paletas temáticas, blocos 48×48 e castelo
+│   └── interface.luso         # Dígitos, HUD superior e Mapa do Mundo
+└── niveis/
+    ├── comum_niveis.luso      # Auxiliares para desenhar mapas e inimigos
+    ├── registo_niveis.luso    # Registo central (onde ligar novos níveis)
+    └── nivel_01..05.luso      # 5 níveis oficiais desbloqueáveis
+```
+
+---
+
 ## Funcionalidades
 
 - **Mapa do Mundo e 5 Níveis Desbloqueáveis:** Planície Lusitana (Nível 1), Colinas do Sol (Nível 2), Gruta Subterrânea (Nível 3), Ponte das Nuvens (Nível 4) e Fortaleza Final (Nível 5)

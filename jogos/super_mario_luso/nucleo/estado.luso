@@ -1,0 +1,182 @@
+; ============================================================================
+; Núcleo: Estruturas de Estado e Inicialização — Super Mário Luso 2D
+; ============================================================================
+
+estrutura Jogador:
+    inteiro_64 x
+    inteiro_64 y
+    inteiro_64 vx
+    inteiro_64 vy
+    inteiro_64 dir
+    booleano grande
+    inteiro_64 poder
+    inteiro_64 tempo_estrela
+    booleano fogo_anterior
+    booleano no_chao
+    booleano salto_anterior
+    inteiro_64 coyote
+    inteiro_64 buffer_salto
+    inteiro_64 invencivel
+    inteiro_64 vidas
+    inteiro_64 moedas
+    inteiro_64 pontos
+    booleano vitoria
+    booleano fim_jogo
+
+estrutura Cogumelo:
+    booleano ativo
+    inteiro_64 tipo
+    inteiro_64 x
+    inteiro_64 y
+    inteiro_64 vx
+    inteiro_64 vy
+
+estrutura BolaFogo:
+    booleano ativa
+    inteiro_64 x
+    inteiro_64 y
+    inteiro_64 vx
+    inteiro_64 vy
+    inteiro_64 vida
+
+estrutura EfeitoMoeda:
+    booleano ativo
+    inteiro_64 x
+    inteiro_64 y
+    inteiro_64 vida
+
+estrutura Particula:
+    booleano ativa
+    inteiro_64 x
+    inteiro_64 y
+    inteiro_64 vx
+    inteiro_64 vy
+    inteiro_64 vida
+    inteiro_64 cor
+
+estrutura Jogo:
+    inteiro_64 ecra
+    inteiro_64 nivel_atual
+    inteiro_64 nivel_desbloqueado
+    inteiro_64 nivel_selecionado
+    inteiro_64 total_niveis_disp
+    inteiro_64 tema
+    inteiro_64 largura
+    inteiro_64 altura
+    inteiro_64 meta_x
+    lista[inteiro_64] mapa
+    Jogador jogador
+    Cogumelo cogumelo
+    lista[BolaFogo] bolas_fogo
+    lista[Inimigo] inimigos
+    EfeitoMoeda efeito_moeda
+    lista[Particula] particulas
+    lista melodia
+    lista baixo
+    lista fanfarra_vitoria
+    lista melodia_derrota
+    inteiro_64 indice_nota
+    inteiro_64 indice_fanfarra
+    booleano musica_ativa
+    booleano tecla_m_anterior
+    booleano esq_anterior
+    booleano dir_anterior
+    booleano confirmar_anterior
+    booleano esc_anterior
+    inteiro_64 sfx_f1
+    inteiro_64 sfx_f2
+    inteiro_64 sfx_f3
+    inteiro_64 sfx_passo
+    inteiro_64 bump_bx
+    inteiro_64 bump_by
+    inteiro_64 bump_vida
+    inteiro_64 quadro
+    inteiro_64 tempo_restante
+    inteiro_64 tempo_vitoria
+    inteiro_64 camara_x
+    inteiro_64 altura_bandeira
+
+função obter_bloco(Jogo j, inteiro_64 bx, inteiro_64 by) devolve inteiro_64:
+    se bx menor_que 0 ou bx maior_ou_igual j.largura:
+        devolver 1
+    se by menor_que 0 ou by maior_ou_igual j.altura:
+        devolver 0
+    devolver j.mapa[indice_mapa(j.largura, bx, by)]
+
+função bloco_solido(inteiro_64 codigo) devolve booleano:
+    devolver codigo igual 1 ou codigo igual 2 ou codigo igual 3 ou codigo igual 4 ou codigo igual 6 ou codigo igual 8 ou codigo igual 9
+
+função alterar_bloco(Jogo j, inteiro_64 bx, inteiro_64 by, inteiro_64 novo_codigo) devolve vazio:
+    se bx maior_ou_igual 0 e bx menor_que j.largura e by maior_ou_igual 0 e by menor_que j.altura:
+        j.mapa[indice_mapa(j.largura, bx, by)] = novo_codigo
+
+função tocar_efeito(Jogo j, inteiro_64 f1, inteiro_64 f2, inteiro_64 f3) devolve vazio:
+    j.sfx_f1 = f1
+    j.sfx_f2 = f2
+    j.sfx_f3 = f3
+    j.sfx_passo = 1
+
+função criar_particulas devolve lista[Particula]:
+    lista[Particula] ps = []
+    inteiro_64 i = 0
+    enquanto i menor_que 12:
+        adicionar(ps, Particula(falso, 0, 0, 0, 0, 0, 0xC04818))
+        i = i + 1
+    devolver ps
+
+função criar_bolas_fogo devolve lista[BolaFogo]:
+    lista[BolaFogo] bs = []
+    inteiro_64 i = 0
+    enquanto i menor_que 3:
+        adicionar(bs, BolaFogo(falso, 0, 0, 0, 0, 0))
+        i = i + 1
+    devolver bs
+
+função iniciar_nivel(Jogo j, inteiro_64 num_nivel) devolve vazio:
+    DefinicaoNivel def = carregar_nivel(num_nivel)
+    j.ecra = 1
+    j.nivel_atual = def.numero
+    j.tema = def.tema
+    j.largura = def.largura
+    j.altura = def.altura
+    j.meta_x = def.meta_x
+    j.mapa = def.mapa
+    j.inimigos = def.inimigos
+    j.tempo_restante = def.tempo_limite
+    j.tempo_vitoria = 0
+    j.camara_x = 0
+    j.altura_bandeira = 4 * 16 + 3
+    j.bump_bx = -1
+    j.bump_by = -1
+    j.bump_vida = 0
+    j.cogumelo = Cogumelo(falso, 0, 0, 0, 0, 0)
+    j.bolas_fogo = criar_bolas_fogo()
+    j.efeito_moeda = EfeitoMoeda(falso, 0, 0, 0)
+    j.particulas = criar_particulas()
+    j.indice_fanfarra = 0
+
+    inteiro_64 vidas_act = j.jogador.vidas
+    se vidas_act menor_ou_igual 0:
+        vidas_act = 3
+    j.jogador = Jogador(32, 9 * 16 + 2, 0, 0, 1, falso, 0, 0, falso, verdadeiro, falso, 4, 0, 0, vidas_act, j.jogador.moedas, j.jogador.pontos, falso, falso)
+    tocar_efeito(j, 523, 659, 784)
+
+função criar_jogo devolve Jogo:
+    DefinicaoNivel def1 = carregar_nivel(1)
+    Jogador jog = Jogador(32, 9 * 16 + 2, 0, 0, 1, falso, 0, 0, falso, verdadeiro, falso, 4, 0, 0, 3, 0, 0, falso, falso)
+    Cogumelo cog = Cogumelo(falso, 0, 0, 0, 0, 0)
+    lista[BolaFogo] bs_fogo = criar_bolas_fogo()
+    EfeitoMoeda ef_m = EfeitoMoeda(falso, 0, 0, 0)
+    lista[Particula] parts = criar_particulas()
+    lista mel = criar_melodia_completa()
+    lista bx_mus = criar_baixo_completo()
+    lista fan_v = criar_fanfarra_vitoria()
+    lista mel_d = criar_melodia_derrota()
+    inteiro_64 tot = total_niveis()
+    devolver Jogo(0, 1, 1, 1, tot, def1.tema, def1.largura, def1.altura, def1.meta_x, def1.mapa, jog, cog, bs_fogo, def1.inimigos, ef_m, parts, mel, bx_mus, fan_v, mel_d, 0, 0, verdadeiro, falso, falso, falso, falso, falso, 0, 0, 0, 0, -1, -1, 0, 0, def1.tempo_limite, 0, 0, 4 * 16 + 3)
+
+função altura_jogador(Jogador jog) devolve inteiro_64:
+    se jog.grande:
+        devolver 22
+    devolver 14
+
