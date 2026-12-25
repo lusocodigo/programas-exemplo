@@ -10,6 +10,7 @@
 ;   Setas Esquerda/Direita ou A/D : Mover
 ;   Shift                         : Correr mais depressa
 ;   Seta Cima, W ou Espaço        : Saltar
+;   M                             : Ligar/Desligar música
 ;   R                             : Reiniciar nível
 ;   Esc                           : Sair
 ; ============================================================================
@@ -58,6 +59,7 @@ estrutura Particula:
     inteiro_64 vx
     inteiro_64 vy
     inteiro_64 vida
+    inteiro_64 cor
 
 estrutura Jogo:
     inteiro_64 largura
@@ -68,6 +70,10 @@ estrutura Jogo:
     lista[Inimigo] inimigos
     EfeitoMoeda efeito_moeda
     lista[Particula] particulas
+    lista melodia
+    inteiro_64 indice_nota
+    booleano musica_ativa
+    booleano tecla_m_anterior
     inteiro_64 quadro
     inteiro_64 tempo_restante
     inteiro_64 camara_x
@@ -188,10 +194,14 @@ função criar_inimigos devolve lista[Inimigo]:
 função criar_particulas devolve lista[Particula]:
     lista[Particula] ps = []
     inteiro_64 i = 0
-    enquanto i menor_que 8:
-        adicionar(ps, Particula(falso, 0, 0, 0, 0, 0))
+    enquanto i menor_que 12:
+        adicionar(ps, Particula(falso, 0, 0, 0, 0, 0, 0xC04818))
         i = i + 1
     devolver ps
+
+função criar_melodia devolve lista:
+    ; Tema chiptune alegre em Dó maior (0 = pausa).
+    devolver [659, 659, 0, 659, 0, 523, 659, 0, 784, 0, 0, 0, 392, 0, 0, 0, 523, 0, 0, 392, 0, 0, 330, 0, 0, 440, 0, 494, 0, 466, 440, 0]
 
 função criar_jogo devolve Jogo:
     inteiro_64 largura = 60
@@ -202,7 +212,8 @@ função criar_jogo devolve Jogo:
     lista[Inimigo] inimigos = criar_inimigos()
     EfeitoMoeda ef_m = EfeitoMoeda(falso, 0, 0, 0)
     lista[Particula] parts = criar_particulas()
-    devolver Jogo(largura, altura, mapa, jog, cog, inimigos, ef_m, parts, 0, 300, 0, 4 * 16 + 3)
+    lista mel = criar_melodia()
+    devolver Jogo(largura, altura, mapa, jog, cog, inimigos, ef_m, parts, mel, 0, verdadeiro, falso, 0, 300, 0, 4 * 16 + 3)
 
 função altura_jogador(Jogador jog) devolve inteiro_64:
     se jog.grande:
@@ -240,6 +251,7 @@ função gerar_estilhacos(Jogo j, inteiro_64 bx, inteiro_64 by) devolve vazio:
             p.x = cx
             p.y = cy
             p.vida = 18
+            p.cor = 0xC04818
             se criados igual 0:
                 p.vx = -2
                 p.vy = -5
@@ -252,6 +264,34 @@ função gerar_estilhacos(Jogo j, inteiro_64 bx, inteiro_64 by) devolve vazio:
             se_não:
                 p.vx = 1
                 p.vy = -3
+            criados = criados + 1
+            se criados maior_ou_igual 4:
+                quebrar
+
+função gerar_fogo_artificio(Jogo j, inteiro_64 cx, inteiro_64 cy) devolve vazio:
+    inteiro_64 criados = 0
+    para_cada Particula p em j.particulas:
+        se não p.ativa:
+            p.ativa = verdadeiro
+            p.x = cx
+            p.y = cy
+            p.vida = 22
+            se criados igual 0:
+                p.vx = -2
+                p.vy = -4
+                p.cor = 0xFFD700
+            se_não_se criados igual 1:
+                p.vx = 2
+                p.vy = -4
+                p.cor = 0xFF4060
+            se_não_se criados igual 2:
+                p.vx = -1
+                p.vy = -6
+                p.cor = 0x40FF90
+            se_não:
+                p.vx = 1
+                p.vy = -6
+                p.cor = 0x60D0FF
             criados = criados + 1
             se criados maior_ou_igual 4:
                 quebrar
@@ -276,9 +316,16 @@ função verificar_coletaveis_e_meta(Jogo j) devolve vazio:
                 alterar_bloco(j, bx, by, 0)
                 j.jogador.moedas = j.jogador.moedas + 1
                 j.jogador.pontos = j.jogador.pontos + 100
+                som_tocar(988, 45)
+                som_tocar(1319, 80)
             se_não_se bloco igual 7 e não j.jogador.vitoria:
                 j.jogador.vitoria = verdadeiro
                 j.jogador.pontos = j.jogador.pontos + 1000 + j.jogador.vidas * 500 + j.jogador.moedas * 50 + j.tempo_restante * 5
+                som_tocar(523, 80)
+                som_tocar(659, 80)
+                som_tocar(784, 80)
+                som_tocar(1046, 180)
+                gerar_fogo_artificio(j, j.jogador.x, j.jogador.y - 16)
             bx = bx + 1
         by = by + 1
 
@@ -292,6 +339,8 @@ função ativar_bloco_por_baixo(Jogo j, inteiro_64 bx, inteiro_64 by) devolve va
         j.efeito_moeda.x = bx * 16 + 4
         j.efeito_moeda.y = (by - 1) * 16 + 2
         j.efeito_moeda.vida = 14
+        som_tocar(988, 45)
+        som_tocar(1319, 80)
     se_não_se bloco igual 9:
         alterar_bloco(j, bx, by, 4)
         j.cogumelo.ativo = verdadeiro
@@ -299,10 +348,13 @@ função ativar_bloco_por_baixo(Jogo j, inteiro_64 bx, inteiro_64 by) devolve va
         j.cogumelo.y = (by - 1) * 16 + 2
         j.cogumelo.vx = 2
         j.cogumelo.vy = 0
+        som_tocar(523, 50)
+        som_tocar(784, 70)
     se_não_se bloco igual 2 e j.jogador.grande:
         alterar_bloco(j, bx, by, 0)
         j.jogador.pontos = j.jogador.pontos + 50
         gerar_estilhacos(j, bx, by)
+        som_tocar(150, 60)
 
 função aplicar_dano(Jogo j, booleano queda_abismo) devolve vazio:
     se não queda_abismo e j.jogador.invencivel maior_que 0:
@@ -311,9 +363,13 @@ função aplicar_dano(Jogo j, booleano queda_abismo) devolve vazio:
         j.jogador.grande = falso
         j.jogador.y = j.jogador.y + 8
         j.jogador.invencivel = 45
+        som_tocar(300, 60)
+        som_tocar(180, 110)
         devolver
     j.jogador.grande = falso
     j.jogador.vidas = j.jogador.vidas - 1
+    som_tocar(260, 70)
+    som_tocar(150, 140)
     se j.jogador.vidas maior_que 0:
         j.jogador.x = 32
         j.jogador.y = 9 * 16 + 2
@@ -370,6 +426,8 @@ função atualizar_jogador(Jogo j, booleano esq, booleano dir, booleano saltar, 
         j.jogador.no_chao = falso
         j.jogador.coyote = 0
         j.jogador.buffer_salto = 0
+        som_tocar(440, 45)
+        som_tocar(660, 55)
 
     se não saltar e j.jogador.vy menor_que -4:
         j.jogador.vy = -4
@@ -465,6 +523,10 @@ função atualizar_cogumelo(Jogo j) devolve vazio:
             j.jogador.pontos = j.jogador.pontos + 500
         se_não:
             j.jogador.pontos = j.jogador.pontos + 300
+        som_tocar(523, 50)
+        som_tocar(659, 50)
+        som_tocar(784, 50)
+        som_tocar(1046, 90)
 
 função atualizar_inimigos(Jogo j) devolve vazio:
     inteiro_64 jh = altura_jogador(j.jogador)
@@ -503,6 +565,8 @@ função atualizar_inimigos(Jogo j) devolve vazio:
                 ini.vivo = falso
                 j.jogador.vy = -7
                 j.jogador.pontos = j.jogador.pontos + 200
+                som_tocar(330, 40)
+                som_tocar(587, 65)
             se_não:
                 ini.vx = 0 - ini.vx
                 aplicar_dano(j, falso)
@@ -525,6 +589,18 @@ função atualizar_efeitos(Jogo j) devolve vazio:
 
     se j.jogador.vitoria e j.altura_bandeira menor_que 9 * 16:
         j.altura_bandeira = j.altura_bandeira + 2
+    se j.jogador.vitoria e (j.quadro resto 24) igual 0:
+        gerar_fogo_artificio(j, 55 * 16, 4 * 16)
+
+função atualizar_musica(Jogo j) devolve vazio:
+    se não j.musica_ativa ou j.jogador.vitoria ou j.jogador.fim_jogo:
+        devolver
+    se (j.quadro resto 6) igual 0:
+        inteiro_64 n_notas = comprimento(j.melodia)
+        inteiro_64 freq = j.melodia[j.indice_nota]
+        se freq maior_que 0:
+            som_tocar(freq, 105)
+        j.indice_nota = (j.indice_nota + 1) resto n_notas
 
 ; Desenha um dígito 0..9 em pixel-art 3x5.
 função desenhar_digito(ponteiro jan, inteiro_64 x, inteiro_64 y, inteiro_64 d, inteiro_64 cor) devolve vazio:
@@ -592,7 +668,27 @@ função desenhar_numero(ponteiro jan, inteiro_64 x, inteiro_64 y, inteiro_64 va
         pos = pos - 1
 
 função desenhar_fundo(ponteiro jan, Jogo j) devolve vazio:
-    janela_limpar(jan, 0x5C94FC)
+    ; Céu em gradiente suave (3 faixas horizontais).
+    janela_limpar(jan, 0x3C78F0)
+    janela_retângulo(jan, 0, 56, 320, 64, 0x5C94FC)
+    janela_retângulo(jan, 0, 120, 320, 72, 0x82B4FF)
+
+    ; Sol pixel-art no canto superior direito.
+    janela_retângulo(jan, 274, 22, 18, 18, 0xFCE040)
+    janela_retângulo(jan, 277, 20, 12, 22, 0xFFF090)
+    janela_retângulo(jan, 272, 25, 22, 12, 0xFFF090)
+    janela_retângulo(jan, 278, 25, 10, 12, 0xFFFFD0)
+
+    ; Montanhas distantes com paralaxe lenta.
+    inteiro_64 desloc_mont = (j.camara_x / 6) resto 220
+    inteiro_64 im = -1
+    enquanto im menor_que 3:
+        inteiro_64 mx = im * 220 - desloc_mont
+        janela_retângulo(jan, mx + 20, 132, 92, 28, 0x4E7AC7)
+        janela_retângulo(jan, mx + 36, 114, 60, 20, 0x4E7AC7)
+        janela_retângulo(jan, mx + 52, 100, 28, 16, 0x6290DC)
+        janela_retângulo(jan, mx + 58, 100, 16, 6, 0xDCEBFF)
+        im = im + 1
 
     ; Colinas em degraus suaves estilo NES com contorno e relevo.
     inteiro_64 desloc_col = (j.camara_x / 3) resto 180
@@ -619,6 +715,13 @@ função desenhar_fundo(ponteiro jan, Jogo j) devolve vazio:
         janela_retângulo(jan, nx + 6, ny + 2, 26, 11, 0xFFFFFF)
         janela_retângulo(jan, nx + 12, ny, 14, 4, 0xFFFFFF)
         i = i + 1
+
+    ; Pássaros animados a voar no céu.
+    inteiro_64 asa = (j.quadro / 8) resto 2
+    inteiro_64 px_p = (320 - ((j.quadro + j.camara_x / 4) resto 340))
+    janela_retângulo(jan, px_p, 44 + asa, 3, 1, 0x203050)
+    janela_retângulo(jan, px_p + 3, 45, 2, 1, 0x203050)
+    janela_retângulo(jan, px_p + 5, 44 + asa, 3, 1, 0x203050)
 
     ; Arbustos verdes no horizonte.
     inteiro_64 desloc_arb = (j.camara_x / 2) resto 170
@@ -835,8 +938,8 @@ função desenhar_efeitos(ponteiro jan, Jogo j) devolve vazio:
     para_cada Particula p em j.particulas:
         se p.ativa:
             inteiro_64 px = p.x - j.camara_x
-            janela_retângulo(jan, px, p.y, 4, 4, 0xC04818)
-            janela_retângulo(jan, px, p.y, 2, 2, 0xE07840)
+            janela_retângulo(jan, px, p.y, 4, 4, p.cor)
+            janela_retângulo(jan, px, p.y, 2, 2, 0xFFFFFF)
 
 função desenhar_hud(ponteiro jan, Jogo j) devolve vazio:
     janela_retângulo(jan, 0, 0, 320, 14, 0x141424)
@@ -877,7 +980,13 @@ função desenhar_hud(ponteiro jan, Jogo j) devolve vazio:
     janela_retângulo(jan, 130, 5, prog, 4, 0x00D840)
     janela_retângulo(jan, 269, 3, 2, 7, 0xFFD700)
 
-    ; Temporizador restante (3 dígitos).
+    ; Temporizador restante (3 dígitos) e ícone de música (nota musical).
+    inteiro_64 cor_mus = 0x505068
+    se j.musica_ativa:
+        cor_mus = 0x40E080
+    janela_retângulo(jan, 282, 4, 2, 6, cor_mus)
+    janela_retângulo(jan, 280, 8, 3, 2, cor_mus)
+    janela_retângulo(jan, 282, 4, 5, 2, cor_mus)
     desenhar_numero(jan, 296, 4, j.tempo_restante, 3, 0x80E0FF)
 
     ; Painel central de vitória ou fim de jogo.
@@ -934,6 +1043,11 @@ função principal devolve inteiro_64:
         se tecla_premida(82):
             jogo = criar_jogo()
 
+        booleano tecla_m = tecla_premida(77)
+        se tecla_m e não jogo.tecla_m_anterior:
+            jogo.musica_ativa = não jogo.musica_ativa
+        jogo.tecla_m_anterior = tecla_m
+
         se não jogo.jogador.vitoria e não jogo.jogador.fim_jogo:
             booleano esq = tecla_premida(37) ou tecla_premida(65)
             booleano dir = tecla_premida(39) ou tecla_premida(68)
@@ -950,6 +1064,7 @@ função principal devolve inteiro_64:
                     aplicar_dano(jogo, verdadeiro)
 
         atualizar_efeitos(jogo)
+        atualizar_musica(jogo)
         jogo.quadro = jogo.quadro + 1
         desenhar_tudo(jan, jogo)
         esperar_milissegundos(33)

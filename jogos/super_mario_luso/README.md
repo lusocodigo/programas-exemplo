@@ -46,6 +46,7 @@ Abre `super_mario_luso_2d.html` diretamente em qualquer navegador moderno (Chrom
 - **Mover:** `←` / `→` ou `A` / `D`
 - **Correr:** `Shift`
 - **Saltar:** `↑`, `W` ou `Espaço`
+- **Ligar/Desligar música:** `M`
 - **Reiniciar:** `R`
 - **Sair:** `Esc`
 
