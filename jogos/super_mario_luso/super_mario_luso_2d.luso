@@ -35,6 +35,7 @@ função principal devolve inteiro_64:
             se jogo.ecra igual 1:
                 jogo.ecra = 0
             se_não:
+                sistema_tocar_som(0, 0)
                 quebrar
 
         booleano tecla_m = sistema_tecla_premida(77)
