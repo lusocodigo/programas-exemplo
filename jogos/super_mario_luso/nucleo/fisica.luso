@@ -477,7 +477,7 @@ função atualizar_cogumelo(Jogo j) devolve vazio:
     se sobrepoe_x e sobrepoe_y:
         j.cogumelo.ativo = falso
         se j.cogumelo.tipo igual 2:
-            j.jogador.tempo_estrela = 240
+            j.jogador.tempo_estrela = 360
             j.indice_estrela = 0
             j.jogador.pontos = j.jogador.pontos + 1000
             tocar_efeito4(j, 784, 1047, 1319, 1568)

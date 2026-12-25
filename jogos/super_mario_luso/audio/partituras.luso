@@ -90,9 +90,25 @@ função criar_melodia_derrota devolve lista:
     devolver [523, 0, 392, 0, 330, 0, 440, 494, 440, 415, 466, 415, 392, 349, 392, 0]
 
 função criar_melodia_estrela devolve lista:
-    ; Tema energético clássico de invencibilidade (Estrela, 32 tempos).
-    devolver [1047, 1047, 1047, 880, 1047, 0, 1047, 880, 988, 988, 988, 784, 988, 0, 988, 784, 1047, 1047, 1047, 880, 1047, 1319, 1047, 880, 988, 988, 988, 784, 988, 1175, 988, 784]
+    ; Tema completo da Estrela (128 tempos, cadência clássica Dm7 -> Cmaj7 com oitava alta e ponte).
+    lista mel_est = []
+    lista est_a = [523, 0, 523, 0, 523, 0, 587, 523, 0, 523, 0, 587, 523, 587, 523, 0, 494, 0, 494, 0, 494, 0, 523, 494, 0, 494, 0, 523, 494, 523, 494, 0]
+    lista est_b = [1047, 0, 1047, 0, 1047, 0, 1175, 1047, 0, 1047, 0, 1175, 1047, 1175, 1047, 0, 988, 0, 988, 0, 988, 0, 1047, 988, 0, 988, 0, 1047, 988, 1047, 988, 0]
+    lista est_c = [880, 0, 1047, 0, 1175, 0, 1047, 880, 0, 1047, 1175, 1319, 1175, 1047, 880, 0, 784, 0, 988, 0, 1047, 0, 988, 784, 0, 988, 1047, 1175, 1047, 988, 784, 0]
+    lista est_d = [523, 0, 523, 587, 523, 0, 659, 587, 0, 523, 0, 587, 659, 784, 659, 0, 494, 0, 494, 523, 494, 0, 587, 523, 0, 494, 0, 523, 587, 659, 587, 0]
+    anexar_trecho(mel_est, est_a)
+    anexar_trecho(mel_est, est_b)
+    anexar_trecho(mel_est, est_c)
+    anexar_trecho(mel_est, est_d)
+    devolver mel_est
 
 função criar_baixo_estrela devolve lista:
-    ; Linha de baixo da Estrela sincronizada (32 tempos).
-    devolver [175, 0, 262, 175, 0, 262, 220, 262, 165, 0, 247, 165, 0, 247, 196, 247, 175, 0, 262, 175, 0, 262, 220, 262, 165, 0, 247, 165, 0, 247, 196, 247]
+    ; Linha de baixo completa da Estrela sincronizada (128 tempos).
+    lista bx_est = []
+    lista be_a = [175, 0, 262, 0, 220, 0, 262, 175, 0, 262, 0, 220, 262, 294, 262, 0, 165, 0, 247, 0, 196, 0, 247, 165, 0, 247, 0, 196, 247, 262, 247, 0]
+    lista be_b = [175, 0, 262, 294, 262, 0, 220, 262, 0, 175, 0, 220, 262, 294, 330, 0, 165, 0, 247, 262, 247, 0, 196, 247, 0, 165, 0, 196, 247, 262, 294, 0]
+    anexar_trecho(bx_est, be_a)
+    anexar_trecho(bx_est, be_b)
+    anexar_trecho(bx_est, be_a)
+    anexar_trecho(bx_est, be_b)
+    devolver bx_est
