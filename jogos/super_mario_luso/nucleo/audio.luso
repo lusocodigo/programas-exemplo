@@ -3,26 +3,28 @@
 ; ============================================================================
 
 função atualizar_audio(Jogo j) devolve vazio:
-    ; Canal 1: efeitos sonoros curtos (< 110 ms), em paralelo com a música.
+    ; Canal 1: efeitos sonoros de ação (< 110 ms), em paralelo com a música.
     se j.efeito_passo maior_que 0:
-        se (j.quadro resto 2) igual 0:
-            inteiro_64 freq_sfx = 0
-            se j.efeito_passo igual 1:
-                freq_sfx = j.efeito_nota_1
-            se_não_se j.efeito_passo igual 2:
-                freq_sfx = j.efeito_nota_2
-            se_não_se j.efeito_passo igual 3:
-                freq_sfx = j.efeito_nota_3
-            se_não_se j.efeito_passo igual 4:
-                freq_sfx = j.efeito_nota_4
-            se freq_sfx maior_que 0:
-                sistema_tocar_som(freq_sfx, 70)
-            j.efeito_passo = j.efeito_passo + 1
-            se j.efeito_passo maior_que 4:
+        inteiro_64 cad = j.efeito_cadencia
+        se cad menor_que 1:
+            cad = 1
+        se (j.quadro resto cad) igual 0:
+            inteiro_64 total_ef = comprimento(j.efeito_notas)
+            se j.efeito_passo menor_ou_igual total_ef:
+                inteiro_64 freq_sfx = j.efeito_notas[j.efeito_passo - 1]
+                se freq_sfx maior_que 0:
+                    sistema_tocar_som(freq_sfx, 85)
+                j.efeito_passo = j.efeito_passo + 1
+                se j.efeito_passo maior_que total_ef:
+                    j.efeito_passo = 0
+            se_não:
                 j.efeito_passo = 0
 
-    ; Canal 2: fanfarra da bandeira, melodia de Game Over ou música completa (464 tempos).
+    ; Canal 2: fanfarra da bandeira, melodia de Game Over ou música de fundo.
     se não j.musica_ativa:
+        devolver
+    se j.pausa_musica maior_que 0:
+        j.pausa_musica = j.pausa_musica - 1
         devolver
     se j.ecra igual 1 e j.jogador.vitoria:
         se (j.quadro resto 3) igual 0 e j.indice_fanfarra menor_que comprimento(j.fanfarra_vitoria):
@@ -44,7 +46,7 @@ função atualizar_audio(Jogo j) devolve vazio:
             inteiro_64 fe = j.melodia_estrela[j.indice_estrela]
             inteiro_64 fbe = j.baixo_estrela[j.indice_estrela]
             se fe maior_que 0:
-                sistema_tocar_som(fe, 95)
+                sistema_tocar_som(fe, 115)
             se fbe maior_que 0:
                 sistema_tocar_som(fbe, 120)
             j.indice_estrela = j.indice_estrela + 1

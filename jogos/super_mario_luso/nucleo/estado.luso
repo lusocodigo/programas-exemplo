@@ -95,11 +95,10 @@ estrutura Jogo:
     booleano dir_anterior
     booleano confirmar_anterior
     booleano esc_anterior
-    inteiro_64 efeito_nota_1
-    inteiro_64 efeito_nota_2
-    inteiro_64 efeito_nota_3
-    inteiro_64 efeito_nota_4
+    lista efeito_notas
     inteiro_64 efeito_passo
+    inteiro_64 efeito_cadencia
+    inteiro_64 pausa_musica
     inteiro_64 batida_bloco_x
     inteiro_64 batida_bloco_y
     inteiro_64 batida_vida
@@ -123,19 +122,25 @@ função alterar_bloco(Jogo j, inteiro_64 bx, inteiro_64 by, inteiro_64 novo_cod
     se bx maior_ou_igual 0 e bx menor_que j.largura e by maior_ou_igual 0 e by menor_que j.altura:
         j.mapa[indice_mapa(j.largura, bx, by)] = novo_codigo
 
-função tocar_efeito(Jogo j, inteiro_64 f1, inteiro_64 f2, inteiro_64 f3) devolve vazio:
-    j.efeito_nota_1 = f1
-    j.efeito_nota_2 = f2
-    j.efeito_nota_3 = f3
-    j.efeito_nota_4 = 0
+função tocar_efeito_lista(Jogo j, lista notas, inteiro_64 cadencia, inteiro_64 pausa_mus) devolve vazio:
+    j.efeito_notas = notas
     j.efeito_passo = 1
+    se cadencia menor_que 1:
+        cadencia = 1
+    j.efeito_cadencia = cadencia
+    j.pausa_musica = pausa_mus
+
+função tocar_efeito(Jogo j, inteiro_64 f1, inteiro_64 f2, inteiro_64 f3) devolve vazio:
+    lista ns = [f1]
+    se f2 maior_que 0:
+        adicionar(ns, f2)
+    se f3 maior_que 0:
+        adicionar(ns, f3)
+    tocar_efeito_lista(j, ns, 2, 0)
 
 função tocar_efeito4(Jogo j, inteiro_64 f1, inteiro_64 f2, inteiro_64 f3, inteiro_64 f4) devolve vazio:
-    j.efeito_nota_1 = f1
-    j.efeito_nota_2 = f2
-    j.efeito_nota_3 = f3
-    j.efeito_nota_4 = f4
-    j.efeito_passo = 1
+    lista ns = [f1, f2, f3, f4]
+    tocar_efeito_lista(j, ns, 2, 0)
 
 função criar_particulas devolve lista[Particula]:
     lista[Particula] ps = []
@@ -181,6 +186,10 @@ função iniciar_nivel(Jogo j, inteiro_64 num_nivel, booleano manter_poder) devo
     j.particulas = criar_particulas()
     j.indice_fanfarra = 0
     j.indice_estrela = 0
+    j.efeito_notas = []
+    j.efeito_passo = 0
+    j.efeito_cadencia = 2
+    j.pausa_musica = 0
 
     inteiro_64 vidas_act = j.jogador.vidas
     se vidas_act menor_ou_igual 0:
@@ -195,7 +204,8 @@ função iniciar_nivel(Jogo j, inteiro_64 num_nivel, booleano manter_poder) devo
         y_ini = 9 * 16 - 6
     booleano salto_ant = j.jogador.salto_anterior
     j.jogador = Jogador(32, y_ini, 0, 0, 1, grande_act, poder_act, 0, falso, falso, falso, falso, falso, 0, 0, falso, 0, verdadeiro, salto_ant, 4, 0, 0, vidas_act, j.jogador.moedas, j.jogador.pontos, falso, falso, falso)
-    tocar_efeito(j, 523, 659, 784)
+    se manter_poder:
+        tocar_efeito_lista(j, [523, 659, 784], 2, 0)
 
 função reiniciar_jogo_completo(Jogo j) devolve vazio:
     j.nivel_desbloqueado = 1
@@ -226,7 +236,7 @@ função criar_jogo devolve Jogo:
     lista fan_v = criar_fanfarra_vitoria()
     lista mel_d = criar_melodia_derrota()
     inteiro_64 tot = total_niveis()
-    devolver Jogo(0, 1, 1, 1, tot, def1.tema, def1.largura, def1.altura, def1.meta_x, def1.mapa, jog, cog, bs_fogo, def1.inimigos, ef_m, parts, mel, bx_mus, mel_e, bx_e, fan_v, mel_d, 0, 0, 0, verdadeiro, falso, falso, falso, falso, falso, 0, 0, 0, 0, 0, -1, -1, 0, 0, def1.tempo_limite, 0, 0, 4 * 16 + 3)
+    devolver Jogo(0, 1, 1, 1, tot, def1.tema, def1.largura, def1.altura, def1.meta_x, def1.mapa, jog, cog, bs_fogo, def1.inimigos, ef_m, parts, mel, bx_mus, mel_e, bx_e, fan_v, mel_d, 0, 0, 0, verdadeiro, falso, falso, falso, falso, falso, [], 0, 2, 0, -1, -1, 0, 0, def1.tempo_limite, 0, 0, 4 * 16 + 3)
 
 função altura_jogador(Jogador jog) devolve inteiro_64:
     se jog.grande e não jog.agachado:
