@@ -39,20 +39,20 @@ função atualizar_audio(Jogo j) devolve vazio:
             j.indice_fanfarra = j.indice_fanfarra + 1
         devolver
     se j.ecra igual 1 e j.jogador.tempo_estrela maior_que 0:
-        se (j.quadro resto 4) igual 0:
+        se (j.quadro resto 3) igual 0:
             inteiro_64 n_est = comprimento(j.melodia_estrela)
             inteiro_64 fe = j.melodia_estrela[j.indice_estrela]
             inteiro_64 fbe = j.baixo_estrela[j.indice_estrela]
             se fe maior_que 0:
-                sistema_tocar_som(fe, 125)
+                sistema_tocar_som(fe, 95)
             se fbe maior_que 0:
-                sistema_tocar_som(fbe, 130)
+                sistema_tocar_som(fbe, 120)
             j.indice_estrela = j.indice_estrela + 1
             se j.indice_estrela maior_ou_igual n_est:
                 j.indice_estrela = 0
         devolver
     inteiro_64 passo_ritmo = 5
-    se j.ecra igual 1 e j.tema igual 5:
+    se j.ecra igual 1 e (j.tema igual 2 ou j.tema igual 3 ou j.tema igual 5):
         passo_ritmo = 4
     se j.ecra igual 1 e j.tempo_restante menor_ou_igual 100:
         passo_ritmo = passo_ritmo - 1
