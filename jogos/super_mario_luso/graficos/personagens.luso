@@ -2,12 +2,16 @@
 ; Módulo Gráfico: Sprites dos Personagens e Poderes — Super Mário Luso 2D
 ; ============================================================================
 
-função desenhar_mario_sprite(ponteiro jan, inteiro_64 sx, inteiro_64 sy, inteiro_64 h, inteiro_64 dir, booleano no_chao, inteiro_64 vx, inteiro_64 quadro, inteiro_64 poder, inteiro_64 tempo_estrela, booleano agachado, booleano olhar_cima) devolve vazio:
+função desenhar_mario_sprite(ponteiro jan, inteiro_64 sx, inteiro_64 sy, inteiro_64 h, inteiro_64 dir, booleano no_chao, inteiro_64 vx, inteiro_64 quadro, inteiro_64 poder, inteiro_64 tempo_estrela, booleano agachado, booleano olhar_cima, booleano olhar_baixo, booleano travar, inteiro_64 tempo_transformar, inteiro_64 tempo_disparo, booleano no_mastro) devolve vazio:
+    se tempo_transformar maior_que 0 e (tempo_transformar resto 4) igual 1:
+        devolver
+
     inteiro_64 dy_rosto = 0
     se olhar_cima:
         dy_rosto = -2
-    se agachado:
-        dy_rosto = 2
+    se olhar_baixo ou agachado:
+        dy_rosto = 3
+
     ; Paleta dinâmica: Normal/Super, Mário de Fogo (poder==2) ou Estrela cintilante.
     inteiro_64 c_bone_esc = 0x5A0A0A
     inteiro_64 c_bone = 0xD81C1C
@@ -128,7 +132,22 @@ função desenhar_mario_sprite(ponteiro jan, inteiro_64 sx, inteiro_64 sy, intei
         se_não_se fase igual 3:
             passo = -3
 
-    se não no_chao:
+    se no_mastro:
+        janela_retângulo(jan, sx + 28, sy + 22, 8, 6, 0xFFFFFF)
+        janela_retângulo(jan, sx + 28, sy + 29, 8, 6, 0xDCE6F2)
+    se_não_se tempo_disparo maior_que 0:
+        se dir maior_ou_igual 0:
+            janela_retângulo(jan, sx + 30, sy + 26, 9, 6, c_bone)
+            janela_retângulo(jan, sx + 36, sy + 25, 7, 7, 0xFFFFFF)
+        se_não:
+            janela_retângulo(jan, sx - 3, sy + 26, 9, 6, c_bone)
+            janela_retângulo(jan, sx - 7, sy + 25, 7, 7, 0xFFFFFF)
+    se_não_se travar:
+        se dir maior_ou_igual 0:
+            janela_retângulo(jan, sx - 3, sy + 25, 8, 7, 0xFFFFFF)
+        se_não:
+            janela_retângulo(jan, sx + 31, sy + 25, 8, 7, 0xFFFFFF)
+    se_não_se não no_chao:
         se dir maior_ou_igual 0:
             janela_retângulo(jan, sx + 28, sy + 15, 8, 11, c_bone)
             janela_retângulo(jan, sx + 29, sy + 10, 7, 6, 0xDCE6F2)
@@ -168,6 +187,16 @@ função desenhar_mario_sprite(ponteiro jan, inteiro_64 sx, inteiro_64 sy, intei
     janela_retângulo(jan, sx + 20 + passo, sy + h - 7, 14, 7, 0x280E04)
     janela_retângulo(jan, sx + 22 + passo, sy + h - 8, 10, 5, 0x6E3212)
     janela_retângulo(jan, sx + 23 + passo, sy + h - 7, 5, 2, 0xAD5E30)
+
+função desenhar_goomba_esmagado_sprite(ponteiro jan, inteiro_64 sx, inteiro_64 sy) devolve vazio:
+    ; Goomba esmagado após ser pisado pelo Mário.
+    janela_retângulo(jan, sx + 1, sy + 28, 34, 14, 0x361204)
+    janela_retângulo(jan, sx + 3, sy + 30, 30, 10, 0x9C4C1C)
+    janela_retângulo(jan, sx + 7, sy + 31, 22, 3, 0xD47E44)
+    janela_retângulo(jan, sx + 9, sy + 34, 5, 3, 0xFFFFFF)
+    janela_retângulo(jan, sx + 22, sy + 34, 5, 3, 0xFFFFFF)
+    janela_retângulo(jan, sx + 11, sy + 35, 2, 2, 0x101010)
+    janela_retângulo(jan, sx + 23, sy + 35, 2, 2, 0x101010)
 
 função desenhar_goomba_sprite(ponteiro jan, inteiro_64 sx, inteiro_64 sy, inteiro_64 dp) devolve vazio:
     janela_retângulo(jan, sx + 12, sy - 4, 12, 1, 0x361204)

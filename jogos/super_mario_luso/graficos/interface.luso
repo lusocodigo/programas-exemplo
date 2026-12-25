@@ -183,7 +183,7 @@ função desenhar_mapa_mundo(ponteiro jan, Jogo j) devolve vazio:
             janela_retângulo(jan, nx - 5, ny - 22, 9, 9, 0xFFD700)
 
         se sel:
-            desenhar_mario_sprite(jan, nx - 18, ny - 80, 42, 1, verdadeiro, 0, j.quadro, 0, 0, falso, falso)
+            desenhar_mario_sprite(jan, nx - 18, ny - 80, 42, 1, verdadeiro, 0, j.quadro, 0, 0, falso, falso, falso, falso, 0, 0, falso)
 
         i = i + 1
 

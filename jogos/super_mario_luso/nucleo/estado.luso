@@ -14,6 +14,11 @@ estrutura Jogador:
     booleano fogo_anterior
     booleano agachado
     booleano olhar_cima
+    booleano olhar_baixo
+    booleano travar
+    inteiro_64 tempo_transformar
+    inteiro_64 tempo_disparo
+    booleano no_mastro
     inteiro_64 cooldown_tunel
     booleano no_chao
     booleano salto_anterior
@@ -107,7 +112,7 @@ função obter_bloco(Jogo j, inteiro_64 bx, inteiro_64 by) devolve inteiro_64:
     devolver j.mapa[indice_mapa(j.largura, bx, by)]
 
 função bloco_solido(inteiro_64 codigo) devolve booleano:
-    devolver codigo igual 1 ou codigo igual 2 ou codigo igual 3 ou codigo igual 4 ou codigo igual 6 ou codigo igual 8 ou codigo igual 9
+    devolver codigo igual 1 ou codigo igual 2 ou codigo igual 3 ou codigo igual 4 ou codigo igual 6 ou codigo igual 8 ou codigo igual 9 ou codigo igual 10
 
 função alterar_bloco(Jogo j, inteiro_64 bx, inteiro_64 by, inteiro_64 novo_codigo) devolve vazio:
     se bx maior_ou_igual 0 e bx menor_que j.largura e by maior_ou_igual 0 e by menor_que j.altura:
@@ -161,12 +166,12 @@ função iniciar_nivel(Jogo j, inteiro_64 num_nivel) devolve vazio:
     inteiro_64 vidas_act = j.jogador.vidas
     se vidas_act menor_ou_igual 0:
         vidas_act = 3
-    j.jogador = Jogador(32, 9 * 16 + 2, 0, 0, 1, falso, 0, 0, falso, falso, falso, 0, verdadeiro, falso, 4, 0, 0, vidas_act, j.jogador.moedas, j.jogador.pontos, falso, falso)
+    j.jogador = Jogador(32, 9 * 16 + 2, 0, 0, 1, falso, 0, 0, falso, falso, falso, falso, falso, 0, 0, falso, 0, verdadeiro, falso, 4, 0, 0, vidas_act, j.jogador.moedas, j.jogador.pontos, falso, falso)
     tocar_efeito(j, 523, 659, 784)
 
 função criar_jogo devolve Jogo:
     DefinicaoNivel def1 = carregar_nivel(1)
-    Jogador jog = Jogador(32, 9 * 16 + 2, 0, 0, 1, falso, 0, 0, falso, falso, falso, 0, verdadeiro, falso, 4, 0, 0, 3, 0, 0, falso, falso)
+    Jogador jog = Jogador(32, 9 * 16 + 2, 0, 0, 1, falso, 0, 0, falso, falso, falso, falso, falso, 0, 0, falso, 0, verdadeiro, falso, 4, 0, 0, 3, 0, 0, falso, falso)
     Cogumelo cog = Cogumelo(falso, 0, 0, 0, 0, 0)
     lista[BolaFogo] bs_fogo = criar_bolas_fogo()
     EfeitoMoeda ef_m = EfeitoMoeda(falso, 0, 0, 0)

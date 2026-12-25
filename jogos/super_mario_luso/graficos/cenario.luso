@@ -240,10 +240,10 @@ função desenhar_bloco(ponteiro jan, Jogo j, inteiro_64 bx, inteiro_64 by, inte
         janela_retângulo(jan, sx + 39, sy + 39, 3, 3, 0x382410)
     se_não_se cod igual 5:
         desenhar_moeda_brasao_luso(jan, sx, sy, j.quadro)
-    se_não_se cod igual 6:
-        booleano tem_esq = bx maior_que 0 e obter_bloco(j, bx - 1, by) igual 6
-        booleano tem_dir = bx + 1 menor_que j.largura e obter_bloco(j, bx + 1, by) igual 6
-        booleano eh_topo = by maior_que 0 e obter_bloco(j, bx, by - 1) diferente 6
+    se_não_se cod igual 6 ou cod igual 10:
+        booleano tem_esq = bx maior_que 0 e (obter_bloco(j, bx - 1, by) igual 6 ou obter_bloco(j, bx - 1, by) igual 10)
+        booleano tem_dir = bx + 1 menor_que j.largura e (obter_bloco(j, bx + 1, by) igual 6 ou obter_bloco(j, bx + 1, by) igual 10)
+        booleano eh_topo = by maior_que 0 e obter_bloco(j, bx, by - 1) diferente 6 e obter_bloco(j, bx, by - 1) diferente 10
         janela_retângulo(jan, sx, sy, 48, 48, 0x00A800)
         se não tem_esq:
             janela_retângulo(jan, sx, sy, 6, 48, 0x004800)
@@ -331,7 +331,9 @@ função desenhar_inimigos(ponteiro jan, Jogo j) devolve vazio:
         se passo igual 1:
             dp = -3
 
-        se ini.tipo igual 1:
+        se ini.esmagado maior_que 0:
+            desenhar_goomba_esmagado_sprite(jan, sx, sy)
+        se_não_se ini.tipo igual 1:
             desenhar_koopa_sprite(jan, sx, sy, ini.vx, dp)
         se_não:
             desenhar_goomba_sprite(jan, sx, sy, dp)
@@ -342,7 +344,7 @@ função desenhar_jogador(ponteiro jan, Jogo j) devolve vazio:
     inteiro_64 sx = (j.jogador.x - j.camara_x) * 3
     inteiro_64 sy = j.jogador.y * 3
     inteiro_64 h = altura_jogador(j.jogador) * 3
-    desenhar_mario_sprite(jan, sx, sy, h, j.jogador.dir, j.jogador.no_chao, j.jogador.vx, j.quadro, j.jogador.poder, j.jogador.tempo_estrela, j.jogador.agachado, j.jogador.olhar_cima)
+    desenhar_mario_sprite(jan, sx, sy, h, j.jogador.dir, j.jogador.no_chao, j.jogador.vx, j.quadro, j.jogador.poder, j.jogador.tempo_estrela, j.jogador.agachado, j.jogador.olhar_cima, j.jogador.olhar_baixo, j.jogador.travar, j.jogador.tempo_transformar, j.jogador.tempo_disparo, j.jogador.no_mastro)
 
 função desenhar_efeitos(ponteiro jan, Jogo j) devolve vazio:
     se j.efeito_moeda.ativo:

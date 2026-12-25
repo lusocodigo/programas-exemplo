@@ -37,7 +37,8 @@ Qualquer pessoa pode criar um novo nível (ex.: Nível 6, Nível 7, ...) e abrir
 | `6` | Cano verde (usar `colocar_cano`) |
 | `7` | Mastro e bandeira de meta (usar `colocar_bandeira`) |
 | `8` | Pedra sólida (escadas e pontes) |
-| `9` | Bloco surpresa `?` com cogumelo mágico |
+| `9` | Bloco surpresa `?` com cogumelo/flor/estrela |
+| `10` | Cano com túnel secreto (usar `colocar_cano_tunel`) |
 
 ### Temas Visuais (`1` a `5`)
 

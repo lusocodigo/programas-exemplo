@@ -13,7 +13,8 @@
 ;   6 = Cano verde (2 blocos de largura)
 ;   7 = Mastro e bandeira de meta
 ;   8 = Pedra sólida (escadas e plataformas)
-;   9 = Bloco surpresa (?) com cogumelo mágico
+;   9 = Bloco surpresa (?) com cogumelo/flor/estrela
+;  10 = Cano com túnel secreto (apenas em canos escolhidos intencionalmente)
 ;
 ; Temas visuais (1..5):
 ;   1 = Planície Lusitana (dia)
@@ -34,6 +35,7 @@ estrutura Inimigo:
     inteiro_64 vx
     inteiro_64 vy
     inteiro_64 tipo
+    inteiro_64 esmagado
 
 estrutura DefinicaoNivel:
     inteiro_64 numero
@@ -74,6 +76,13 @@ função colocar_cano(lista[inteiro_64] mapa, inteiro_64 largura, inteiro_64 bx,
         preencher_faixa(mapa, largura, by, bx, bx + 1, 6)
         by = by + 1
 
+função colocar_cano_tunel(lista[inteiro_64] mapa, inteiro_64 largura, inteiro_64 bx, inteiro_64 altura_cano) devolve vazio:
+    inteiro_64 y_topo = 10 - altura_cano
+    inteiro_64 by = y_topo
+    enquanto by menor_ou_igual 9:
+        preencher_faixa(mapa, largura, by, bx, bx + 1, 10)
+        by = by + 1
+
 função colocar_escada(lista[inteiro_64] mapa, inteiro_64 largura, inteiro_64 bx_ini, inteiro_64 degraus) devolve vazio:
     inteiro_64 d = 0
     enquanto d menor_que degraus:
@@ -91,4 +100,4 @@ função colocar_bandeira(lista[inteiro_64] mapa, inteiro_64 largura, inteiro_64
         by = by + 1
 
 função adicionar_inimigo(lista[Inimigo] lista_ini, inteiro_64 bx, inteiro_64 by, inteiro_64 vx, inteiro_64 tipo) devolve vazio:
-    adicionar(lista_ini, Inimigo(verdadeiro, bx * 16, by * 16 + 2, vx, 0, tipo))
+    adicionar(lista_ini, Inimigo(verdadeiro, bx * 16, by * 16 + 2, vx, 0, tipo, 0))

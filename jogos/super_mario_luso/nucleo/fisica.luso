@@ -101,6 +101,11 @@ função verificar_coletaveis_e_meta(Jogo j) devolve vazio:
                 tocar_efeito(j, 988, 1319, 0)
             se_não_se bloco igual 7 e não j.jogador.vitoria:
                 j.jogador.vitoria = verdadeiro
+                j.jogador.no_mastro = verdadeiro
+                j.jogador.x = j.meta_x * 16 - 4
+                j.jogador.vx = 0
+                j.jogador.vy = 0
+                j.jogador.dir = 1
                 j.tempo_vitoria = 0
                 j.indice_fanfarra = 0
                 j.jogador.pontos = j.jogador.pontos + 1000 + j.jogador.vidas * 500 + j.jogador.moedas * 50 + j.tempo_restante * 5
@@ -179,6 +184,18 @@ função aplicar_dano(Jogo j, booleano queda_abismo) devolve vazio:
         j.indice_fanfarra = 0
         j.tempo_vitoria = 0
 
+função gerar_poeira(Jogo j, inteiro_64 px, inteiro_64 py) devolve vazio:
+    para_cada Particula p em j.particulas:
+        se não p.ativa:
+            p.ativa = verdadeiro
+            p.x = px
+            p.y = py
+            p.vx = 0 - j.jogador.dir
+            p.vy = -1
+            p.vida = 8
+            p.cor = 0xE2E8F0
+            devolver
+
 função lancar_bola_fogo(Jogo j) devolve vazio:
     para_cada BolaFogo b em j.bolas_fogo:
         se não b.ativa:
@@ -190,16 +207,17 @@ função lancar_bola_fogo(Jogo j) devolve vazio:
             b.vx = j.jogador.dir * 5
             b.vy = 1
             b.vida = 75
+            j.jogador.tempo_disparo = 8
             tocar_efeito(j, 784, 523, 0)
             devolver
 
 função entrar_tunel_se_cano(Jogo j, inteiro_64 h) devolve booleano:
     inteiro_64 bx_centro = (j.jogador.x + 6) / 16
     inteiro_64 by_pe = (j.jogador.y + h) / 16
-    se obter_bloco(j, bx_centro, by_pe) diferente 6:
+    ; Apenas canos escolhidos intencionalmente (cod == 10) permitem entrar no túnel.
+    se obter_bloco(j, bx_centro, by_pe) diferente 10:
         devolver falso
 
-    ; Procura o próximo cano à frente para sair do túnel; se for o último, avança em segurança.
     inteiro_64 bx_busca = bx_centro + 3
     inteiro_64 destino_x = (bx_centro + 4) * 16
     inteiro_64 destino_y = 6 * 16
@@ -207,7 +225,8 @@ função entrar_tunel_se_cano(Jogo j, inteiro_64 h) devolve booleano:
         inteiro_64 by_topo = 5
         booleano achou = falso
         enquanto by_topo menor_ou_igual 9:
-            se obter_bloco(j, bx_busca, by_topo) igual 6:
+            inteiro_64 cod_dest = obter_bloco(j, bx_busca, by_topo)
+            se cod_dest igual 6 ou cod_dest igual 10:
                 destino_x = bx_busca * 16 + 2
                 destino_y = (by_topo - 2) * 16
                 achou = verdadeiro
@@ -223,6 +242,7 @@ função entrar_tunel_se_cano(Jogo j, inteiro_64 h) devolve booleano:
     j.jogador.vy = -4
     j.jogador.no_chao = falso
     j.jogador.agachado = falso
+    j.jogador.olhar_baixo = falso
     j.jogador.cooldown_tunel = 45
     j.jogador.moedas = j.jogador.moedas + 3
     j.jogador.pontos = j.jogador.pontos + 300
@@ -237,6 +257,10 @@ função atualizar_jogador(Jogo j, booleano esq, booleano dir, booleano cima, bo
         j.jogador.tempo_estrela = j.jogador.tempo_estrela - 1
     se j.jogador.cooldown_tunel maior_que 0:
         j.jogador.cooldown_tunel = j.jogador.cooldown_tunel - 1
+    se j.jogador.tempo_transformar maior_que 0:
+        j.jogador.tempo_transformar = j.jogador.tempo_transformar - 1
+    se j.jogador.tempo_disparo maior_que 0:
+        j.jogador.tempo_disparo = j.jogador.tempo_disparo - 1
 
     booleano fogo_novo = disparar e não j.jogador.fogo_anterior
     j.jogador.fogo_anterior = disparar
@@ -245,15 +269,17 @@ função atualizar_jogador(Jogo j, booleano esq, booleano dir, booleano cima, bo
 
     inteiro_64 h_antes = altura_jogador(j.jogador)
     j.jogador.olhar_cima = cima e j.jogador.no_chao e não baixo
+    j.jogador.olhar_baixo = baixo e j.jogador.no_chao
     booleano quer_agachar = baixo e j.jogador.no_chao
 
     se quer_agachar e j.jogador.cooldown_tunel igual 0:
         se entrar_tunel_se_cano(j, h_antes):
             devolver
 
-    se quer_agachar e j.jogador.grande e não j.jogador.agachado:
+    se quer_agachar e não j.jogador.agachado:
         j.jogador.agachado = verdadeiro
-        j.jogador.y = j.jogador.y + 8
+        se j.jogador.grande:
+            j.jogador.y = j.jogador.y + 8
     se_não_se não quer_agachar e j.jogador.agachado:
         se j.jogador.grande:
             se não caixa_colide_mapa(j, j.jogador.x, j.jogador.y - 8, 12, 22):
@@ -266,18 +292,27 @@ função atualizar_jogador(Jogo j, booleano esq, booleano dir, booleano cima, bo
     se correr:
         vel_max = 5
 
+    j.jogador.travar = falso
     se j.jogador.agachado:
         se j.jogador.vx maior_que 0:
             j.jogador.vx = j.jogador.vx - 1
         se_não_se j.jogador.vx menor_que 0:
             j.jogador.vx = j.jogador.vx + 1
     se_não_se esq e não dir:
+        se j.jogador.no_chao e j.jogador.vx maior_que 1:
+            j.jogador.travar = verdadeiro
+            se (j.quadro resto 3) igual 0:
+                gerar_poeira(j, j.jogador.x + 6, j.jogador.y + h_antes - 3)
         j.jogador.dir = -1
         se j.jogador.vx maior_que 0 - vel_max:
             j.jogador.vx = j.jogador.vx - 1
         se_não_se j.jogador.vx menor_que 0 - vel_max:
             j.jogador.vx = j.jogador.vx + 1
     se_não_se dir e não esq:
+        se j.jogador.no_chao e j.jogador.vx menor_que -1:
+            j.jogador.travar = verdadeiro
+            se (j.quadro resto 3) igual 0:
+                gerar_poeira(j, j.jogador.x + 2, j.jogador.y + h_antes - 3)
         j.jogador.dir = 1
         se j.jogador.vx menor_que vel_max:
             j.jogador.vx = j.jogador.vx + 1
@@ -413,6 +448,7 @@ função atualizar_cogumelo(Jogo j) devolve vazio:
                 j.jogador.grande = verdadeiro
                 j.jogador.y = j.jogador.y - 8
             j.jogador.poder = 2
+            j.jogador.tempo_transformar = 18
             j.jogador.pontos = j.jogador.pontos + 750
             tocar_efeito(j, 659, 880, 1319)
         se_não:
@@ -420,6 +456,7 @@ função atualizar_cogumelo(Jogo j) devolve vazio:
                 j.jogador.grande = verdadeiro
                 j.jogador.y = j.jogador.y - 8
                 j.jogador.poder = 1
+                j.jogador.tempo_transformar = 18
                 j.jogador.pontos = j.jogador.pontos + 500
             se_não:
                 j.jogador.pontos = j.jogador.pontos + 300
@@ -462,6 +499,11 @@ função atualizar_bolas_fogo(Jogo j) devolve vazio:
 função atualizar_inimigos(Jogo j) devolve vazio:
     inteiro_64 jh = altura_jogador(j.jogador)
     para_cada Inimigo ini em j.inimigos:
+        se ini.esmagado maior_que 0:
+            ini.esmagado = ini.esmagado - 1
+            se ini.esmagado igual 0:
+                ini.vivo = falso
+            continuar
         se não ini.vivo:
             continuar
 
@@ -498,7 +540,10 @@ função atualizar_inimigos(Jogo j) devolve vazio:
             se_não:
                 booleano pisou = j.jogador.vy maior_que 0 e (j.jogador.y + jh - j.jogador.vy) menor_ou_igual (ini.y + 6)
                 se pisou:
-                    ini.vivo = falso
+                    se ini.tipo igual 0:
+                        ini.esmagado = 14
+                    se_não:
+                        ini.vivo = falso
                     j.jogador.vy = -7
                     j.jogador.pontos = j.jogador.pontos + 200
                     tocar_efeito(j, 330, 587, 0)
@@ -525,10 +570,24 @@ função atualizar_efeitos(Jogo j) devolve vazio:
             se p.vida menor_ou_igual 0:
                 p.ativa = falso
 
-    se j.jogador.vitoria e j.altura_bandeira menor_que 9 * 16:
-        j.altura_bandeira = j.altura_bandeira + 2
-        se (j.quadro resto 4) igual 0:
-            som_tocar(880 - j.altura_bandeira * 3, 45)
+    se j.jogador.vitoria:
+        inteiro_64 chao_y = 10 * 16 - altura_jogador(j.jogador)
+        se j.altura_bandeira menor_que 9 * 16:
+            j.altura_bandeira = j.altura_bandeira + 2
+            se (j.quadro resto 4) igual 0:
+                som_tocar(880 - j.altura_bandeira * 3, 45)
+        se j.jogador.y menor_que chao_y:
+            j.jogador.y = j.jogador.y + 3
+            se j.jogador.y maior_ou_igual chao_y:
+                j.jogador.y = chao_y
+                j.jogador.no_mastro = falso
+        se_não:
+            j.jogador.no_mastro = falso
+            se j.jogador.x menor_que (j.meta_x + 4) * 16:
+                j.jogador.x = j.jogador.x + 2
+                j.jogador.vx = 2
+            se_não:
+                j.jogador.vx = 0
     se j.jogador.vitoria e (j.quadro resto 22) igual 0:
         gerar_fogo_artificio(j, (j.meta_x + 1) * 16, 4 * 16)
         som_tocar(1319, 60)
