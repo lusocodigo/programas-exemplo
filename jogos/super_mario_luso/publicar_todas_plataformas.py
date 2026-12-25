@@ -6,6 +6,8 @@ from datetime import datetime, timezone
 import hashlib
 import json
 from pathlib import Path
+import shutil
+import struct
 import subprocess
 import sys
 
@@ -13,6 +15,7 @@ RAIZ_JOGO = Path(__file__).resolve().parent
 FONTE_LUSO = RAIZ_JOGO / "super_mario_luso_2d.luso"
 DESTINO_SITE = Path(r"c:\Users\JPara\Desktop\lusocodigo.github.io\jogos\super-mario-luso")
 PASTA_DOWNLOADS = DESTINO_SITE / "downloads"
+FAVICON_ORIGEM = Path(r"c:\Users\JPara\Desktop\lusocodigo.github.io\favicon.png")
 URL_BASE_DOWNLOADS = "https://lusocodigo.org/jogos/super-mario-luso/downloads"
 
 
@@ -29,6 +32,20 @@ def sha256_ficheiro(caminho: Path) -> str:
         for bloco in iter(lambda: f.read(65536), b""):
             h.update(bloco)
     return h.hexdigest()
+
+
+def gerar_icones_lusocodigo(pasta: Path) -> tuple[Path, Path]:
+    png_dest = pasta / "lusocodigo.png"
+    ico_dest = pasta / "lusocodigo.ico"
+    shutil.copy2(FAVICON_ORIGEM, png_dest)
+    png_bytes = png_dest.read_bytes()
+    larg, alt = struct.unpack(">II", png_bytes[16:24])
+    w_byte = 0 if larg >= 256 else larg
+    h_byte = 0 if alt >= 256 else alt
+    cabecalho = struct.pack("<HHH", 0, 1, 1)
+    entrada = struct.pack("<BBBBHHII", w_byte, h_byte, 0, 0, 1, 32, len(png_bytes), 22)
+    ico_dest.write_bytes(cabecalho + entrada + png_bytes)
+    return ico_dest, png_dest
 
 
 def aplicar_patch_html_web(caminho_html: Path, versao: str) -> None:
@@ -117,12 +134,15 @@ def main() -> int:
     executar(["lusocodigo", "compilar", str(FONTE_LUSO), "formato", "executavel_windows", "saida", str(win_saida)])
     executar(["lusocodigo", "compilar", str(FONTE_LUSO), "formato", "executavel_linux", "saida", str(lin_saida)])
     executar(["lusocodigo", "compilar", str(FONTE_LUSO), "formato", "executavel_macos", "saida", str(mac_saida)])
+    ico_saida, png_saida = gerar_icones_lusocodigo(PASTA_DOWNLOADS)
 
     manifesto = {
         "jogo": "Super Mário Luso 2D",
         "versao": versao,
         "publicado_em_utc": datetime.now(timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ"),
         "web_url": "https://lusocodigo.org/jogos/super-mario-luso/",
+        "icone_ico": f"{URL_BASE_DOWNLOADS}/{ico_saida.name}",
+        "icone_png": f"{URL_BASE_DOWNLOADS}/{png_saida.name}",
         "plataformas": {
             "windows": {
                 "ficheiro": win_saida.name,
