@@ -12,6 +12,9 @@ estrutura Jogador:
     inteiro_64 poder
     inteiro_64 tempo_estrela
     booleano fogo_anterior
+    booleano agachado
+    booleano olhar_cima
+    inteiro_64 cooldown_tunel
     booleano no_chao
     booleano salto_anterior
     inteiro_64 coyote
@@ -158,12 +161,12 @@ função iniciar_nivel(Jogo j, inteiro_64 num_nivel) devolve vazio:
     inteiro_64 vidas_act = j.jogador.vidas
     se vidas_act menor_ou_igual 0:
         vidas_act = 3
-    j.jogador = Jogador(32, 9 * 16 + 2, 0, 0, 1, falso, 0, 0, falso, verdadeiro, falso, 4, 0, 0, vidas_act, j.jogador.moedas, j.jogador.pontos, falso, falso)
+    j.jogador = Jogador(32, 9 * 16 + 2, 0, 0, 1, falso, 0, 0, falso, falso, falso, 0, verdadeiro, falso, 4, 0, 0, vidas_act, j.jogador.moedas, j.jogador.pontos, falso, falso)
     tocar_efeito(j, 523, 659, 784)
 
 função criar_jogo devolve Jogo:
     DefinicaoNivel def1 = carregar_nivel(1)
-    Jogador jog = Jogador(32, 9 * 16 + 2, 0, 0, 1, falso, 0, 0, falso, verdadeiro, falso, 4, 0, 0, 3, 0, 0, falso, falso)
+    Jogador jog = Jogador(32, 9 * 16 + 2, 0, 0, 1, falso, 0, 0, falso, falso, falso, 0, verdadeiro, falso, 4, 0, 0, 3, 0, 0, falso, falso)
     Cogumelo cog = Cogumelo(falso, 0, 0, 0, 0, 0)
     lista[BolaFogo] bs_fogo = criar_bolas_fogo()
     EfeitoMoeda ef_m = EfeitoMoeda(falso, 0, 0, 0)
@@ -176,7 +179,7 @@ função criar_jogo devolve Jogo:
     devolver Jogo(0, 1, 1, 1, tot, def1.tema, def1.largura, def1.altura, def1.meta_x, def1.mapa, jog, cog, bs_fogo, def1.inimigos, ef_m, parts, mel, bx_mus, fan_v, mel_d, 0, 0, verdadeiro, falso, falso, falso, falso, falso, 0, 0, 0, 0, -1, -1, 0, 0, def1.tempo_limite, 0, 0, 4 * 16 + 3)
 
 função altura_jogador(Jogador jog) devolve inteiro_64:
-    se jog.grande:
+    se jog.grande e não jog.agachado:
         devolver 22
     devolver 14
 

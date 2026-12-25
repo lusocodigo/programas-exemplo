@@ -342,7 +342,7 @@ função desenhar_jogador(ponteiro jan, Jogo j) devolve vazio:
     inteiro_64 sx = (j.jogador.x - j.camara_x) * 3
     inteiro_64 sy = j.jogador.y * 3
     inteiro_64 h = altura_jogador(j.jogador) * 3
-    desenhar_mario_sprite(jan, sx, sy, h, j.jogador.dir, j.jogador.no_chao, j.jogador.vx, j.quadro, j.jogador.poder, j.jogador.tempo_estrela)
+    desenhar_mario_sprite(jan, sx, sy, h, j.jogador.dir, j.jogador.no_chao, j.jogador.vx, j.quadro, j.jogador.poder, j.jogador.tempo_estrela, j.jogador.agachado, j.jogador.olhar_cima)
 
 função desenhar_efeitos(ponteiro jan, Jogo j) devolve vazio:
     se j.efeito_moeda.ativo:

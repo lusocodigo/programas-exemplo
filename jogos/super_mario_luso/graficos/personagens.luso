@@ -2,7 +2,12 @@
 ; Módulo Gráfico: Sprites dos Personagens e Poderes — Super Mário Luso 2D
 ; ============================================================================
 
-função desenhar_mario_sprite(ponteiro jan, inteiro_64 sx, inteiro_64 sy, inteiro_64 h, inteiro_64 dir, booleano no_chao, inteiro_64 vx, inteiro_64 quadro, inteiro_64 poder, inteiro_64 tempo_estrela) devolve vazio:
+função desenhar_mario_sprite(ponteiro jan, inteiro_64 sx, inteiro_64 sy, inteiro_64 h, inteiro_64 dir, booleano no_chao, inteiro_64 vx, inteiro_64 quadro, inteiro_64 poder, inteiro_64 tempo_estrela, booleano agachado, booleano olhar_cima) devolve vazio:
+    inteiro_64 dy_rosto = 0
+    se olhar_cima:
+        dy_rosto = -2
+    se agachado:
+        dy_rosto = 2
     ; Paleta dinâmica: Normal/Super, Mário de Fogo (poder==2) ou Estrela cintilante.
     inteiro_64 c_bone_esc = 0x5A0A0A
     inteiro_64 c_bone = 0xD81C1C
@@ -80,14 +85,14 @@ função desenhar_mario_sprite(ponteiro jan, inteiro_64 sx, inteiro_64 sy, intei
         janela_retângulo(jan, sx + 4, sy + 15, 5, 5, 0xFAD0A0)
         janela_retângulo(jan, sx + 5, sy + 16, 2, 3, 0xD49A68)
         janela_retângulo(jan, sx + 12, sy + 18, 3, 2, 0xF4A498)
-        janela_retângulo(jan, sx + 19, sy + 12, 6, 7, 0x4A2610)
-        janela_retângulo(jan, sx + 20, sy + 12, 5, 6, 0xFFFFFF)
-        janela_retângulo(jan, sx + 22, sy + 13, 3, 5, 0x1E68E0)
-        janela_retângulo(jan, sx + 23, sy + 14, 2, 3, 0x0A0E18)
-        janela_retângulo(jan, sx + 22, sy + 13, 1, 1, 0xFFFFFF)
-        janela_retângulo(jan, sx + 26, sy + 15, 9, 7, 0xC88E5C)
-        janela_retângulo(jan, sx + 27, sy + 15, 8, 6, 0xFAD0A0)
-        janela_retângulo(jan, sx + 29, sy + 16, 4, 3, 0xFFE8CE)
+        janela_retângulo(jan, sx + 19, sy + 12 + dy_rosto, 6, 7, 0x4A2610)
+        janela_retângulo(jan, sx + 20, sy + 12 + dy_rosto, 5, 6, 0xFFFFFF)
+        janela_retângulo(jan, sx + 22, sy + 13 + dy_rosto, 3, 5, 0x1E68E0)
+        janela_retângulo(jan, sx + 23, sy + 14 + dy_rosto, 2, 3, 0x0A0E18)
+        janela_retângulo(jan, sx + 22, sy + 13 + dy_rosto, 1, 1, 0xFFFFFF)
+        janela_retângulo(jan, sx + 26, sy + 15 + dy_rosto, 9, 7, 0xC88E5C)
+        janela_retângulo(jan, sx + 27, sy + 15 + dy_rosto, 8, 6, 0xFAD0A0)
+        janela_retângulo(jan, sx + 29, sy + 16 + dy_rosto, 4, 3, 0xFFE8CE)
         janela_retângulo(jan, sx + 16, sy + 20, 15, 2, 0x361404)
         janela_retângulo(jan, sx + 18, sy + 22, 12, 2, 0x361404)
         janela_retângulo(jan, sx + 15, sy + 19, 3, 2, 0x4A2008)
@@ -97,14 +102,14 @@ função desenhar_mario_sprite(ponteiro jan, inteiro_64 sx, inteiro_64 sy, intei
         janela_retângulo(jan, sx + 27, sy + 15, 5, 5, 0xFAD0A0)
         janela_retângulo(jan, sx + 29, sy + 16, 2, 3, 0xD49A68)
         janela_retângulo(jan, sx + 21, sy + 18, 3, 2, 0xF4A498)
-        janela_retângulo(jan, sx + 11, sy + 12, 6, 7, 0x4A2610)
-        janela_retângulo(jan, sx + 11, sy + 12, 5, 6, 0xFFFFFF)
-        janela_retângulo(jan, sx + 11, sy + 13, 3, 5, 0x1E64D8)
-        janela_retângulo(jan, sx + 11, sy + 14, 2, 3, 0x0A0E18)
-        janela_retângulo(jan, sx + 12, sy + 13, 1, 1, 0xFFFFFF)
-        janela_retângulo(jan, sx + 1, sy + 15, 9, 7, 0xC88E5C)
-        janela_retângulo(jan, sx + 1, sy + 15, 8, 6, 0xFAD0A0)
-        janela_retângulo(jan, sx + 3, sy + 16, 4, 3, 0xFFE8CE)
+        janela_retângulo(jan, sx + 11, sy + 12 + dy_rosto, 6, 7, 0x4A2610)
+        janela_retângulo(jan, sx + 11, sy + 12 + dy_rosto, 5, 6, 0xFFFFFF)
+        janela_retângulo(jan, sx + 11, sy + 13 + dy_rosto, 3, 5, 0x1E64D8)
+        janela_retângulo(jan, sx + 11, sy + 14 + dy_rosto, 2, 3, 0x0A0E18)
+        janela_retângulo(jan, sx + 12, sy + 13 + dy_rosto, 1, 1, 0xFFFFFF)
+        janela_retângulo(jan, sx + 1, sy + 15 + dy_rosto, 9, 7, 0xC88E5C)
+        janela_retângulo(jan, sx + 1, sy + 15 + dy_rosto, 8, 6, 0xFAD0A0)
+        janela_retângulo(jan, sx + 3, sy + 16 + dy_rosto, 4, 3, 0xFFE8CE)
         janela_retângulo(jan, sx + 5, sy + 20, 15, 2, 0x361404)
         janela_retângulo(jan, sx + 6, sy + 22, 12, 2, 0x361404)
         janela_retângulo(jan, sx + 18, sy + 19, 3, 2, 0x4A2008)

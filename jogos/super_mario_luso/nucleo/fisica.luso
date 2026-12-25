@@ -193,22 +193,85 @@ função lancar_bola_fogo(Jogo j) devolve vazio:
             tocar_efeito(j, 784, 523, 0)
             devolver
 
-função atualizar_jogador(Jogo j, booleano esq, booleano dir, booleano saltar, booleano correr) devolve vazio:
+função entrar_tunel_se_cano(Jogo j, inteiro_64 h) devolve booleano:
+    inteiro_64 bx_centro = (j.jogador.x + 6) / 16
+    inteiro_64 by_pe = (j.jogador.y + h) / 16
+    se obter_bloco(j, bx_centro, by_pe) diferente 6:
+        devolver falso
+
+    ; Procura o próximo cano à frente para sair do túnel; se for o último, avança em segurança.
+    inteiro_64 bx_busca = bx_centro + 3
+    inteiro_64 destino_x = (bx_centro + 4) * 16
+    inteiro_64 destino_y = 6 * 16
+    enquanto bx_busca menor_que j.meta_x - 2:
+        inteiro_64 by_topo = 5
+        booleano achou = falso
+        enquanto by_topo menor_ou_igual 9:
+            se obter_bloco(j, bx_busca, by_topo) igual 6:
+                destino_x = bx_busca * 16 + 2
+                destino_y = (by_topo - 2) * 16
+                achou = verdadeiro
+                quebrar
+            by_topo = by_topo + 1
+        se achou:
+            quebrar
+        bx_busca = bx_busca + 1
+
+    j.jogador.x = destino_x
+    j.jogador.y = destino_y
+    j.jogador.vx = 0
+    j.jogador.vy = -4
+    j.jogador.no_chao = falso
+    j.jogador.agachado = falso
+    j.jogador.cooldown_tunel = 45
+    j.jogador.moedas = j.jogador.moedas + 3
+    j.jogador.pontos = j.jogador.pontos + 300
+    gerar_fogo_artificio(j, j.jogador.x, j.jogador.y)
+    tocar_efeito(j, 440, 330, 220)
+    devolver verdadeiro
+
+função atualizar_jogador(Jogo j, booleano esq, booleano dir, booleano cima, booleano baixo, booleano saltar, booleano correr, booleano disparar) devolve vazio:
     se j.jogador.invencivel maior_que 0:
         j.jogador.invencivel = j.jogador.invencivel - 1
     se j.jogador.tempo_estrela maior_que 0:
         j.jogador.tempo_estrela = j.jogador.tempo_estrela - 1
+    se j.jogador.cooldown_tunel maior_que 0:
+        j.jogador.cooldown_tunel = j.jogador.cooldown_tunel - 1
 
-    booleano fogo_novo = correr e não j.jogador.fogo_anterior
-    j.jogador.fogo_anterior = correr
+    booleano fogo_novo = disparar e não j.jogador.fogo_anterior
+    j.jogador.fogo_anterior = disparar
     se fogo_novo e j.jogador.poder igual 2:
         lancar_bola_fogo(j)
+
+    inteiro_64 h_antes = altura_jogador(j.jogador)
+    j.jogador.olhar_cima = cima e j.jogador.no_chao e não baixo
+    booleano quer_agachar = baixo e j.jogador.no_chao
+
+    se quer_agachar e j.jogador.cooldown_tunel igual 0:
+        se entrar_tunel_se_cano(j, h_antes):
+            devolver
+
+    se quer_agachar e j.jogador.grande e não j.jogador.agachado:
+        j.jogador.agachado = verdadeiro
+        j.jogador.y = j.jogador.y + 8
+    se_não_se não quer_agachar e j.jogador.agachado:
+        se j.jogador.grande:
+            se não caixa_colide_mapa(j, j.jogador.x, j.jogador.y - 8, 12, 22):
+                j.jogador.agachado = falso
+                j.jogador.y = j.jogador.y - 8
+        se_não:
+            j.jogador.agachado = falso
 
     inteiro_64 vel_max = 4
     se correr:
         vel_max = 5
 
-    se esq e não dir:
+    se j.jogador.agachado:
+        se j.jogador.vx maior_que 0:
+            j.jogador.vx = j.jogador.vx - 1
+        se_não_se j.jogador.vx menor_que 0:
+            j.jogador.vx = j.jogador.vx + 1
+    se_não_se esq e não dir:
         j.jogador.dir = -1
         se j.jogador.vx maior_que 0 - vel_max:
             j.jogador.vx = j.jogador.vx - 1

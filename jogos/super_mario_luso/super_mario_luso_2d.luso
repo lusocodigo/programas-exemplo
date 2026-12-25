@@ -44,8 +44,10 @@ função principal devolve inteiro_64:
 
         booleano esq = tecla_premida(37) ou tecla_premida(65)
         booleano dir = tecla_premida(39) ou tecla_premida(68)
-        booleano saltar = tecla_premida(38) ou tecla_premida(87) ou tecla_premida(32)
-        booleano confirmar = saltar ou tecla_premida(13)
+        booleano cima = tecla_premida(38) ou tecla_premida(87)
+        booleano baixo = tecla_premida(40) ou tecla_premida(83)
+        booleano saltar = tecla_premida(32) ou tecla_premida(90)
+        booleano confirmar = saltar ou tecla_premida(13) ou cima
 
         se jogo.ecra igual 0:
             booleano esq_novo = esq e não jogo.esq_anterior
@@ -82,7 +84,8 @@ função principal devolve inteiro_64:
                     jogo.ecra = 0
             se_não:
                 booleano correr = tecla_premida(16)
-                atualizar_jogador(jogo, esq, dir, saltar, correr)
+                booleano disparar = tecla_premida(70) ou tecla_premida(88) ou tecla_premida(17)
+                atualizar_jogador(jogo, esq, dir, cima, baixo, saltar, correr, disparar)
                 se não jogo.jogador.vitoria e não jogo.jogador.fim_jogo:
                     atualizar_cogumelo(jogo)
                     atualizar_bolas_fogo(jogo)

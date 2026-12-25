@@ -49,12 +49,15 @@ Abre `super_mario_luso_2d.html` diretamente em qualquer navegador moderno (Chrom
 
 ### Controlos na Janela 2D
 
-- **Mover:** `←` / `→` ou `A` / `D`
-- **Correr:** `Shift`
-- **Saltar:** `↑`, `W` ou `Espaço`
+- **Andar para a esquerda / direita:** `←` / `→` ou `A` / `D`
+- **Olhar para cima:** `↑` ou `W`
+- **Agachar / Entrar em túnel (sobre um cano):** `↓` ou `S`
+- **Saltar (1 clique por salto):** `Espaço` ou `Z`
+- **Correr mais depressa:** `Shift` (no telemóvel, toque no botão **CORRER** para ligar/desligar)
+- **Disparar Bola de Fogo (em modo Flor de Fogo):** `F`, `X` ou `Ctrl` (no telemóvel, botão **FOGO**)
 - **Ligar/Desligar música:** `M`
-- **Reiniciar:** `R`
-- **Sair:** `Esc`
+- **Reiniciar nível:** `R`
+- **Voltar ao Mapa / Sair:** `Esc`
 
 ---
 
