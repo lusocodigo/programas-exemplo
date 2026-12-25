@@ -1,6 +1,12 @@
-# Super Mário Luso
+# Super Mário Luso 2D
 
-Jogo de plataformas inspirado no clássico *Mundo 1-1*, escrito **100% em LusoCódigo (Nível 3)** — sem Python, sem compilador C e sem dependências externas.
+[![▶ Jogar no Navegador (WebAssembly)](https://img.shields.io/badge/%E2%96%B6%20Jogar%20Agora%20no%20Navegador-WebAssembly-22c55e?style=for-the-badge)](https://lusocodigo.org/jogos/super-mario-luso/)
+
+Jogo de plataformas 2D inspirado no clássico *Mundo 1-1*, escrito **100% em LusoCódigo (Nível 3)** — sem Python, sem compilador C e sem dependências externas.
+
+<a href="https://lusocodigo.org/jogos/super-mario-luso/">
+  <img src="preview.png" alt="Super Mário Luso 2D em LusoCódigo" width="760" />
+</a>
 
 ---
 

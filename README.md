@@ -1,9 +1,18 @@
+<div align="center">
+
 # Programas de Exemplo em LusoCódigo (`.luso`)
 
-[![Linguagem LusoCódigo](https://img.shields.io/badge/LusoC%C3%B3digo-%3E%3D0.3.0-0d9488)](https://github.com/lusocodigo/lusocodigo)
-[![Licença MIT](https://img.shields.io/badge/licen%C3%A7a-MIT-green)](LICENSE)
+[![Linguagem LusoCódigo](https://img.shields.io/badge/LusoC%C3%B3digo-%3E%3D0.3.0-0d9488?style=for-the-badge)](https://github.com/lusocodigo/lusocodigo)
+[![Jogar Demo WebAssembly](https://img.shields.io/badge/%E2%96%B6%20Jogar%20no%20Navegador-Super%20M%C3%A1rio%20Luso%202D-22c55e?style=for-the-badge)](https://lusocodigo.org/jogos/super-mario-luso/)
+[![Licença MIT](https://img.shields.io/badge/licen%C3%A7a-MIT-e5b94e?style=for-the-badge)](LICENSE)
 
-Repositório oficial de programas de exemplo, jogos e demonstrações escritos em **LusoCódigo** (linguagem 100% Português), com compilação direta para executáveis nativos sem dependências externas.
+Repositório oficial de programas de exemplo, jogos e demonstrações escritos em **LusoCódigo** (linguagem 100% Português), com compilação direta para executáveis nativos e WebAssembly sem dependências externas.
+
+<a href="https://lusocodigo.org/jogos/super-mario-luso/">
+  <img src="jogos/super_mario_luso/preview.png" alt="Super Mário Luso 2D escrito em LusoCódigo a correr em WebAssembly" width="760" />
+</a>
+
+</div>
 
 ---
 
