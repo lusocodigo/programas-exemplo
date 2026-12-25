@@ -6,42 +6,129 @@
 ; multi-tom e elementos visuais oficiais da marca LusoCódigo (.luso).
 ; ============================================================================
 
+função desenhar_quina_chip(ponteiro jan, inteiro_64 x, inteiro_64 y) devolve vazio:
+    ; Quina em forma de microchip (10x10 px) com pinos dourados e 5 besantes em cruz.
+    janela_retângulo(jan, x + 2, y, 6, 10, 0xC89E38)
+    janela_retângulo(jan, x, y + 2, 10, 6, 0xC89E38)
+    janela_retângulo(jan, x + 1, y + 1, 8, 8, 0x1A2028)
+    janela_retângulo(jan, x + 2, y + 2, 6, 6, 0x262E38)
+    ; 5 besantes dourados (4 cantos + centro).
+    janela_retângulo(jan, x + 2, y + 2, 2, 2, 0xF7D57A)
+    janela_retângulo(jan, x + 6, y + 2, 2, 2, 0xF7D57A)
+    janela_retângulo(jan, x + 4, y + 4, 2, 2, 0xF7D57A)
+    janela_retângulo(jan, x + 2, y + 6, 2, 2, 0xF7D57A)
+    janela_retângulo(jan, x + 6, y + 6, 2, 2, 0xF7D57A)
+
+função desenhar_brasao_lusocodigo_grande(ponteiro jan, inteiro_64 x, inteiro_64 y) devolve vazio:
+    ; Brasão oficial LusoCódigo (64x70 px): escudo dourado, PCB verde com pistas e 5 quinas.
+    janela_retângulo(jan, x, y, 64, 40, 0x7A5408)
+    janela_retângulo(jan, x + 3, y + 40, 58, 12, 0x7A5408)
+    janela_retângulo(jan, x + 9, y + 52, 46, 8, 0x7A5408)
+    janela_retângulo(jan, x + 18, y + 60, 28, 6, 0x7A5408)
+    janela_retângulo(jan, x + 26, y + 66, 12, 4, 0x7A5408)
+
+    ; Moldura dourada biselada.
+    janela_retângulo(jan, x + 2, y + 2, 60, 38, 0xE5B94E)
+    janela_retângulo(jan, x + 5, y + 40, 54, 11, 0xE5B94E)
+    janela_retângulo(jan, x + 11, y + 51, 42, 8, 0xE5B94E)
+    janela_retângulo(jan, x + 19, y + 59, 26, 6, 0xE5B94E)
+    janela_retângulo(jan, x + 27, y + 65, 10, 3, 0xE5B94E)
+    janela_retângulo(jan, x + 3, y + 2, 58, 3, 0xF7D57A)
+
+    ; Campo interior PCB verde-esmeralda escuro.
+    janela_retângulo(jan, x + 6, y + 6, 52, 34, 0x0B4B3C)
+    janela_retângulo(jan, x + 9, y + 40, 46, 10, 0x0B4B3C)
+    janela_retângulo(jan, x + 14, y + 50, 36, 7, 0x0B4B3C)
+    janela_retângulo(jan, x + 22, y + 57, 20, 5, 0x0B4B3C)
+    janela_retângulo(jan, x + 8, y + 8, 48, 30, 0x0F5E4B)
+
+    ; Pistas de circuito douradas a irradiar do escudete central.
+    janela_retângulo(jan, x + 8, y + 12, 10, 1, 0xC89E38)
+    janela_retângulo(jan, x + 8, y + 18, 10, 1, 0xE5B94E)
+    janela_retângulo(jan, x + 8, y + 24, 10, 1, 0xC89E38)
+    janela_retângulo(jan, x + 8, y + 30, 10, 1, 0xE5B94E)
+    janela_retângulo(jan, x + 46, y + 12, 10, 1, 0xC89E38)
+    janela_retângulo(jan, x + 46, y + 18, 10, 1, 0xE5B94E)
+    janela_retângulo(jan, x + 46, y + 24, 10, 1, 0xC89E38)
+    janela_retângulo(jan, x + 46, y + 30, 10, 1, 0xE5B94E)
+    janela_retângulo(jan, x + 24, y + 8, 1, 8, 0xC89E38)
+    janela_retângulo(jan, x + 32, y + 8, 1, 8, 0xE5B94E)
+    janela_retângulo(jan, x + 40, y + 8, 1, 8, 0xC89E38)
+    janela_retângulo(jan, x + 24, y + 50, 1, 9, 0xC89E38)
+    janela_retângulo(jan, x + 32, y + 50, 1, 12, 0xE5B94E)
+    janela_retângulo(jan, x + 40, y + 50, 1, 9, 0xC89E38)
+    ; Vias / terminais dourados nos cantos.
+    janela_retângulo(jan, x + 10, y + 9, 3, 3, 0xF7D57A)
+    janela_retângulo(jan, x + 51, y + 9, 3, 3, 0xF7D57A)
+    janela_retângulo(jan, x + 14, y + 48, 4, 4, 0xE5B94E)
+    janela_retângulo(jan, x + 46, y + 48, 4, 4, 0xE5B94E)
+
+    ; Escudete central escuro com borda dourada.
+    janela_retângulo(jan, x + 15, y + 14, 34, 24, 0xE5B94E)
+    janela_retângulo(jan, x + 18, y + 38, 28, 7, 0xE5B94E)
+    janela_retângulo(jan, x + 23, y + 45, 18, 5, 0xE5B94E)
+    janela_retângulo(jan, x + 17, y + 16, 30, 21, 0x1E242C)
+    janela_retângulo(jan, x + 20, y + 37, 24, 6, 0x1E242C)
+    janela_retângulo(jan, x + 25, y + 43, 14, 4, 0x1E242C)
+
+    ; As 5 Quinas em cruz (topo, esquerda, centro, direita, baixo).
+    desenhar_quina_chip(jan, x + 27, y + 17)
+    desenhar_quina_chip(jan, x + 18, y + 26)
+    desenhar_quina_chip(jan, x + 27, y + 26)
+    desenhar_quina_chip(jan, x + 36, y + 26)
+    desenhar_quina_chip(jan, x + 27, y + 36)
+
 função desenhar_brasao_lusocodigo(ponteiro jan, inteiro_64 x, inteiro_64 y) devolve vazio:
-    ; Escudo verde-esmeralda com moldura dourada e letras LC em píxeis nítidos (24x26).
-    janela_retângulo(jan, x + 2, y, 20, 2, 0x7A5408)
-    janela_retângulo(jan, x, y + 2, 24, 16, 0x7A5408)
-    janela_retângulo(jan, x + 2, y + 18, 20, 4, 0x7A5408)
-    janela_retângulo(jan, x + 6, y + 22, 12, 3, 0x7A5408)
-    janela_retângulo(jan, x + 10, y + 25, 4, 2, 0x7A5408)
+    ; Versão compacta (28x32 px) fiel ao brasão oficial com as 5 quinas.
+    janela_retângulo(jan, x, y, 28, 18, 0x7A5408)
+    janela_retângulo(jan, x + 2, y + 18, 24, 6, 0x7A5408)
+    janela_retângulo(jan, x + 6, y + 24, 16, 5, 0x7A5408)
+    janela_retângulo(jan, x + 11, y + 29, 6, 3, 0x7A5408)
 
-    janela_retângulo(jan, x + 2, y + 1, 20, 2, 0xE5B94E)
-    janela_retângulo(jan, x + 1, y + 3, 22, 15, 0xE5B94E)
-    janela_retângulo(jan, x + 3, y + 18, 18, 3, 0xE5B94E)
-    janela_retângulo(jan, x + 7, y + 21, 10, 3, 0xE5B94E)
-    janela_retângulo(jan, x + 11, y + 24, 2, 2, 0xE5B94E)
+    janela_retângulo(jan, x + 1, y + 1, 26, 17, 0xE5B94E)
+    janela_retângulo(jan, x + 3, y + 18, 22, 5, 0xE5B94E)
+    janela_retângulo(jan, x + 7, y + 23, 14, 5, 0xE5B94E)
+    janela_retângulo(jan, x + 12, y + 28, 4, 3, 0xE5B94E)
 
-    janela_retângulo(jan, x + 3, y + 3, 18, 14, 0x0D9488)
-    janela_retângulo(jan, x + 5, y + 17, 14, 3, 0x0D9488)
-    janela_retângulo(jan, x + 8, y + 20, 8, 2, 0x0D9488)
-    janela_retângulo(jan, x + 4, y + 4, 16, 4, 0x22C55E)
+    janela_retângulo(jan, x + 3, y + 3, 22, 14, 0x0B4B3C)
+    janela_retângulo(jan, x + 5, y + 17, 18, 5, 0x0B4B3C)
+    janela_retângulo(jan, x + 9, y + 22, 10, 4, 0x0B4B3C)
 
-    ; Iniciais "LC" douradas/brancas no interior do escudo.
-    janela_retângulo(jan, x + 6, y + 6, 2, 9, 0xFFF4B8)
-    janela_retângulo(jan, x + 6, y + 13, 5, 2, 0xFFF4B8)
-    janela_retângulo(jan, x + 13, y + 6, 5, 2, 0xFFF4B8)
-    janela_retângulo(jan, x + 13, y + 6, 2, 9, 0xFFF4B8)
-    janela_retângulo(jan, x + 13, y + 13, 5, 2, 0xFFF4B8)
+    ; Pistas douradas laterais.
+    janela_retângulo(jan, x + 4, y + 8, 3, 1, 0xC89E38)
+    janela_retângulo(jan, x + 4, y + 12, 3, 1, 0xC89E38)
+    janela_retângulo(jan, x + 21, y + 8, 3, 1, 0xC89E38)
+    janela_retângulo(jan, x + 21, y + 12, 3, 1, 0xC89E38)
 
-função desenhar_marco_luso(ponteiro jan, inteiro_64 sx, inteiro_64 sy) devolve vazio:
-    ; Totem de madeira e ouro no arranque do nível exibindo o brasão LusoCódigo.
-    se sx + 40 menor_que 0 ou sx maior_que 960:
+    ; Escudete central escuro com 5 quinas em cruz.
+    janela_retângulo(jan, x + 7, y + 6, 14, 13, 0xE5B94E)
+    janela_retângulo(jan, x + 9, y + 19, 10, 4, 0xE5B94E)
+    janela_retângulo(jan, x + 8, y + 7, 12, 11, 0x1E242C)
+    janela_retângulo(jan, x + 10, y + 18, 8, 4, 0x1E242C)
+
+    janela_retângulo(jan, x + 13, y + 8, 2, 2, 0xF7D57A)
+    janela_retângulo(jan, x + 9, y + 12, 2, 2, 0xF7D57A)
+    janela_retângulo(jan, x + 13, y + 12, 2, 2, 0xF7D57A)
+    janela_retângulo(jan, x + 17, y + 12, 2, 2, 0xF7D57A)
+    janela_retângulo(jan, x + 13, y + 16, 2, 2, 0xF7D57A)
+
+função desenhar_bandeira_inicial_luso(ponteiro jan, inteiro_64 sx, inteiro_64 sy) devolve vazio:
+    ; Bandeira inicial grande (no chão em sy = 10*48) com o brasão completo 64x70.
+    se sx + 92 menor_que 0 ou sx maior_que 960:
         devolver
-    janela_retângulo(jan, sx + 15, sy + 20, 8, 28, 0x4A260C)
-    janela_retângulo(jan, sx + 17, sy + 20, 4, 28, 0x7A421A)
-    janela_retângulo(jan, sx + 4, sy - 6, 30, 30, 0x381A06)
-    janela_retângulo(jan, sx + 6, sy - 4, 26, 26, 0xE5B94E)
-    janela_retângulo(jan, sx + 7, sy - 3, 24, 24, 0x0F172A)
-    desenhar_brasao_lusocodigo(jan, sx + 7, sy - 4)
+    ; Base de pedra e mastro metálico com remate dourado no topo.
+    janela_retângulo(jan, sx, sy - 10, 18, 10, 0x475569)
+    janela_retângulo(jan, sx + 2, sy - 8, 14, 6, 0x64748B)
+    janela_retângulo(jan, sx + 6, sy - 120, 5, 110, 0xCBD5E1)
+    janela_retângulo(jan, sx + 8, sy - 120, 2, 110, 0x94A3B8)
+    janela_retângulo(jan, sx + 4, sy - 128, 9, 9, 0xE5B94E)
+    janela_retângulo(jan, sx + 5, sy - 127, 4, 4, 0xFFF4B8)
+    ; Pano da bandeira e brasão grande do LusoCódigo em destaque.
+    janela_retângulo(jan, sx + 11, sy - 116, 76, 80, 0x064E3B)
+    janela_retângulo(jan, sx + 11, sy - 114, 74, 76, 0x0D9488)
+    janela_retângulo(jan, sx + 11, sy - 114, 74, 4, 0xE5B94E)
+    janela_retângulo(jan, sx + 11, sy - 42, 74, 4, 0xE5B94E)
+    desenhar_brasao_lusocodigo_grande(jan, sx + 16, sy - 110)
 
 função desenhar_mario_sprite(ponteiro jan, inteiro_64 sx, inteiro_64 sy, inteiro_64 h, inteiro_64 dir, booleano no_chao, inteiro_64 vx, inteiro_64 quadro) devolve vazio:
     ; 1. Boné arredondado em 8 faixas curvas com contorno, degradê e brilho.
