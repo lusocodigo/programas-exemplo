@@ -9,6 +9,7 @@
 
 importar "niveis/registo_niveis.luso"
 importar "musica.luso"
+importar "personagens.luso"
 
 estrutura Jogador:
     inteiro_64 x
@@ -628,108 +629,6 @@ função desenhar_numero(ponteiro jan, inteiro_64 x, inteiro_64 y, inteiro_64 va
         v = v / 10
         pos = pos - 1
 
-função desenhar_mario_sprite(ponteiro jan, inteiro_64 sx, inteiro_64 sy, inteiro_64 h, inteiro_64 dir, booleano no_chao, inteiro_64 vx, inteiro_64 quadro) devolve vazio:
-    ; Boné arredondado (5 camadas suaves) com contorno escuro, brilho e emblema M.
-    janela_retângulo(jan, sx + 9, sy - 2, 18, 2, 0x380808)
-    janela_retângulo(jan, sx + 5, sy, 26, 3, 0x380808)
-    janela_retângulo(jan, sx + 3, sy + 3, 30, 8, 0xB81414)
-    janela_retângulo(jan, sx + 7, sy, 22, 3, 0xE82424)
-    janela_retângulo(jan, sx + 5, sy + 2, 26, 7, 0xE82424)
-    janela_retângulo(jan, sx + 8, sy + 1, 10, 2, 0xFF7878)
-    ; Emblema circular branco com M.
-    janela_retângulo(jan, sx + 14, sy + 2, 8, 6, 0xFFFFFF)
-    janela_retângulo(jan, sx + 13, sy + 3, 10, 4, 0xFFFFFF)
-    janela_retângulo(jan, sx + 15, sy + 3, 1, 4, 0xE82424)
-    janela_retângulo(jan, sx + 16, sy + 4, 1, 1, 0xE82424)
-    janela_retângulo(jan, sx + 18, sy + 4, 1, 1, 0xE82424)
-    janela_retângulo(jan, sx + 19, sy + 3, 1, 4, 0xE82424)
-
-    ; Pala do boné sombreada.
-    se dir maior_ou_igual 0:
-        janela_retângulo(jan, sx + 14, sy + 8, 24, 4, 0x6E0A0A)
-        janela_retângulo(jan, sx + 14, sy + 7, 23, 3, 0xD81C1C)
-    se_não:
-        janela_retângulo(jan, sx - 2, sy + 8, 24, 4, 0x6E0A0A)
-        janela_retângulo(jan, sx - 1, sy + 7, 23, 3, 0xD81C1C)
-
-    ; Rosto esculpido (orelha, bochecha, cabelo em camadas, olho com íris e brilho, nariz, bigode curvo).
-    janela_retângulo(jan, sx + 4, sy + 11, 28, 14, 0xC88E5C)
-    janela_retângulo(jan, sx + 6, sy + 11, 24, 13, 0xFAD0A0)
-    janela_retângulo(jan, sx + 8, sy + 22, 20, 3, 0xE8B484)
-    se dir maior_ou_igual 0:
-        janela_retângulo(jan, sx + 3, sy + 12, 6, 8, 0x4A2008)
-        janela_retângulo(jan, sx + 9, sy + 14, 3, 5, 0x4A2008)
-        janela_retângulo(jan, sx + 4, sy + 16, 4, 4, 0xFAD0A0)
-        ; Olho detalhado (esclera, íris azul, pupila, brilho).
-        janela_retângulo(jan, sx + 20, sy + 12, 5, 6, 0xFFFFFF)
-        janela_retângulo(jan, sx + 22, sy + 13, 3, 5, 0x1E64D8)
-        janela_retângulo(jan, sx + 23, sy + 14, 2, 3, 0x0A0E18)
-        janela_retângulo(jan, sx + 22, sy + 13, 1, 1, 0xFFFFFF)
-        ; Nariz arredondado com brilho.
-        janela_retângulo(jan, sx + 27, sy + 15, 8, 6, 0xE8B484)
-        janela_retângulo(jan, sx + 28, sy + 15, 7, 5, 0xFAD0A0)
-        janela_retângulo(jan, sx + 30, sy + 16, 3, 2, 0xFFE6C8)
-        ; Bigode curvo em segmentos.
-        janela_retângulo(jan, sx + 17, sy + 20, 15, 3, 0x3A1606)
-        janela_retângulo(jan, sx + 20, sy + 23, 10, 2, 0x3A1606)
-        janela_retângulo(jan, sx + 15, sy + 19, 3, 2, 0x3A1606)
-    se_não:
-        janela_retângulo(jan, sx + 27, sy + 12, 6, 8, 0x4A2008)
-        janela_retângulo(jan, sx + 24, sy + 14, 3, 5, 0x4A2008)
-        janela_retângulo(jan, sx + 28, sy + 16, 4, 4, 0xFAD0A0)
-        janela_retângulo(jan, sx + 11, sy + 12, 5, 6, 0xFFFFFF)
-        janela_retângulo(jan, sx + 11, sy + 13, 3, 5, 0x1E64D8)
-        janela_retângulo(jan, sx + 11, sy + 14, 2, 3, 0x0A0E18)
-        janela_retângulo(jan, sx + 12, sy + 13, 1, 1, 0xFFFFFF)
-        janela_retângulo(jan, sx + 1, sy + 15, 8, 6, 0xE8B484)
-        janela_retângulo(jan, sx + 1, sy + 15, 7, 5, 0xFAD0A0)
-        janela_retângulo(jan, sx + 3, sy + 16, 3, 2, 0xFFE6C8)
-        janela_retângulo(jan, sx + 4, sy + 20, 15, 3, 0x3A1606)
-        janela_retângulo(jan, sx + 6, sy + 23, 10, 2, 0x3A1606)
-        janela_retângulo(jan, sx + 18, sy + 19, 3, 2, 0x3A1606)
-
-    ; Camisola, mangas, luvas arredondadas, jardineiras e botões dourados com brilho.
-    inteiro_64 corpo_h = h - 33
-    janela_retângulo(jan, sx + 3, sy + 25, 30, corpo_h, 0x9C1010)
-    janela_retângulo(jan, sx + 5, sy + 25, 26, corpo_h - 1, 0xE82424)
-    se não no_chao:
-        se dir maior_ou_igual 0:
-            janela_retângulo(jan, sx + 29, sy + 16, 7, 10, 0xE82424)
-            janela_retângulo(jan, sx + 29, sy + 11, 7, 6, 0xFFFFFF)
-            janela_retângulo(jan, sx - 1, sy + 28, 6, 7, 0xFFFFFF)
-        se_não:
-            janela_retângulo(jan, sx, sy + 16, 7, 10, 0xE82424)
-            janela_retângulo(jan, sx, sy + 11, 7, 6, 0xFFFFFF)
-            janela_retângulo(jan, sx + 31, sy + 28, 6, 7, 0xFFFFFF)
-    se_não:
-        janela_retângulo(jan, sx, sy + 29, 5, 7, 0xDCE6F2)
-        janela_retângulo(jan, sx + 1, sy + 30, 4, 5, 0xFFFFFF)
-        janela_retângulo(jan, sx + 31, sy + 29, 5, 7, 0xDCE6F2)
-        janela_retângulo(jan, sx + 31, sy + 30, 4, 5, 0xFFFFFF)
-
-    janela_retângulo(jan, sx + 6, sy + 30, 24, corpo_h - 4, 0x0E3B98)
-    janela_retângulo(jan, sx + 8, sy + 31, 20, corpo_h - 6, 0x1E64E4)
-    janela_retângulo(jan, sx + 9, sy + 25, 4, 6, 0x1E64E4)
-    janela_retângulo(jan, sx + 23, sy + 25, 4, 6, 0x1E64E4)
-    ; Botões dourados com brilho branco.
-    janela_retângulo(jan, sx + 9, sy + 31, 5, 5, 0xD49400)
-    janela_retângulo(jan, sx + 10, sy + 32, 3, 3, 0xFFE248)
-    janela_retângulo(jan, sx + 10, sy + 32, 1, 1, 0xFFFFFF)
-    janela_retângulo(jan, sx + 22, sy + 31, 5, 5, 0xD49400)
-    janela_retângulo(jan, sx + 23, sy + 32, 3, 3, 0xFFE248)
-    janela_retângulo(jan, sx + 23, sy + 32, 1, 1, 0xFFFFFF)
-
-    ; Botas de couro arredondadas com sola escura e brilho na biqueira.
-    inteiro_64 passo = 0
-    se vx diferente 0 e ((quadro / 3) resto 2) igual 0:
-        passo = 3
-    janela_retângulo(jan, sx + 2 - passo, sy + h - 9, 13, 9, 0x2E1004)
-    janela_retângulo(jan, sx + 3 - passo, sy + h - 8, 11, 6, 0x6E3212)
-    janela_retângulo(jan, sx + 4 - passo, sy + h - 7, 5, 2, 0xA8582C)
-    janela_retângulo(jan, sx + 21 + passo, sy + h - 9, 13, 9, 0x2E1004)
-    janela_retângulo(jan, sx + 22 + passo, sy + h - 8, 11, 6, 0x6E3212)
-    janela_retângulo(jan, sx + 23 + passo, sy + h - 7, 5, 2, 0xA8582C)
-
 função desenhar_fundo(ponteiro jan, Jogo j) devolve vazio:
     inteiro_64 c1 = 0x2F66DC
     inteiro_64 c2 = 0x427DF0
@@ -1038,15 +937,7 @@ função desenhar_cogumelo(ponteiro jan, Jogo j) devolve vazio:
         devolver
     inteiro_64 sx = (j.cogumelo.x - j.camara_x) * 3
     inteiro_64 sy = j.cogumelo.y * 3
-    janela_retângulo(jan, sx + 4, sy - 3, 28, 24, 0x480A0A)
-    janela_retângulo(jan, sx + 3, sy, 30, 22, 0xE82424)
-    janela_retângulo(jan, sx, sy + 6, 36, 15, 0xE82424)
-    janela_retângulo(jan, sx + 6, sy + 6, 9, 9, 0xFFFFFF)
-    janela_retângulo(jan, sx + 21, sy + 6, 9, 9, 0xFFFFFF)
-    janela_retângulo(jan, sx + 15, sy + 2, 6, 5, 0xFF9696)
-    janela_retângulo(jan, sx + 9, sy + 22, 18, 20, 0xFAD8A4)
-    janela_retângulo(jan, sx + 12, sy + 26, 3, 6, 0x101010)
-    janela_retângulo(jan, sx + 21, sy + 26, 3, 6, 0x101010)
+    desenhar_cogumelo_sprite(jan, sx, sy)
 
 função desenhar_inimigos(ponteiro jan, Jogo j) devolve vazio:
     inteiro_64 passo = (j.quadro / 5) resto 2
@@ -1062,45 +953,9 @@ função desenhar_inimigos(ponteiro jan, Jogo j) devolve vazio:
             dp = -3
 
         se ini.tipo igual 1:
-            ; Tartaruga (Koopa) 36x42 detalhada.
-            janela_retângulo(jan, sx + 3, sy + 6, 30, 26, 0x0A4212)
-            janela_retângulo(jan, sx + 6, sy + 9, 24, 20, 0x1CA82C)
-            janela_retângulo(jan, sx + 9, sy + 10, 18, 6, 0x62EC68)
-            janela_retângulo(jan, sx + 9, sy + 18, 7, 6, 0xF5D048)
-            janela_retângulo(jan, sx + 20, sy + 18, 7, 6, 0xF5D048)
-            janela_retângulo(jan, sx + 6, sy + 27, 24, 6, 0xF6DFA8)
-            se ini.vx maior_ou_igual 0:
-                janela_retângulo(jan, sx + 24, sy - 3, 13, 14, 0x24A838)
-                janela_retângulo(jan, sx + 27, sy, 9, 10, 0xF6DFA8)
-                janela_retângulo(jan, sx + 30, sy + 2, 4, 4, 0xFFFFFF)
-                janela_retângulo(jan, sx + 31, sy + 3, 3, 3, 0x101010)
-            se_não:
-                janela_retângulo(jan, sx - 1, sy - 3, 13, 14, 0x24A838)
-                janela_retângulo(jan, sx, sy, 9, 10, 0xF6DFA8)
-                janela_retângulo(jan, sx + 2, sy + 2, 4, 4, 0xFFFFFF)
-                janela_retângulo(jan, sx + 2, sy + 3, 3, 3, 0x101010)
-            janela_retângulo(jan, sx + 5 + dp, sy + 33, 10, 9, 0xD89018)
-            janela_retângulo(jan, sx + 21 - dp, sy + 33, 10, 9, 0xD89018)
+            desenhar_koopa_sprite(jan, sx, sy, ini.vx, dp)
         se_não:
-            ; Patrulheiro (Goomba) 36x42 detalhado em camadas suaves.
-            janela_retângulo(jan, sx + 6, sy - 2, 24, 4, 0x3E1604)
-            janela_retângulo(jan, sx + 2, sy + 2, 32, 22, 0x542008)
-            janela_retângulo(jan, sx + 6, sy, 24, 5, 0xA85420)
-            janela_retângulo(jan, sx + 4, sy + 5, 28, 17, 0x9C4C1C)
-            janela_retângulo(jan, sx + 10, sy + 3, 12, 3, 0xD47E44)
-            janela_retângulo(jan, sx + 6, sy + 22, 24, 12, 0xF6D2A2)
-            janela_retângulo(jan, sx + 5, sy + 7, 10, 3, 0x220E04)
-            janela_retângulo(jan, sx + 21, sy + 7, 10, 3, 0x220E04)
-            janela_retângulo(jan, sx + 8, sy + 10, 7, 8, 0xFFFFFF)
-            janela_retângulo(jan, sx + 21, sy + 10, 7, 8, 0xFFFFFF)
-            janela_retângulo(jan, sx + 10, sy + 12, 3, 6, 0x101010)
-            janela_retângulo(jan, sx + 23, sy + 12, 3, 6, 0x101010)
-            janela_retângulo(jan, sx + 11, sy + 12, 1, 2, 0xFFFFFF)
-            janela_retângulo(jan, sx + 24, sy + 12, 1, 2, 0xFFFFFF)
-            janela_retângulo(jan, sx + 11, sy + 26, 3, 3, 0xFFFFFF)
-            janela_retângulo(jan, sx + 22, sy + 26, 3, 3, 0xFFFFFF)
-            janela_retângulo(jan, sx + 3 + dp, sy + 33, 12, 9, 0x2C160A)
-            janela_retângulo(jan, sx + 21 - dp, sy + 33, 12, 9, 0x2C160A)
+            desenhar_goomba_sprite(jan, sx, sy, dp)
 
 função desenhar_jogador(ponteiro jan, Jogo j) devolve vazio:
     se j.jogador.invencivel maior_que 0 e ((j.jogador.invencivel / 3) resto 2) igual 1:
