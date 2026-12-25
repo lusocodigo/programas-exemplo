@@ -52,9 +52,9 @@ Abre `super_mario_luso_2d.html` diretamente em qualquer navegador moderno (Chrom
 - **Andar para a esquerda / direita:** `←` / `→` ou `A` / `D`
 - **Olhar para cima:** `↑` ou `W`
 - **Agachar / Entrar em túnel (sobre um cano):** `↓` ou `S`
-- **Saltar (1 clique por salto):** `Espaço` ou `Z`
-- **Correr mais depressa:** `Shift` (no telemóvel, toque no botão **CORRER** para ligar/desligar)
-- **Disparar Bola de Fogo (em modo Flor de Fogo):** `F`, `X` ou `Ctrl` (no telemóvel, botão **FOGO**)
+- **Saltar (1 clique por salto):** `Espaço`
+- **Correr mais depressa:** `1` (tecla numérica acima das letras; no telemóvel, toque no botão **CORRER** para ligar/desligar)
+- **Disparar Bola de Fogo (em modo Flor de Fogo):** `2` (tecla numérica acima das letras; no telemóvel, botão **FOGO**)
 - **Ligar/Desligar música:** `M`
 - **Reiniciar nível:** `R`
 - **Voltar ao Mapa / Sair:** `Esc`

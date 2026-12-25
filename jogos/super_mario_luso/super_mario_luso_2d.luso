@@ -46,7 +46,7 @@ função principal devolve inteiro_64:
         booleano dir = tecla_premida(39) ou tecla_premida(68)
         booleano cima = tecla_premida(38) ou tecla_premida(87)
         booleano baixo = tecla_premida(40) ou tecla_premida(83)
-        booleano saltar = tecla_premida(32) ou tecla_premida(90)
+        booleano saltar = tecla_premida(32)
         booleano confirmar = saltar ou tecla_premida(13) ou cima
 
         se jogo.ecra igual 0:
@@ -83,8 +83,8 @@ função principal devolve inteiro_64:
                 se jogo.tempo_vitoria maior_que 110 ou (confirmar e jogo.tempo_vitoria maior_que 30):
                     jogo.ecra = 0
             se_não:
-                booleano correr = tecla_premida(16)
-                booleano disparar = tecla_premida(70) ou tecla_premida(88) ou tecla_premida(17)
+                booleano correr = tecla_premida(49)
+                booleano disparar = tecla_premida(50)
                 atualizar_jogador(jogo, esq, dir, cima, baixo, saltar, correr, disparar)
                 se não jogo.jogador.vitoria e não jogo.jogador.fim_jogo:
                     atualizar_cogumelo(jogo)
