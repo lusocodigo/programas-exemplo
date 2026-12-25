@@ -563,7 +563,10 @@ função atualizar_audio(Jogo j) devolve vazio:
             som_tocar(freq, 135)
         se freq_bx maior_que 0:
             som_tocar(freq_bx, 145)
-        j.indice_nota = (j.indice_nota + 1) resto n_notas
+        j.indice_nota = j.indice_nota + 1
+        se j.indice_nota maior_ou_igual n_notas:
+            ; Loop contínuo regressa ao início da Secção A (índice 16), sem repetir a introdução.
+            j.indice_nota = 16
 
 função desenhar_digito(ponteiro jan, inteiro_64 x, inteiro_64 y, inteiro_64 d, inteiro_64 cor) devolve vazio:
     se d igual 0:
@@ -873,6 +876,9 @@ função desenhar_bloco(ponteiro jan, Jogo j, inteiro_64 bx, inteiro_64 by, inte
         janela_retângulo(jan, mx - 3, sy + 6, lw + 6, 36, 0x9A6E04)
         janela_retângulo(jan, mx, sy + 9, lw, 30, 0xFFD700)
         janela_retângulo(jan, mx + 3, sy + 15, lw / 2, 18, 0xFFF8DC)
+        se lw maior_que 16:
+            janela_retângulo(jan, sx + 21, sy + 17, 3, 14, 0xB8860B)
+            janela_retângulo(jan, sx + 21, sy + 28, 7, 3, 0xB8860B)
     se_não_se cod igual 6:
         booleano tem_esq = bx maior_que 0 e obter_bloco(j, bx - 1, by) igual 6
         booleano tem_dir = bx + 1 menor_que j.largura e obter_bloco(j, bx + 1, by) igual 6
@@ -902,8 +908,9 @@ função desenhar_bloco(ponteiro jan, Jogo j, inteiro_64 bx, inteiro_64 by, inte
             janela_retângulo(jan, sx + 15, sy - 6, 18, 15, 0xFFD700)
             janela_retângulo(jan, sx + 18, sy - 3, 6, 6, 0xFFF8DC)
             inteiro_64 fy = j.altura_bandeira * 3
-            janela_retângulo(jan, sx + 27, fy, 42, 27, 0x00B800)
-            janela_retângulo(jan, sx + 33, fy + 6, 24, 15, 0xFFD700)
+            janela_retângulo(jan, sx + 27, fy, 46, 30, 0x0D9488)
+            janela_retângulo(jan, sx + 27, fy, 46, 4, 0x22C55E)
+            desenhar_brasao_lusocodigo(jan, sx + 38, fy + 2)
     se_não_se cod igual 8:
         janela_retângulo(jan, sx, sy, 48, 48, 0x383840)
         janela_retângulo(jan, sx + 3, sy + 3, 42, 42, 0x909098)
@@ -931,6 +938,7 @@ função desenhar_castelo(ponteiro jan, Jogo j) devolve vazio:
     janela_retângulo(jan, sx + 84, sy + 12, 12, 18, cor_jan)
     janela_retângulo(jan, sx + 54, sy + 84, 36, 60, 0x181010)
     janela_retângulo(jan, sx + 60, sy + 78, 24, 6, 0x181010)
+    desenhar_brasao_lusocodigo(jan, sx + 60, sy + 48)
 
 função desenhar_cogumelo(ponteiro jan, Jogo j) devolve vazio:
     se não j.cogumelo.ativo:
@@ -1098,6 +1106,7 @@ função desenhar_mapa_mundo(ponteiro jan, Jogo j) devolve vazio:
 
     janela_retângulo(jan, 210, 474, 540, 66, 0x0D1526)
     janela_retângulo(jan, 213, 477, 534, 60, 0x18243C)
+    desenhar_brasao_lusocodigo(jan, 232, 494)
     desenhar_numero(jan, 465, 500, j.nivel_selecionado, 2, 0xFFD700)
     janela_apresentar(jan)
 
@@ -1112,6 +1121,7 @@ função desenhar_tudo(ponteiro jan, Jogo j) devolve vazio:
 
     desenhar_fundo(jan, j)
     desenhar_castelo(jan, j)
+    desenhar_marco_luso(jan, 1 * 48 - j.camara_x * 3, 9 * 48)
 
     inteiro_64 bx_ini = j.camara_x / 16 - 1
     se bx_ini menor_que 0:
