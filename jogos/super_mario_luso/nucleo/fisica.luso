@@ -230,7 +230,7 @@ função lancar_bola_fogo(Jogo j) devolve vazio:
             b.vy = 1
             b.vida = 75
             j.jogador.tempo_disparo = 8
-            tocar_efeito_lista(j, [1047, 784, 523], 1, 0)
+            tocar_efeito_lista(j, [1047, 784, 523], 2, 0)
             devolver
 
 função entrar_tunel_se_cano(Jogo j, inteiro_64 h) devolve booleano:
@@ -380,9 +380,9 @@ função atualizar_jogador(Jogo j, booleano esq, booleano dir, booleano cima, bo
         j.jogador.margem_salto = 0
         j.jogador.reserva_salto = 0
         se j.jogador.grande:
-            tocar_efeito_lista(j, [247, 370, 523], 1, 0)
+            tocar_efeito_lista(j, [247, 370, 523], 2, 0)
         se_não:
-            tocar_efeito_lista(j, [330, 494, 659], 1, 0)
+            tocar_efeito_lista(j, [330, 494, 659], 2, 0)
 
     se não saltar e j.jogador.vy menor_que -4:
         j.jogador.vy = -4
@@ -480,7 +480,7 @@ função atualizar_cogumelo(Jogo j) devolve vazio:
             j.jogador.tempo_estrela = 360
             j.indice_estrela = 0
             j.jogador.pontos = j.jogador.pontos + 1000
-            tocar_efeito_lista(j, [523, 659, 784, 1047, 1319, 1568, 1319, 1568], 1, 10)
+            tocar_efeito_lista(j, [523, 659, 784, 1047, 1319, 1568, 1319, 1568], 2, 10)
             gerar_fogo_artificio(j, j.jogador.x, j.jogador.y)
         se_não_se j.cogumelo.tipo igual 1:
             se não j.jogador.grande:
@@ -535,7 +535,7 @@ função atualizar_bolas_fogo(Jogo j) devolve vazio:
                     b.ativa = falso
                     j.jogador.pontos = j.jogador.pontos + 250
                     gerar_brilho(j, ini.x + 4, ini.y + 4, 0xFB923C)
-                    tocar_efeito_lista(j, [196, 392, 784, 1175], 1, 0)
+                    tocar_efeito_lista(j, [196, 392, 784, 1175], 2, 0)
                     quebrar
 
 função atualizar_inimigos(Jogo j, booleano correr) devolve vazio:
@@ -569,14 +569,14 @@ função atualizar_inimigos(Jogo j, booleano correr) devolve vazio:
                         outro.vivo = falso
                         j.jogador.pontos = j.jogador.pontos + 200
                         gerar_brilho(j, outro.x + 4, outro.y + 4, 0xFFD700)
-                        tocar_efeito_lista(j, [196, 392, 784, 1175], 1, 0)
+                        tocar_efeito_lista(j, [196, 392, 784, 1175], 2, 0)
             se não correr:
                 ini.estado_casco = 2
                 ini.vx = j.jogador.dir * 6
                 ini.espera_chute = 10
                 j.jogador.segurando_casco = falso
                 j.jogador.tempo_disparo = 8
-                tocar_efeito_lista(j, [262, 523, 784], 1, 0)
+                tocar_efeito_lista(j, [262, 523, 784], 2, 0)
             continuar
 
         ini.vy = ini.vy + 1
@@ -633,7 +633,7 @@ função atualizar_inimigos(Jogo j, booleano correr) devolve vazio:
                         outro.vivo = falso
                         j.jogador.pontos = j.jogador.pontos + 200
                         gerar_brilho(j, outro.x + 4, outro.y + 4, 0xFFD700)
-                        tocar_efeito_lista(j, [196, 392, 784, 1175], 1, 0)
+                        tocar_efeito_lista(j, [196, 392, 784, 1175], 2, 0)
 
         booleano sobrepoe_x = j.jogador.x menor_que ini.x + 12 e j.jogador.x + 12 maior_que ini.x
         booleano sobrepoe_y = j.jogador.y menor_que ini.y + 14 e j.jogador.y + jh maior_que ini.y
@@ -650,7 +650,7 @@ função atualizar_inimigos(Jogo j, booleano correr) devolve vazio:
                         ini.vx = 0
                         ini.vy = 0
                         j.jogador.segurando_casco = verdadeiro
-                        tocar_efeito_lista(j, [262, 523, 784], 1, 0)
+                        tocar_efeito_lista(j, [262, 523, 784], 2, 0)
                     se_não:
                         ini.estado_casco = 2
                         ini.espera_chute = 10
@@ -659,7 +659,7 @@ função atualizar_inimigos(Jogo j, booleano correr) devolve vazio:
                         se_não:
                             ini.vx = -6
                         j.jogador.tempo_disparo = 6
-                        tocar_efeito_lista(j, [262, 523, 784], 1, 0)
+                        tocar_efeito_lista(j, [262, 523, 784], 2, 0)
             se_não_se ini.estado_casco igual 2:
                 booleano pisou_c = j.jogador.vy maior_que 0 e (j.jogador.y + jh - j.jogador.vy) menor_ou_igual (ini.y + 6)
                 se pisou_c:
@@ -669,9 +669,10 @@ função atualizar_inimigos(Jogo j, booleano correr) devolve vazio:
                     ini.espera_chute = 8
                     j.jogador.vy = -7
                     j.jogador.pontos = j.jogador.pontos + 100
-                    tocar_efeito_lista(j, [220, 440, 659, 880], 1, 0)
+                    tocar_efeito_lista(j, [220, 440, 659, 880], 2, 0)
                 se_não_se ini.espera_chute igual 0:
                     aplicar_dano(j, falso)
+                    devolver
             se_não:
                 booleano pisou = j.jogador.vy maior_que 0 e (j.jogador.y + jh - j.jogador.vy) menor_ou_igual (ini.y + 6)
                 se pisou:
@@ -685,10 +686,11 @@ função atualizar_inimigos(Jogo j, booleano correr) devolve vazio:
                         ini.espera_chute = 8
                         j.jogador.pontos = j.jogador.pontos + 100
                     j.jogador.vy = -7
-                    tocar_efeito_lista(j, [220, 440, 659, 880], 1, 0)
+                    tocar_efeito_lista(j, [220, 440, 659, 880], 2, 0)
                 se_não:
                     ini.vx = 0 - ini.vx
                     aplicar_dano(j, falso)
+                    devolver
 
 função atualizar_efeitos(Jogo j) devolve vazio:
     se j.batida_vida maior_que 0:
