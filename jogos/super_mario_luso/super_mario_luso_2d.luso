@@ -363,7 +363,10 @@ função atualizar_jogador(Jogo j, booleano esq, booleano dir, booleano saltar, 
         j.jogador.coyote = j.jogador.coyote - 1
 
     se j.jogador.buffer_salto maior_que 0 e j.jogador.coyote maior_que 0:
-        j.jogador.vy = -10
+        se correr:
+            j.jogador.vy = -12
+        se_não:
+            j.jogador.vy = -11
         j.jogador.no_chao = falso
         j.jogador.coyote = 0
         j.jogador.buffer_salto = 0
