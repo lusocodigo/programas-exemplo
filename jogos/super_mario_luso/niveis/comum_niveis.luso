@@ -1,0 +1,94 @@
+; ============================================================================
+; Módulo Comum de Níveis — Super Mário Luso 2D (LusoCódigo Nível 3)
+; ============================================================================
+; Estruturas e funções auxiliares para construir novos níveis em .luso.
+;
+; Códigos de blocos do mapa:
+;   0 = Ar (vazio)
+;   1 = Chão sólido (com relva na linha 10)
+;   2 = Tijolo partível (em estado Super Mário)
+;   3 = Bloco surpresa (?) com moeda
+;   4 = Bloco usado (castanho)
+;   5 = Moeda flutuante
+;   6 = Cano verde (2 blocos de largura)
+;   7 = Mastro e bandeira de meta
+;   8 = Pedra sólida (escadas e plataformas)
+;   9 = Bloco surpresa (?) com cogumelo mágico
+;
+; Temas visuais (1..5):
+;   1 = Planície Lusitana (dia)
+;   2 = Colinas do Sol (pôr-do-sol)
+;   3 = Gruta Subterrânea (caverna)
+;   4 = Ponte das Nuvens (céu alto)
+;   5 = Fortaleza Final (noite e lava)
+;
+; Tipos de inimigos:
+;   0 = Patrulheiro (Goomba)
+;   1 = Tartaruga (Koopa)
+; ============================================================================
+
+estrutura Inimigo:
+    booleano vivo
+    inteiro_64 x
+    inteiro_64 y
+    inteiro_64 vx
+    inteiro_64 vy
+    inteiro_64 tipo
+
+estrutura DefinicaoNivel:
+    inteiro_64 numero
+    inteiro_64 tema
+    inteiro_64 largura
+    inteiro_64 altura
+    inteiro_64 meta_x
+    inteiro_64 tempo_limite
+    lista[inteiro_64] mapa
+    lista[Inimigo] inimigos
+
+função indice_mapa(inteiro_64 largura, inteiro_64 bx, inteiro_64 by) devolve inteiro_64:
+    devolver by * largura + bx
+
+função criar_mapa_vazio(inteiro_64 largura, inteiro_64 altura) devolve lista[inteiro_64]:
+    lista[inteiro_64] mapa = []
+    inteiro_64 total = largura * altura
+    inteiro_64 i = 0
+    enquanto i menor_que total:
+        adicionar(mapa, 0)
+        i = i + 1
+    devolver mapa
+
+função preencher_faixa(lista[inteiro_64] mapa, inteiro_64 largura, inteiro_64 by, inteiro_64 x_ini, inteiro_64 x_fim, inteiro_64 codigo) devolve vazio:
+    inteiro_64 bx = x_ini
+    enquanto bx menor_ou_igual x_fim:
+        mapa[indice_mapa(largura, bx, by)] = codigo
+        bx = bx + 1
+
+função colocar_chao(lista[inteiro_64] mapa, inteiro_64 largura, inteiro_64 x_ini, inteiro_64 x_fim) devolve vazio:
+    preencher_faixa(mapa, largura, 10, x_ini, x_fim, 1)
+    preencher_faixa(mapa, largura, 11, x_ini, x_fim, 1)
+
+função colocar_cano(lista[inteiro_64] mapa, inteiro_64 largura, inteiro_64 bx, inteiro_64 altura_cano) devolve vazio:
+    inteiro_64 y_topo = 10 - altura_cano
+    inteiro_64 by = y_topo
+    enquanto by menor_ou_igual 9:
+        preencher_faixa(mapa, largura, by, bx, bx + 1, 6)
+        by = by + 1
+
+função colocar_escada(lista[inteiro_64] mapa, inteiro_64 largura, inteiro_64 bx_ini, inteiro_64 degraus) devolve vazio:
+    inteiro_64 d = 0
+    enquanto d menor_que degraus:
+        inteiro_64 alt_degrau = d + 1
+        inteiro_64 by = 10 - alt_degrau
+        enquanto by menor_ou_igual 9:
+            mapa[indice_mapa(largura, bx_ini + d, by)] = 8
+            by = by + 1
+        d = d + 1
+
+função colocar_bandeira(lista[inteiro_64] mapa, inteiro_64 largura, inteiro_64 bx) devolve vazio:
+    inteiro_64 by = 4
+    enquanto by menor_ou_igual 9:
+        mapa[indice_mapa(largura, bx, by)] = 7
+        by = by + 1
+
+função adicionar_inimigo(lista[Inimigo] lista_ini, inteiro_64 bx, inteiro_64 by, inteiro_64 vx, inteiro_64 tipo) devolve vazio:
+    adicionar(lista_ini, Inimigo(verdadeiro, bx * 16, by * 16 + 2, vx, 0, tipo))

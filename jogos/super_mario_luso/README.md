@@ -60,10 +60,11 @@ Abre `super_mario_luso_2d.html` diretamente em qualquer navegador moderno (Chrom
 
 ## Funcionalidades
 
-- **Motor 100% autónomo:** usa as primitivas gráficas nativas do LusoCódigo (`janela_criar`, `janela_ativa`, `janela_limpar`, `janela_retângulo`, `janela_apresentar`, `tecla_premida`, `esperar_milissegundos`)
-- **Física sub-píxel em tempo real:** aceleração horizontal, atrito, salto com altura variável e gravidade
-- **Cenário `60 × 12` blocos:** chão texturado, tijolos partíveis em estado **Super Mário**, blocos `?` com moedas e cogumelo mágico, canos verdes, escadas de pedra, mastro com bandeira e castelo final
-- **Inimigos patrulheiros:** invertem direção em obstáculos; saltar por cima esmaga-os
+- **Mapa do Mundo e 5 Níveis Desbloqueáveis:** Planície Lusitana (Nível 1), Colinas do Sol (Nível 2), Gruta Subterrânea (Nível 3), Ponte das Nuvens (Nível 4) e Fortaleza Final (Nível 5)
+- **Arquitetura Modular para Contribuições (`niveis/`):** qualquer pessoa pode criar um novo nível (ex.: `niveis/nivel_06.luso`), registá-lo em [`niveis/registo_niveis.luso`](niveis/registo_niveis.luso) e abrir um *Pull Request* — vê o guia em [`niveis/README.md`](niveis/README.md)
+- **Motor 100% autónomo:** usa as primitivas gráficas nativas do LusoCódigo (`janela_criar`, `janela_ativa`, `janela_limpar`, `janela_retângulo`, `janela_apresentar`, `tecla_premida`, `esperar_milissegundos`, `som_tocar`)
+- **Gráficos HD (`640 × 384`) e Áudio 8-bit em 2 Canais:** sprites detalhados do Mário, Patrulheiros (Goombas) e Tartarugas (Koopas), cenários com 5 paletas temáticas, música contínua e efeitos sonoros em paralelo
+- **Física sub-píxel em tempo real:** aceleração horizontal, atrito, salto único por clique com altura variável, *coyote time* e *jump buffer*
 
 ---
 

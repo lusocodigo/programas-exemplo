@@ -1,0 +1,78 @@
+; ============================================================================
+; Nível 1 — Planície Lusitana (Tema 1: Dia)
+; ============================================================================
+
+função construir_nivel_01 devolve DefinicaoNivel:
+    inteiro_64 largura = 100
+    inteiro_64 altura = 12
+    lista[inteiro_64] mapa = criar_mapa_vazio(largura, altura)
+
+    ; Chão em troços com abismos seguros.
+    colocar_chao(mapa, largura, 0, 22)
+    colocar_chao(mapa, largura, 25, 39)
+    colocar_chao(mapa, largura, 42, 65)
+    colocar_chao(mapa, largura, 69, 73)
+    colocar_chao(mapa, largura, 77, 99)
+
+    ; Zona 1: blocos iniciais, cogumelo e primeiros canos.
+    mapa[indice_mapa(largura, 6, 7)] = 3
+    mapa[indice_mapa(largura, 9, 7)] = 2
+    mapa[indice_mapa(largura, 10, 7)] = 3
+    mapa[indice_mapa(largura, 11, 7)] = 9
+    mapa[indice_mapa(largura, 12, 7)] = 2
+    mapa[indice_mapa(largura, 13, 7)] = 3
+    mapa[indice_mapa(largura, 11, 4)] = 3
+
+    colocar_cano(mapa, largura, 16, 2)
+    mapa[indice_mapa(largura, 23, 7)] = 5
+    mapa[indice_mapa(largura, 24, 7)] = 5
+    colocar_cano(mapa, largura, 27, 3)
+
+    ; Zona 2: plataformas em 2 andares e 2.º cogumelo.
+    preencher_faixa(mapa, largura, 7, 31, 36, 2)
+    mapa[indice_mapa(largura, 33, 7)] = 3
+    mapa[indice_mapa(largura, 34, 7)] = 3
+    preencher_faixa(mapa, largura, 5, 32, 35, 5)
+
+    mapa[indice_mapa(largura, 40, 6)] = 5
+    mapa[indice_mapa(largura, 41, 6)] = 5
+
+    preencher_faixa(mapa, largura, 7, 45, 51, 2)
+    mapa[indice_mapa(largura, 47, 7)] = 3
+    mapa[indice_mapa(largura, 49, 7)] = 9
+    preencher_faixa(mapa, largura, 4, 47, 53, 2)
+    mapa[indice_mapa(largura, 50, 4)] = 3
+    preencher_faixa(mapa, largura, 2, 48, 52, 5)
+
+    mapa[indice_mapa(largura, 56, 7)] = 3
+    mapa[indice_mapa(largura, 58, 7)] = 5
+    mapa[indice_mapa(largura, 59, 7)] = 5
+    colocar_cano(mapa, largura, 62, 3)
+
+    ; Zona 3: ponte e escada final.
+    preencher_faixa(mapa, largura, 6, 66, 68, 5)
+    preencher_faixa(mapa, largura, 7, 73, 77, 2)
+    mapa[indice_mapa(largura, 75, 7)] = 3
+    preencher_faixa(mapa, largura, 5, 74, 76, 5)
+
+    colocar_escada(mapa, largura, 83, 5)
+    preencher_faixa(mapa, largura, 5, 88, 88, 8)
+    preencher_faixa(mapa, largura, 6, 88, 88, 8)
+    preencher_faixa(mapa, largura, 7, 88, 88, 8)
+    preencher_faixa(mapa, largura, 8, 88, 88, 8)
+    preencher_faixa(mapa, largura, 9, 88, 88, 8)
+    colocar_bandeira(mapa, largura, 92)
+
+    lista[Inimigo] inimigos = []
+    adicionar_inimigo(inimigos, 11, 9, -1, 0)
+    adicionar_inimigo(inimigos, 20, 9, -1, 0)
+    adicionar_inimigo(inimigos, 32, 9, -1, 0)
+    adicionar_inimigo(inimigos, 34, 6, 1, 0)
+    adicionar_inimigo(inimigos, 37, 9, 1, 0)
+    adicionar_inimigo(inimigos, 48, 9, -1, 0)
+    adicionar_inimigo(inimigos, 50, 3, -1, 0)
+    adicionar_inimigo(inimigos, 58, 9, 1, 0)
+    adicionar_inimigo(inimigos, 71, 9, -1, 0)
+    adicionar_inimigo(inimigos, 80, 9, -1, 0)
+
+    devolver DefinicaoNivel(1, 1, largura, altura, 92, 350, mapa, inimigos)

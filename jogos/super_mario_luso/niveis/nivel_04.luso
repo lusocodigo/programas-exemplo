@@ -1,0 +1,67 @@
+; ============================================================================
+; Nível 4 — Ponte das Nuvens (Tema 4: Céu Alto)
+; ============================================================================
+
+função construir_nivel_04 devolve DefinicaoNivel:
+    inteiro_64 largura = 110
+    inteiro_64 altura = 12
+    lista[inteiro_64] mapa = criar_mapa_vazio(largura, altura)
+
+    ; Ilhas aéreas separadas por nuvens e grandes abismos.
+    colocar_chao(mapa, largura, 0, 16)
+    colocar_chao(mapa, largura, 25, 35)
+    colocar_chao(mapa, largura, 45, 56)
+    colocar_chao(mapa, largura, 66, 77)
+    colocar_chao(mapa, largura, 85, 109)
+
+    ; Ilha 1.
+    mapa[indice_mapa(largura, 6, 7)] = 3
+    mapa[indice_mapa(largura, 8, 7)] = 9
+    mapa[indice_mapa(largura, 10, 7)] = 3
+    colocar_cano(mapa, largura, 13, 2)
+
+    ; Ponte suspensa 1 (colunas 18..23).
+    preencher_faixa(mapa, largura, 8, 18, 23, 8)
+    preencher_faixa(mapa, largura, 6, 19, 22, 5)
+
+    ; Ilha 2 com andar superior.
+    preencher_faixa(mapa, largura, 7, 27, 32, 2)
+    mapa[indice_mapa(largura, 29, 4)] = 3
+    mapa[indice_mapa(largura, 30, 4)] = 3
+    preencher_faixa(mapa, largura, 2, 28, 31, 5)
+
+    ; Ponte suspensa 2 em dois degraus (colunas 37..43).
+    preencher_faixa(mapa, largura, 7, 37, 39, 8)
+    preencher_faixa(mapa, largura, 6, 41, 43, 8)
+    mapa[indice_mapa(largura, 40, 4)] = 5
+
+    ; Ilha 3 com cano e 2.º cogumelo.
+    mapa[indice_mapa(largura, 48, 7)] = 9
+    mapa[indice_mapa(largura, 50, 7)] = 3
+    colocar_cano(mapa, largura, 53, 3)
+
+    ; Ponte suspensa 3 (colunas 58..64).
+    preencher_faixa(mapa, largura, 7, 58, 60, 2)
+    preencher_faixa(mapa, largura, 5, 62, 64, 8)
+    preencher_faixa(mapa, largura, 3, 62, 64, 5)
+
+    ; Ilha 4 e salto final.
+    preencher_faixa(mapa, largura, 7, 69, 74, 2)
+    mapa[indice_mapa(largura, 71, 7)] = 3
+    preencher_faixa(mapa, largura, 8, 79, 83, 8)
+    preencher_faixa(mapa, largura, 6, 80, 82, 5)
+
+    colocar_escada(mapa, largura, 91, 5)
+    colocar_bandeira(mapa, largura, 100)
+
+    lista[Inimigo] inimigos = []
+    adicionar_inimigo(inimigos, 11, 9, -1, 0)
+    adicionar_inimigo(inimigos, 28, 9, 1, 1)
+    adicionar_inimigo(inimigos, 30, 6, -1, 0)
+    adicionar_inimigo(inimigos, 49, 9, -1, 1)
+    adicionar_inimigo(inimigos, 59, 6, 1, 0)
+    adicionar_inimigo(inimigos, 70, 9, -1, 1)
+    adicionar_inimigo(inimigos, 73, 6, 1, 0)
+    adicionar_inimigo(inimigos, 88, 9, -1, 1)
+
+    devolver DefinicaoNivel(4, 4, largura, altura, 100, 380, mapa, inimigos)

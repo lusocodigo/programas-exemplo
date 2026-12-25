@@ -1,0 +1,67 @@
+; ============================================================================
+; Nível 3 — Gruta Subterrânea (Tema 3: Caverna)
+; ============================================================================
+
+função construir_nivel_03 devolve DefinicaoNivel:
+    inteiro_64 largura = 105
+    inteiro_64 altura = 12
+    lista[inteiro_64] mapa = criar_mapa_vazio(largura, altura)
+
+    colocar_chao(mapa, largura, 0, 24)
+    colocar_chao(mapa, largura, 27, 46)
+    colocar_chao(mapa, largura, 49, 68)
+    colocar_chao(mapa, largura, 71, 104)
+
+    ; Teto de pedra da gruta em alguns troços (deixando aberturas para cima).
+    preencher_faixa(mapa, largura, 1, 8, 22, 8)
+    preencher_faixa(mapa, largura, 1, 30, 44, 8)
+    preencher_faixa(mapa, largura, 1, 52, 66, 8)
+
+    ; Galeria inicial.
+    mapa[indice_mapa(largura, 6, 7)] = 3
+    mapa[indice_mapa(largura, 7, 7)] = 9
+    preencher_faixa(mapa, largura, 7, 10, 15, 2)
+    mapa[indice_mapa(largura, 12, 7)] = 3
+    preencher_faixa(mapa, largura, 5, 11, 14, 5)
+    colocar_cano(mapa, largura, 18, 2)
+
+    ; Abismo subterrâneo 1.
+    mapa[indice_mapa(largura, 25, 7)] = 5
+    mapa[indice_mapa(largura, 26, 7)] = 5
+
+    ; Câmara central de tijolos e plataformas elevadas.
+    preencher_faixa(mapa, largura, 7, 30, 38, 2)
+    mapa[indice_mapa(largura, 33, 7)] = 3
+    mapa[indice_mapa(largura, 35, 7)] = 9
+    preencher_faixa(mapa, largura, 4, 33, 39, 8)
+    preencher_faixa(mapa, largura, 3, 34, 38, 5)
+    colocar_cano(mapa, largura, 42, 3)
+
+    ; Abismo subterrâneo 2.
+    mapa[indice_mapa(largura, 47, 6)] = 5
+    mapa[indice_mapa(largura, 48, 6)] = 5
+
+    ; Corredor de pedra e tijolos.
+    preencher_faixa(mapa, largura, 7, 52, 59, 8)
+    preencher_faixa(mapa, largura, 6, 54, 57, 5)
+    mapa[indice_mapa(largura, 62, 7)] = 3
+    mapa[indice_mapa(largura, 64, 7)] = 3
+
+    ; Saída da gruta para a bandeira.
+    mapa[indice_mapa(largura, 69, 6)] = 5
+    mapa[indice_mapa(largura, 70, 6)] = 5
+    colocar_cano(mapa, largura, 75, 2)
+    colocar_escada(mapa, largura, 85, 5)
+    colocar_bandeira(mapa, largura, 96)
+
+    lista[Inimigo] inimigos = []
+    adicionar_inimigo(inimigos, 12, 9, -1, 0)
+    adicionar_inimigo(inimigos, 21, 9, -1, 1)
+    adicionar_inimigo(inimigos, 32, 6, 1, 0)
+    adicionar_inimigo(inimigos, 36, 9, -1, 1)
+    adicionar_inimigo(inimigos, 54, 6, -1, 0)
+    adicionar_inimigo(inimigos, 60, 9, 1, 1)
+    adicionar_inimigo(inimigos, 79, 9, -1, 0)
+    adicionar_inimigo(inimigos, 82, 9, -1, 1)
+
+    devolver DefinicaoNivel(3, 3, largura, altura, 96, 360, mapa, inimigos)

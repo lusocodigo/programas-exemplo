@@ -1,0 +1,65 @@
+; ============================================================================
+; Nível 2 — Colinas do Sol (Tema 2: Pôr-do-sol)
+; ============================================================================
+
+função construir_nivel_02 devolve DefinicaoNivel:
+    inteiro_64 largura = 105
+    inteiro_64 altura = 12
+    lista[inteiro_64] mapa = criar_mapa_vazio(largura, altura)
+
+    colocar_chao(mapa, largura, 0, 19)
+    colocar_chao(mapa, largura, 22, 36)
+    colocar_chao(mapa, largura, 40, 56)
+    colocar_chao(mapa, largura, 60, 76)
+    colocar_chao(mapa, largura, 80, 104)
+
+    ; Introdução com cogumelo e moedas em arco.
+    mapa[indice_mapa(largura, 7, 7)] = 3
+    mapa[indice_mapa(largura, 8, 7)] = 9
+    mapa[indice_mapa(largura, 9, 7)] = 3
+    colocar_cano(mapa, largura, 13, 2)
+
+    mapa[indice_mapa(largura, 20, 6)] = 5
+    mapa[indice_mapa(largura, 21, 6)] = 5
+
+    ; Plataformas escalonadas e canos altos.
+    preencher_faixa(mapa, largura, 7, 25, 30, 2)
+    mapa[indice_mapa(largura, 27, 7)] = 3
+    preencher_faixa(mapa, largura, 4, 29, 34, 8)
+    preencher_faixa(mapa, largura, 2, 30, 33, 5)
+    colocar_cano(mapa, largura, 33, 3)
+
+    ; Salto sobre abismo com ponte de blocos.
+    preencher_faixa(mapa, largura, 7, 37, 39, 8)
+    preencher_faixa(mapa, largura, 5, 37, 39, 5)
+
+    ; Zona central com tijolos e 2.º cogumelo.
+    preencher_faixa(mapa, largura, 7, 43, 50, 2)
+    mapa[indice_mapa(largura, 45, 7)] = 3
+    mapa[indice_mapa(largura, 47, 7)] = 9
+    mapa[indice_mapa(largura, 49, 7)] = 3
+    colocar_cano(mapa, largura, 53, 3)
+
+    preencher_faixa(mapa, largura, 6, 57, 59, 5)
+
+    ; Zona final com escada dupla e tartarugas.
+    preencher_faixa(mapa, largura, 7, 64, 69, 2)
+    mapa[indice_mapa(largura, 66, 4)] = 3
+    mapa[indice_mapa(largura, 67, 4)] = 3
+    colocar_cano(mapa, largura, 72, 2)
+
+    mapa[indice_mapa(largura, 78, 6)] = 5
+    colocar_escada(mapa, largura, 86, 5)
+    colocar_bandeira(mapa, largura, 96)
+
+    lista[Inimigo] inimigos = []
+    adicionar_inimigo(inimigos, 10, 9, -1, 0)
+    adicionar_inimigo(inimigos, 24, 9, 1, 1)
+    adicionar_inimigo(inimigos, 28, 6, -1, 0)
+    adicionar_inimigo(inimigos, 44, 9, -1, 1)
+    adicionar_inimigo(inimigos, 48, 6, 1, 0)
+    adicionar_inimigo(inimigos, 63, 9, -1, 1)
+    adicionar_inimigo(inimigos, 68, 9, 1, 0)
+    adicionar_inimigo(inimigos, 83, 9, -1, 1)
+
+    devolver DefinicaoNivel(2, 2, largura, altura, 96, 360, mapa, inimigos)

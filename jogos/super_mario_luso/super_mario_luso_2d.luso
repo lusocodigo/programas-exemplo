@@ -2,17 +2,24 @@
 ; Super Mário Luso 2D — Jogo Gráfico Nativo e Autónomo em LusoCódigo (Nível 3)
 ; ============================================================================
 ; 100% LusoCódigo puro, sem Python e sem bibliotecas externas.
-; Mapa 100x12 em 3 zonas, música chiptune sequenciada, efeitos sonoros em
-; arpejo, partículas festivas, flores, sol, montanhas e suporte táctil web.
+; 5 níveis temáticos desbloqueáveis via Mapa do Mundo, arquitetura modular
+; em `niveis/` pronta para contribuições comunitárias, sprites HD detalhados
+; em 640x384, música chiptune em canal dedicado e controlos tácteis web.
 ;
-; Controlos:
+; Controlos no Mapa do Mundo:
+;   Setas Esquerda/Direita ou A/D : Escolher nível desbloqueado
+;   Espaço, W, Seta Cima ou Enter : Entrar no nível selecionado
+;
+; Controlos no Nível:
 ;   Setas Esquerda/Direita ou A/D : Mover
 ;   Shift                         : Correr mais depressa
-;   Seta Cima, W ou Espaço        : Saltar
+;   Seta Cima, W ou Espaço        : Saltar (1 clique por salto)
 ;   M                             : Ligar/Desligar música
-;   R                             : Reiniciar nível
-;   Esc                           : Sair
+;   R                             : Reiniciar nível atual
+;   Esc                           : Voltar ao Mapa do Mundo (ou sair no mapa)
 ; ============================================================================
+
+importar "niveis/registo_niveis.luso"
 
 estrutura Jogador:
     inteiro_64 x
@@ -39,13 +46,6 @@ estrutura Cogumelo:
     inteiro_64 vx
     inteiro_64 vy
 
-estrutura Inimigo:
-    booleano vivo
-    inteiro_64 x
-    inteiro_64 y
-    inteiro_64 vx
-    inteiro_64 vy
-
 estrutura EfeitoMoeda:
     booleano ativo
     inteiro_64 x
@@ -62,8 +62,15 @@ estrutura Particula:
     inteiro_64 cor
 
 estrutura Jogo:
+    inteiro_64 ecra
+    inteiro_64 nivel_atual
+    inteiro_64 nivel_desbloqueado
+    inteiro_64 nivel_selecionado
+    inteiro_64 total_niveis_disp
+    inteiro_64 tema
     inteiro_64 largura
     inteiro_64 altura
+    inteiro_64 meta_x
     lista[inteiro_64] mapa
     Jogador jogador
     Cogumelo cogumelo
@@ -74,6 +81,10 @@ estrutura Jogo:
     inteiro_64 indice_nota
     booleano musica_ativa
     booleano tecla_m_anterior
+    booleano esq_anterior
+    booleano dir_anterior
+    booleano confirmar_anterior
+    booleano esc_anterior
     inteiro_64 sfx_f1
     inteiro_64 sfx_f2
     inteiro_64 sfx_f3
@@ -83,11 +94,9 @@ estrutura Jogo:
     inteiro_64 bump_vida
     inteiro_64 quadro
     inteiro_64 tempo_restante
+    inteiro_64 tempo_vitoria
     inteiro_64 camara_x
     inteiro_64 altura_bandeira
-
-função indice_mapa(inteiro_64 largura, inteiro_64 bx, inteiro_64 by) devolve inteiro_64:
-    devolver by * largura + bx
 
 função obter_bloco(Jogo j, inteiro_64 bx, inteiro_64 by) devolve inteiro_64:
     se bx menor_que 0 ou bx maior_ou_igual j.largura:
@@ -103,130 +112,11 @@ função alterar_bloco(Jogo j, inteiro_64 bx, inteiro_64 by, inteiro_64 novo_cod
     se bx maior_ou_igual 0 e bx menor_que j.largura e by maior_ou_igual 0 e by menor_que j.altura:
         j.mapa[indice_mapa(j.largura, bx, by)] = novo_codigo
 
-função preencher_faixa(lista[inteiro_64] mapa, inteiro_64 largura, inteiro_64 by, inteiro_64 x_ini, inteiro_64 x_fim, inteiro_64 codigo) devolve vazio:
-    inteiro_64 bx = x_ini
-    enquanto bx menor_ou_igual x_fim:
-        mapa[indice_mapa(largura, bx, by)] = codigo
-        bx = bx + 1
-
 função tocar_efeito(Jogo j, inteiro_64 f1, inteiro_64 f2, inteiro_64 f3) devolve vazio:
     j.sfx_f1 = f1
     j.sfx_f2 = f2
     j.sfx_f3 = f3
     j.sfx_passo = 1
-
-função construir_mapa(inteiro_64 largura, inteiro_64 altura) devolve lista[inteiro_64]:
-    lista[inteiro_64] mapa = []
-    inteiro_64 total = largura * altura
-    inteiro_64 i = 0
-    enquanto i menor_que total:
-        adicionar(mapa, 0)
-        i = i + 1
-
-    ; Chão em 4 troços com 3 abismos (23..24, 40..41, 66..68, 74..76).
-    preencher_faixa(mapa, largura, 10, 0, 22, 1)
-    preencher_faixa(mapa, largura, 11, 0, 22, 1)
-    preencher_faixa(mapa, largura, 10, 25, 39, 1)
-    preencher_faixa(mapa, largura, 11, 25, 39, 1)
-    preencher_faixa(mapa, largura, 10, 42, 65, 1)
-    preencher_faixa(mapa, largura, 11, 42, 65, 1)
-    preencher_faixa(mapa, largura, 10, 69, 73, 1)
-    preencher_faixa(mapa, largura, 11, 69, 73, 1)
-    preencher_faixa(mapa, largura, 10, 77, 99, 1)
-    preencher_faixa(mapa, largura, 11, 77, 99, 1)
-
-    ; --- Zona 1 (0..32) ---
-    mapa[indice_mapa(largura, 6, 7)] = 3
-    mapa[indice_mapa(largura, 9, 7)] = 2
-    mapa[indice_mapa(largura, 10, 7)] = 3
-    mapa[indice_mapa(largura, 11, 7)] = 9
-    mapa[indice_mapa(largura, 12, 7)] = 2
-    mapa[indice_mapa(largura, 13, 7)] = 3
-    mapa[indice_mapa(largura, 11, 4)] = 3
-
-    ; 1.º cano (altura 2).
-    preencher_faixa(mapa, largura, 8, 16, 17, 6)
-    preencher_faixa(mapa, largura, 9, 16, 17, 6)
-
-    ; Moedas sobre o 1.º abismo.
-    mapa[indice_mapa(largura, 23, 7)] = 5
-    mapa[indice_mapa(largura, 24, 7)] = 5
-
-    ; 2.º cano (altura 3).
-    preencher_faixa(mapa, largura, 7, 27, 28, 6)
-    preencher_faixa(mapa, largura, 8, 27, 28, 6)
-    preencher_faixa(mapa, largura, 9, 27, 28, 6)
-
-    ; --- Zona 2 (33..68): Plataformas em 2 andares e 2.º cogumelo ---
-    preencher_faixa(mapa, largura, 7, 31, 36, 2)
-    mapa[indice_mapa(largura, 33, 7)] = 3
-    mapa[indice_mapa(largura, 34, 7)] = 3
-    preencher_faixa(mapa, largura, 5, 32, 35, 5)
-
-    mapa[indice_mapa(largura, 40, 6)] = 5
-    mapa[indice_mapa(largura, 41, 6)] = 5
-
-    preencher_faixa(mapa, largura, 7, 45, 51, 2)
-    mapa[indice_mapa(largura, 47, 7)] = 3
-    mapa[indice_mapa(largura, 49, 7)] = 9
-    preencher_faixa(mapa, largura, 4, 47, 53, 2)
-    mapa[indice_mapa(largura, 50, 4)] = 3
-    preencher_faixa(mapa, largura, 2, 48, 52, 5)
-
-    ; Corredor de moedas e 3.º cano (altura 3).
-    mapa[indice_mapa(largura, 56, 7)] = 3
-    mapa[indice_mapa(largura, 58, 7)] = 5
-    mapa[indice_mapa(largura, 59, 7)] = 5
-    preencher_faixa(mapa, largura, 7, 62, 63, 6)
-    preencher_faixa(mapa, largura, 8, 62, 63, 6)
-    preencher_faixa(mapa, largura, 9, 62, 63, 6)
-
-    ; --- Zona 3 (69..99): Ponte elevada, escada final e bandeira ---
-    preencher_faixa(mapa, largura, 6, 66, 68, 5)
-    preencher_faixa(mapa, largura, 7, 73, 77, 2)
-    mapa[indice_mapa(largura, 75, 7)] = 3
-    preencher_faixa(mapa, largura, 5, 74, 76, 5)
-
-    ; Escada de pedra (5 degraus antes da bandeira).
-    mapa[indice_mapa(largura, 83, 9)] = 8
-    preencher_faixa(mapa, largura, 8, 84, 84, 8)
-    preencher_faixa(mapa, largura, 9, 84, 84, 8)
-    preencher_faixa(mapa, largura, 7, 85, 85, 8)
-    preencher_faixa(mapa, largura, 8, 85, 85, 8)
-    preencher_faixa(mapa, largura, 9, 85, 85, 8)
-    preencher_faixa(mapa, largura, 6, 86, 86, 8)
-    preencher_faixa(mapa, largura, 7, 86, 86, 8)
-    preencher_faixa(mapa, largura, 8, 86, 86, 8)
-    preencher_faixa(mapa, largura, 9, 86, 86, 8)
-    preencher_faixa(mapa, largura, 5, 87, 88, 8)
-    preencher_faixa(mapa, largura, 6, 87, 88, 8)
-    preencher_faixa(mapa, largura, 7, 87, 88, 8)
-    preencher_faixa(mapa, largura, 8, 87, 88, 8)
-    preencher_faixa(mapa, largura, 9, 87, 88, 8)
-
-    ; Mastro e bandeira de meta na coluna 92.
-    mapa[indice_mapa(largura, 92, 4)] = 7
-    mapa[indice_mapa(largura, 92, 5)] = 7
-    mapa[indice_mapa(largura, 92, 6)] = 7
-    mapa[indice_mapa(largura, 92, 7)] = 7
-    mapa[indice_mapa(largura, 92, 8)] = 7
-    mapa[indice_mapa(largura, 92, 9)] = 7
-
-    devolver mapa
-
-função criar_inimigos devolve lista[Inimigo]:
-    lista[Inimigo] lista_ini = []
-    adicionar(lista_ini, Inimigo(verdadeiro, 11 * 16, 9 * 16 + 2, -1, 0))
-    adicionar(lista_ini, Inimigo(verdadeiro, 20 * 16, 9 * 16 + 2, -1, 0))
-    adicionar(lista_ini, Inimigo(verdadeiro, 32 * 16, 9 * 16 + 2, -1, 0))
-    adicionar(lista_ini, Inimigo(verdadeiro, 34 * 16, 6 * 16 + 2, 1, 0))
-    adicionar(lista_ini, Inimigo(verdadeiro, 37 * 16, 9 * 16 + 2, 1, 0))
-    adicionar(lista_ini, Inimigo(verdadeiro, 48 * 16, 9 * 16 + 2, -1, 0))
-    adicionar(lista_ini, Inimigo(verdadeiro, 50 * 16, 3 * 16 + 2, -1, 0))
-    adicionar(lista_ini, Inimigo(verdadeiro, 58 * 16, 9 * 16 + 2, 1, 0))
-    adicionar(lista_ini, Inimigo(verdadeiro, 71 * 16, 9 * 16 + 2, -1, 0))
-    adicionar(lista_ini, Inimigo(verdadeiro, 80 * 16, 9 * 16 + 2, -1, 0))
-    devolver lista_ini
 
 função criar_particulas devolve lista[Particula]:
     lista[Particula] ps = []
@@ -240,17 +130,43 @@ função criar_melodia devolve lista:
     ; Melodia chiptune em Dó maior (frequências em Hz, 0 = pausa).
     devolver [659, 659, 0, 659, 0, 523, 659, 0, 784, 0, 0, 0, 392, 0, 0, 0, 523, 0, 0, 392, 0, 0, 330, 0, 0, 440, 0, 494, 0, 466, 440, 0, 392, 659, 784, 880, 0, 698, 784, 0, 659, 0, 523, 587, 494, 0, 0, 0]
 
+função iniciar_nivel(Jogo j, inteiro_64 num_nivel) devolve vazio:
+    DefinicaoNivel def = carregar_nivel(num_nivel)
+    j.ecra = 1
+    j.nivel_atual = def.numero
+    j.tema = def.tema
+    j.largura = def.largura
+    j.altura = def.altura
+    j.meta_x = def.meta_x
+    j.mapa = def.mapa
+    j.inimigos = def.inimigos
+    j.tempo_restante = def.tempo_limite
+    j.tempo_vitoria = 0
+    j.camara_x = 0
+    j.altura_bandeira = 4 * 16 + 3
+    j.bump_bx = -1
+    j.bump_by = -1
+    j.bump_vida = 0
+    j.cogumelo = Cogumelo(falso, 0, 0, 0, 0)
+    j.efeito_moeda = EfeitoMoeda(falso, 0, 0, 0)
+    j.particulas = criar_particulas()
+
+    ; Mantém pontos e moedas acumulados entre níveis; restaura vidas se estava em fim de jogo.
+    inteiro_64 vidas_act = j.jogador.vidas
+    se vidas_act menor_ou_igual 0:
+        vidas_act = 3
+    j.jogador = Jogador(32, 9 * 16 + 2, 0, 0, 1, falso, verdadeiro, falso, 4, 0, 0, vidas_act, j.jogador.moedas, j.jogador.pontos, falso, falso)
+    tocar_efeito(j, 523, 659, 784)
+
 função criar_jogo devolve Jogo:
-    inteiro_64 largura = 100
-    inteiro_64 altura = 12
-    lista[inteiro_64] mapa = construir_mapa(largura, altura)
+    DefinicaoNivel def1 = carregar_nivel(1)
     Jogador jog = Jogador(32, 9 * 16 + 2, 0, 0, 1, falso, verdadeiro, falso, 4, 0, 0, 3, 0, 0, falso, falso)
     Cogumelo cog = Cogumelo(falso, 0, 0, 0, 0)
-    lista[Inimigo] inimigos = criar_inimigos()
     EfeitoMoeda ef_m = EfeitoMoeda(falso, 0, 0, 0)
     lista[Particula] parts = criar_particulas()
     lista mel = criar_melodia()
-    devolver Jogo(largura, altura, mapa, jog, cog, inimigos, ef_m, parts, mel, 0, verdadeiro, falso, 0, 0, 0, 0, -1, -1, 0, 0, 400, 0, 4 * 16 + 3)
+    inteiro_64 tot = total_niveis()
+    devolver Jogo(0, 1, 1, 1, tot, def1.tema, def1.largura, def1.altura, def1.meta_x, def1.mapa, jog, cog, def1.inimigos, ef_m, parts, mel, 0, verdadeiro, falso, falso, falso, falso, falso, 0, 0, 0, 0, -1, -1, 0, 0, def1.tempo_limite, 0, 0, 4 * 16 + 3)
 
 função altura_jogador(Jogador jog) devolve inteiro_64:
     se jog.grande:
@@ -356,7 +272,11 @@ função verificar_coletaveis_e_meta(Jogo j) devolve vazio:
                 tocar_efeito(j, 988, 1319, 0)
             se_não_se bloco igual 7 e não j.jogador.vitoria:
                 j.jogador.vitoria = verdadeiro
+                j.tempo_vitoria = 0
                 j.jogador.pontos = j.jogador.pontos + 1000 + j.jogador.vidas * 500 + j.jogador.moedas * 50 + j.tempo_restante * 5
+                se j.nivel_atual maior_ou_igual j.nivel_desbloqueado e j.nivel_desbloqueado menor_que j.total_niveis_disp:
+                    j.nivel_desbloqueado = j.nivel_atual + 1
+                    j.nivel_selecionado = j.nivel_desbloqueado
                 tocar_efeito(j, 523, 659, 1046)
                 gerar_fogo_artificio(j, j.jogador.x, j.jogador.y - 16)
             bx = bx + 1
@@ -415,6 +335,7 @@ função aplicar_dano(Jogo j, booleano queda_abismo) devolve vazio:
         j.jogador.invencivel = 45
     se_não:
         j.jogador.fim_jogo = verdadeiro
+        j.tempo_vitoria = 0
 
 função atualizar_jogador(Jogo j, booleano esq, booleano dir, booleano saltar, booleano correr) devolve vazio:
     se j.jogador.invencivel maior_que 0:
@@ -625,7 +546,7 @@ função atualizar_efeitos(Jogo j) devolve vazio:
     se j.jogador.vitoria e j.altura_bandeira menor_que 9 * 16:
         j.altura_bandeira = j.altura_bandeira + 2
     se j.jogador.vitoria e (j.quadro resto 22) igual 0:
-        gerar_fogo_artificio(j, 93 * 16, 4 * 16)
+        gerar_fogo_artificio(j, (j.meta_x + 1) * 16, 4 * 16)
 
 função atualizar_audio(Jogo j) devolve vazio:
     ; Canal 1: efeitos sonoros curtos (< 110 ms), sem interromper a música.
@@ -645,7 +566,7 @@ função atualizar_audio(Jogo j) devolve vazio:
                 j.sfx_passo = 0
 
     ; Canal 2: música contínua (>= 110 ms) em paralelo.
-    se não j.musica_ativa ou j.jogador.vitoria ou j.jogador.fim_jogo:
+    se não j.musica_ativa ou (j.ecra igual 1 e (j.jogador.vitoria ou j.jogador.fim_jogo)):
         devolver
     se (j.quadro resto 5) igual 0:
         inteiro_64 n_notas = comprimento(j.melodia)
@@ -718,80 +639,248 @@ função desenhar_numero(ponteiro jan, inteiro_64 x, inteiro_64 y, inteiro_64 va
         v = v / 10
         pos = pos - 1
 
+função desenhar_mario_sprite(ponteiro jan, inteiro_64 sx, inteiro_64 sy, inteiro_64 h, inteiro_64 dir, booleano no_chao, inteiro_64 vx, inteiro_64 quadro) devolve vazio:
+    ; Contorno escuro e boné arredondado com emblema branco + brilho.
+    janela_retângulo(jan, sx + 4, sy - 1, 16, 2, 0x380808)
+    janela_retângulo(jan, sx + 2, sy + 1, 20, 7, 0xB81414)
+    janela_retângulo(jan, sx + 4, sy, 16, 5, 0xE82424)
+    janela_retângulo(jan, sx + 6, sy + 1, 6, 2, 0xFF6868)
+    janela_retângulo(jan, sx + 9, sy + 1, 6, 4, 0xFFFFFF)
+    janela_retângulo(jan, sx + 11, sy + 2, 2, 2, 0xE82424)
+    se dir maior_ou_igual 0:
+        janela_retângulo(jan, sx + 10, sy + 5, 16, 3, 0x8C1010)
+        janela_retângulo(jan, sx + 10, sy + 4, 15, 2, 0xE82424)
+    se_não:
+        janela_retângulo(jan, sx - 2, sy + 5, 16, 3, 0x8C1010)
+        janela_retângulo(jan, sx - 1, sy + 4, 15, 2, 0xE82424)
+
+    ; Rosto com contorno, cabelo/patilha, olho expresso, nariz e bigode.
+    janela_retângulo(jan, sx + 3, sy + 8, 18, 9, 0xD49A68)
+    janela_retângulo(jan, sx + 4, sy + 8, 16, 8, 0xFAD0A0)
+    se dir maior_ou_igual 0:
+        janela_retângulo(jan, sx + 2, sy + 8, 4, 6, 0x4A2008)
+        janela_retângulo(jan, sx + 6, sy + 10, 2, 3, 0x4A2008)
+        janela_retângulo(jan, sx + 14, sy + 8, 3, 4, 0xFFFFFF)
+        janela_retângulo(jan, sx + 15, sy + 9, 2, 3, 0x101830)
+        janela_retângulo(jan, sx + 19, sy + 10, 5, 4, 0xFAD0A0)
+        janela_retângulo(jan, sx + 21, sy + 11, 2, 2, 0xFFE2BE)
+        janela_retângulo(jan, sx + 12, sy + 14, 11, 2, 0x3C1806)
+        janela_retângulo(jan, sx + 14, sy + 16, 7, 1, 0x3C1806)
+    se_não:
+        janela_retângulo(jan, sx + 18, sy + 8, 4, 6, 0x4A2008)
+        janela_retângulo(jan, sx + 16, sy + 10, 2, 3, 0x4A2008)
+        janela_retângulo(jan, sx + 7, sy + 8, 3, 4, 0xFFFFFF)
+        janela_retângulo(jan, sx + 7, sy + 9, 2, 3, 0x101830)
+        janela_retângulo(jan, sx, sy + 10, 5, 4, 0xFAD0A0)
+        janela_retângulo(jan, sx + 1, sy + 11, 2, 2, 0xFFE2BE)
+        janela_retângulo(jan, sx + 1, sy + 14, 11, 2, 0x3C1806)
+        janela_retângulo(jan, sx + 3, sy + 16, 7, 1, 0x3C1806)
+
+    ; Camisola com gola, mangas, luvas brancas, jardineiras azuis e botões dourados.
+    inteiro_64 corpo_h = h - 22
+    janela_retângulo(jan, sx + 2, sy + 17, 20, corpo_h, 0xB81414)
+    janela_retângulo(jan, sx + 3, sy + 17, 18, corpo_h - 1, 0xE82424)
+    se não no_chao:
+        se dir maior_ou_igual 0:
+            janela_retângulo(jan, sx + 20, sy + 11, 5, 7, 0xE82424)
+            janela_retângulo(jan, sx + 20, sy + 8, 5, 4, 0xFFFFFF)
+            janela_retângulo(jan, sx - 1, sy + 19, 4, 5, 0xFFFFFF)
+        se_não:
+            janela_retângulo(jan, sx - 1, sy + 11, 5, 7, 0xE82424)
+            janela_retângulo(jan, sx - 1, sy + 8, 5, 4, 0xFFFFFF)
+            janela_retângulo(jan, sx + 21, sy + 19, 4, 5, 0xFFFFFF)
+    se_não:
+        janela_retângulo(jan, sx, sy + 20, 3, 5, 0xFFFFFF)
+        janela_retângulo(jan, sx + 21, sy + 20, 3, 5, 0xFFFFFF)
+
+    janela_retângulo(jan, sx + 4, sy + 20, 16, corpo_h - 3, 0x1042A8)
+    janela_retângulo(jan, sx + 5, sy + 21, 14, corpo_h - 5, 0x1C60E0)
+    janela_retângulo(jan, sx + 6, sy + 17, 3, 4, 0x1C60E0)
+    janela_retângulo(jan, sx + 15, sy + 17, 3, 4, 0x1C60E0)
+    janela_retângulo(jan, sx + 6, sy + 21, 4, 4, 0xF5B800)
+    janela_retângulo(jan, sx + 7, sy + 21, 2, 2, 0xFFF2A0)
+    janela_retângulo(jan, sx + 14, sy + 21, 4, 4, 0xF5B800)
+    janela_retângulo(jan, sx + 15, sy + 21, 2, 2, 0xFFF2A0)
+
+    ; Botas de couro com sombra e brilho, animadas na corrida.
+    inteiro_64 passo = 0
+    se vx diferente 0 e ((quadro / 3) resto 2) igual 0:
+        passo = 2
+    janela_retângulo(jan, sx + 1 - passo, sy + h - 6, 9, 6, 0x381606)
+    janela_retângulo(jan, sx + 2 - passo, sy + h - 5, 7, 4, 0x6A3010)
+    janela_retângulo(jan, sx + 3 - passo, sy + h - 5, 3, 1, 0x9E5428)
+    janela_retângulo(jan, sx + 14 + passo, sy + h - 6, 9, 6, 0x381606)
+    janela_retângulo(jan, sx + 15 + passo, sy + h - 5, 7, 4, 0x6A3010)
+    janela_retângulo(jan, sx + 16 + passo, sy + h - 5, 3, 1, 0x9E5428)
+
 função desenhar_fundo(ponteiro jan, Jogo j) devolve vazio:
-    ; Céu em 6 faixas de gradiente suave (640 x 384).
-    janela_limpar(jan, 0x2F66DC)
-    janela_retângulo(jan, 0, 56, 640, 64, 0x427DF0)
-    janela_retângulo(jan, 0, 120, 640, 64, 0x5A96FC)
-    janela_retângulo(jan, 0, 184, 640, 64, 0x74AEFF)
-    janela_retângulo(jan, 0, 248, 640, 64, 0x8CC2FF)
-    janela_retângulo(jan, 0, 312, 640, 72, 0xA6D4FF)
+    ; Paleta de céu adaptada aos 5 temas (1=Dia, 2=Sol, 3=Gruta, 4=Nuvens, 5=Fortaleza).
+    inteiro_64 c1 = 0x2F66DC
+    inteiro_64 c2 = 0x427DF0
+    inteiro_64 c3 = 0x5A96FC
+    inteiro_64 c4 = 0x74AEFF
+    inteiro_64 c5 = 0x8CC2FF
+    inteiro_64 c6 = 0xA6D4FF
+    se j.tema igual 2:
+        c1 = 0x4A225A
+        c2 = 0x7A3268
+        c3 = 0xB84A58
+        c4 = 0xE07448
+        c5 = 0xF4A448
+        c6 = 0xFAD078
+    se_não_se j.tema igual 3:
+        c1 = 0x070B18
+        c2 = 0x0C1326
+        c3 = 0x111C36
+        c4 = 0x172546
+        c5 = 0x1D2E54
+        c6 = 0x243862
+    se_não_se j.tema igual 4:
+        c1 = 0x1858C8
+        c2 = 0x2B74E4
+        c3 = 0x4992FA
+        c4 = 0x72B2FF
+        c5 = 0x9FD0FF
+        c6 = 0xD2EAFF
+    se_não_se j.tema igual 5:
+        c1 = 0x0C0818
+        c2 = 0x180E28
+        c3 = 0x261436
+        c4 = 0x3A1A36
+        c5 = 0x581E2C
+        c6 = 0x842822
 
-    ; Sol HD com halo suave e reflexo interno.
-    janela_retângulo(jan, 540, 36, 48, 48, 0x80B4FF)
-    janela_retângulo(jan, 544, 40, 40, 40, 0xFCE040)
-    janela_retângulo(jan, 550, 36, 28, 48, 0xFFF088)
-    janela_retângulo(jan, 540, 46, 48, 28, 0xFFF088)
-    janela_retângulo(jan, 550, 46, 28, 28, 0xFFF6A8)
-    janela_retângulo(jan, 554, 50, 16, 16, 0xFFFFE0)
+    janela_limpar(jan, c1)
+    janela_retângulo(jan, 0, 56, 640, 64, c2)
+    janela_retângulo(jan, 0, 120, 640, 64, c3)
+    janela_retângulo(jan, 0, 184, 640, 64, c4)
+    janela_retângulo(jan, 0, 248, 640, 64, c5)
+    janela_retângulo(jan, 0, 312, 640, 72, c6)
 
-    ; Montanhas distantes com paralaxe e picos nevados.
     inteiro_64 cam2 = j.camara_x * 2
-    inteiro_64 desloc_mont = (cam2 / 6) resto 440
-    inteiro_64 im = -1
-    enquanto im menor_que 3:
-        inteiro_64 mx = im * 440 - desloc_mont
-        janela_retângulo(jan, mx + 36, 260, 196, 60, 0x4672C2)
-        janela_retângulo(jan, mx + 68, 224, 132, 40, 0x4E7CD0)
-        janela_retângulo(jan, mx + 100, 196, 68, 32, 0x6292E2)
-        janela_retângulo(jan, mx + 114, 196, 40, 14, 0xE6F2FF)
-        janela_retângulo(jan, mx + 124, 210, 20, 6, 0xC8E0FF)
-        im = im + 1
 
-    ; Colinas em degraus com brilho lateral e detalhe.
-    inteiro_64 desloc_col = (cam2 / 3) resto 360
-    inteiro_64 i = -1
-    enquanto i menor_que 3:
-        inteiro_64 cx = i * 360 - desloc_col
-        janela_retângulo(jan, cx + 18, 276, 152, 44, 0x1A623B)
-        janela_retângulo(jan, cx + 22, 280, 144, 40, 0x2B8654)
-        janela_retângulo(jan, cx + 42, 248, 104, 32, 0x1A623B)
-        janela_retângulo(jan, cx + 46, 252, 96, 28, 0x38AD6D)
-        janela_retângulo(jan, cx + 70, 232, 48, 20, 0x44C27C)
-        janela_retângulo(jan, cx + 86, 264, 8, 8, 0x1A623B)
-        janela_retângulo(jan, cx + 112, 290, 8, 8, 0x1A623B)
-        i = i + 1
+    ; Sol, Lua ou Estrelas/Cristais conforme o tema.
+    se j.tema igual 1 ou j.tema igual 2 ou j.tema igual 4:
+        inteiro_64 cor_sol = 0xFCE040
+        se j.tema igual 2:
+            cor_sol = 0xFF8830
+        janela_retângulo(jan, 540, 36, 48, 48, c3)
+        janela_retângulo(jan, 544, 40, 40, 40, cor_sol)
+        janela_retângulo(jan, 550, 36, 28, 48, 0xFFF088)
+        janela_retângulo(jan, 540, 46, 48, 28, 0xFFF088)
+        janela_retângulo(jan, 550, 46, 28, 28, 0xFFF6A8)
+        janela_retângulo(jan, 554, 50, 16, 16, 0xFFFFE0)
+    se_não_se j.tema igual 5:
+        ; Lua cheia e estrelas na Fortaleza Final.
+        janela_retângulo(jan, 544, 40, 36, 36, 0xE6ECFA)
+        janela_retângulo(jan, 550, 36, 24, 44, 0xF8FAFF)
+        janela_retângulo(jan, 540, 46, 44, 24, 0xF8FAFF)
+        janela_retângulo(jan, 552, 48, 8, 8, 0xC4D0E8)
+        janela_retângulo(jan, 566, 58, 6, 6, 0xC4D0E8)
+        inteiro_64 ie = 0
+        enquanto ie menor_que 10:
+            inteiro_64 ex = (ie * 67 + 20) resto 620
+            inteiro_64 ey = 36 + (ie * 29) resto 130
+            janela_retângulo(jan, ex, ey, 2, 2, 0xFFF6C0)
+            ie = ie + 1
+    se_não:
+        ; Cristais brilhantes no teto da Gruta.
+        inteiro_64 ic = 0
+        enquanto ic menor_que 8:
+            inteiro_64 cx_g = (ic * 90 + 30 - (cam2 / 4) resto 90)
+            janela_retângulo(jan, cx_g, 32, 8, 18, 0x264B7A)
+            janela_retângulo(jan, cx_g + 2, 34, 4, 14, 0x4898E8)
+            ic = ic + 1
 
-    ; Nuvens HD multicamada com sombra inferior.
-    inteiro_64 desloc_nuv = (cam2 / 5) resto 300
-    i = -1
-    enquanto i menor_que 4:
-        inteiro_64 nx = i * 300 - desloc_nuv + 24
-        inteiro_64 ny = 44 + (i resto 2) * 28
-        janela_retângulo(jan, nx + 6, ny + 24, 72, 8, 0xB0D2FC)
-        janela_retângulo(jan, nx, ny + 12, 84, 16, 0xFFFFFF)
-        janela_retângulo(jan, nx + 12, ny + 4, 58, 22, 0xFFFFFF)
-        janela_retângulo(jan, nx + 24, ny, 32, 8, 0xFFFFFF)
-        i = i + 1
+    ; Montanhas distantes com paralaxe.
+    inteiro_64 cor_m1 = 0x4672C2
+    inteiro_64 cor_m2 = 0x6292E2
+    inteiro_64 cor_pico = 0xE6F2FF
+    se j.tema igual 2:
+        cor_m1 = 0x6A345A
+        cor_m2 = 0x904868
+        cor_pico = 0xFFD0A0
+    se_não_se j.tema igual 3:
+        cor_m1 = 0x162244
+        cor_m2 = 0x20325E
+        cor_pico = 0x385898
+    se_não_se j.tema igual 5:
+        cor_m1 = 0x28142E
+        cor_m2 = 0x3C1C3E
+        cor_pico = 0x5C2C4E
+
+    se j.tema diferente 4:
+        inteiro_64 desloc_mont = (cam2 / 6) resto 440
+        inteiro_64 im = -1
+        enquanto im menor_que 3:
+            inteiro_64 mx = im * 440 - desloc_mont
+            janela_retângulo(jan, mx + 36, 260, 196, 60, cor_m1)
+            janela_retângulo(jan, mx + 68, 224, 132, 40, cor_m1)
+            janela_retângulo(jan, mx + 100, 196, 68, 32, cor_m2)
+            janela_retângulo(jan, mx + 114, 196, 40, 14, cor_pico)
+            im = im + 1
+
+    ; Colinas em degraus.
+    se j.tema igual 1 ou j.tema igual 2:
+        inteiro_64 cor_col1 = 0x1A623B
+        inteiro_64 cor_col2 = 0x2B8654
+        inteiro_64 cor_col3 = 0x44C27C
+        se j.tema igual 2:
+            cor_col1 = 0x4A3A1E
+            cor_col2 = 0x7A5A28
+            cor_col3 = 0xA87C38
+        inteiro_64 desloc_col = (cam2 / 3) resto 360
+        inteiro_64 i = -1
+        enquanto i menor_que 3:
+            inteiro_64 cx = i * 360 - desloc_col
+            janela_retângulo(jan, cx + 18, 276, 152, 44, cor_col1)
+            janela_retângulo(jan, cx + 22, 280, 144, 40, cor_col2)
+            janela_retângulo(jan, cx + 42, 248, 104, 32, cor_col1)
+            janela_retângulo(jan, cx + 46, 252, 96, 28, cor_col2)
+            janela_retângulo(jan, cx + 70, 232, 48, 20, cor_col3)
+            i = i + 1
+
+    ; Nuvens (nos temas abertos).
+    se j.tema diferente 3:
+        inteiro_64 cor_nuv = 0xFFFFFF
+        inteiro_64 cor_nuv_s = 0xB0D2FC
+        se j.tema igual 2:
+            cor_nuv = 0xFFE6C8
+            cor_nuv_s = 0xD89878
+        se_não_se j.tema igual 5:
+            cor_nuv = 0x4E3E66
+            cor_nuv_s = 0x2E2242
+        inteiro_64 desloc_nuv = (cam2 / 5) resto 300
+        inteiro_64 inuv = -1
+        enquanto inuv menor_que 4:
+            inteiro_64 nx = inuv * 300 - desloc_nuv + 24
+            inteiro_64 ny = 44 + (inuv resto 2) * 28
+            janela_retângulo(jan, nx + 6, ny + 24, 72, 8, cor_nuv_s)
+            janela_retângulo(jan, nx, ny + 12, 84, 16, cor_nuv)
+            janela_retângulo(jan, nx + 12, ny + 4, 58, 22, cor_nuv)
+            janela_retângulo(jan, nx + 24, ny, 32, 8, cor_nuv)
+            inuv = inuv + 1
 
     ; Pássaros animados.
-    inteiro_64 asa = ((j.quadro / 8) resto 2) * 2
-    inteiro_64 px_p = 640 - ((j.quadro * 2 + cam2 / 4) resto 680)
-    janela_retângulo(jan, px_p, 88 + asa, 6, 2, 0x203050)
-    janela_retângulo(jan, px_p + 6, 90, 4, 2, 0x203050)
-    janela_retângulo(jan, px_p + 10, 88 + asa, 6, 2, 0x203050)
+    se j.tema diferente 3:
+        inteiro_64 asa = ((j.quadro / 8) resto 2) * 2
+        inteiro_64 px_p = 640 - ((j.quadro * 2 + cam2 / 4) resto 680)
+        janela_retângulo(jan, px_p, 88 + asa, 6, 2, 0x203050)
+        janela_retângulo(jan, px_p + 6, 90, 4, 2, 0x203050)
+        janela_retângulo(jan, px_p + 10, 88 + asa, 6, 2, 0x203050)
 
-    ; Arbustos verdes detalhados no horizonte.
-    inteiro_64 desloc_arb = (cam2 / 2) resto 340
-    i = -1
-    enquanto i menor_que 3:
-        inteiro_64 ax = i * 340 - desloc_arb + 184
-        janela_retângulo(jan, ax, 302, 64, 18, 0x1E781E)
-        janela_retângulo(jan, ax + 8, 294, 48, 14, 0x34B434)
-        janela_retângulo(jan, ax + 18, 288, 28, 10, 0x58D858)
-        janela_retângulo(jan, ax + 24, 300, 4, 4, 0xFFE040)
-        janela_retângulo(jan, ax + 40, 298, 4, 4, 0xFF6080)
-        i = i + 1
+    ; Arbustos com flores no horizonte (ou nuvens baixas no tema 4).
+    se j.tema igual 1 ou j.tema igual 2:
+        inteiro_64 desloc_arb = (cam2 / 2) resto 340
+        inteiro_64 iarb = -1
+        enquanto iarb menor_que 3:
+            inteiro_64 ax = iarb * 340 - desloc_arb + 184
+            janela_retângulo(jan, ax, 302, 64, 18, 0x1E781E)
+            janela_retângulo(jan, ax + 8, 294, 48, 14, 0x34B434)
+            janela_retângulo(jan, ax + 18, 288, 28, 10, 0x58D858)
+            janela_retângulo(jan, ax + 24, 300, 4, 4, 0xFFE040)
+            janela_retângulo(jan, ax + 40, 298, 4, 4, 0xFF6080)
+            iarb = iarb + 1
 
 função desenhar_bloco(ponteiro jan, Jogo j, inteiro_64 bx, inteiro_64 by, inteiro_64 cod) devolve vazio:
     inteiro_64 sx = bx * 32 - j.camara_x * 2
@@ -802,24 +891,42 @@ função desenhar_bloco(ponteiro jan, Jogo j, inteiro_64 bx, inteiro_64 by, inte
         devolver
 
     se cod igual 1:
-        janela_retângulo(jan, sx, sy, 32, 32, 0x9E3810)
-        janela_retângulo(jan, sx + 2, sy + 2, 28, 28, 0xC85824)
-        janela_retângulo(jan, sx + 5, sy + 10, 10, 8, 0x923010)
-        janela_retângulo(jan, sx + 19, sy + 20, 8, 7, 0x923010)
-        janela_retângulo(jan, sx + 6, sy + 22, 6, 4, 0xDA6E38)
+        inteiro_64 cor_terra_borda = 0x7A2A0A
+        inteiro_64 cor_terra = 0xC85824
+        inteiro_64 cor_terra_sombra = 0x923010
+        inteiro_64 cor_relva = 0x229C22
+        inteiro_64 cor_relva_topo = 0x5EE85E
+        se j.tema igual 3:
+            cor_terra_borda = 0x182644
+            cor_terra = 0x2B4270
+            cor_terra_sombra = 0x1E2E52
+            cor_relva = 0x2C6098
+            cor_relva_topo = 0x5098DC
+        se_não_se j.tema igual 5:
+            cor_terra_borda = 0x241E2C
+            cor_terra = 0x463E54
+            cor_terra_sombra = 0x302A3C
+            cor_relva = 0x625874
+            cor_relva_topo = 0x8C82A0
+        janela_retângulo(jan, sx, sy, 32, 32, cor_terra_borda)
+        janela_retângulo(jan, sx + 2, sy + 2, 28, 28, cor_terra)
+        janela_retângulo(jan, sx + 5, sy + 10, 10, 8, cor_terra_sombra)
+        janela_retângulo(jan, sx + 19, sy + 20, 8, 7, cor_terra_sombra)
+        janela_retângulo(jan, sx + 6, sy + 22, 6, 4, cor_terra_sombra)
         se by igual 10:
-            janela_retângulo(jan, sx, sy, 32, 7, 0x229C22)
-            janela_retângulo(jan, sx, sy, 32, 3, 0x5EE85E)
-            janela_retângulo(jan, sx + 4, sy + 7, 6, 3, 0x187018)
-            janela_retângulo(jan, sx + 18, sy + 7, 8, 3, 0x187018)
-            se (bx resto 5) igual 2 e obter_bloco(j, bx, 9) igual 0:
+            janela_retângulo(jan, sx, sy, 32, 7, cor_relva)
+            janela_retângulo(jan, sx, sy, 32, 3, cor_relva_topo)
+            janela_retângulo(jan, sx + 4, sy + 7, 6, 3, cor_relva)
+            janela_retângulo(jan, sx + 18, sy + 7, 8, 3, cor_relva)
+            se (j.tema igual 1 ou j.tema igual 2) e (bx resto 5) igual 2 e obter_bloco(j, bx, 9) igual 0:
                 janela_retângulo(jan, sx + 14, sy - 5, 4, 5, 0x2CA82C)
                 janela_retângulo(jan, sx + 12, sy - 9, 8, 4, 0xFFE040)
                 janela_retângulo(jan, sx + 14, sy - 8, 4, 2, 0xFF5050)
     se_não_se cod igual 2:
-        janela_retângulo(jan, sx, sy, 32, 32, 0x501600)
+        janela_retângulo(jan, sx, sy, 32, 32, 0x481400)
         janela_retângulo(jan, sx + 1, sy + 1, 30, 30, 0xC44A18)
-        janela_retângulo(jan, sx + 1, sy + 1, 29, 3, 0xE67E44)
+        janela_retângulo(jan, sx + 1, sy + 1, 29, 3, 0xE88248)
+        janela_retângulo(jan, sx + 2, sy + 28, 28, 2, 0x8E2E0C)
         janela_retângulo(jan, sx, sy + 10, 32, 2, 0x481400)
         janela_retângulo(jan, sx, sy + 21, 32, 2, 0x481400)
         janela_retângulo(jan, sx + 15, sy, 2, 10, 0x481400)
@@ -830,17 +937,20 @@ função desenhar_bloco(ponteiro jan, Jogo j, inteiro_64 bx, inteiro_64 by, inte
         inteiro_64 cor_q = 0xF8B800
         se ((j.quadro / 6) resto 2) igual 1:
             cor_q = 0xFCE048
-        janela_retângulo(jan, sx, sy, 32, 32, 0x602C00)
+        janela_retângulo(jan, sx, sy, 32, 32, 0x582600)
         janela_retângulo(jan, sx + 2, sy + 2, 28, 28, cor_q)
-        janela_retângulo(jan, sx + 2, sy + 2, 26, 2, 0xFFF298)
+        janela_retângulo(jan, sx + 2, sy + 2, 26, 2, 0xFFF4A8)
+        janela_retângulo(jan, sx + 2, sy + 28, 28, 2, 0xC88000)
         janela_retângulo(jan, sx + 4, sy + 4, 2, 2, 0x784000)
         janela_retângulo(jan, sx + 26, sy + 4, 2, 2, 0x784000)
         janela_retângulo(jan, sx + 4, sy + 26, 2, 2, 0x784000)
         janela_retângulo(jan, sx + 26, sy + 26, 2, 2, 0x784000)
-        janela_retângulo(jan, sx + 12, sy + 6, 8, 4, 0x582800)
-        janela_retângulo(jan, sx + 18, sy + 10, 4, 6, 0x582800)
-        janela_retângulo(jan, sx + 14, sy + 14, 4, 6, 0x582800)
-        janela_retângulo(jan, sx + 14, sy + 22, 4, 4, 0x582800)
+        ; Sombra + ? nítido.
+        janela_retângulo(jan, sx + 13, sy + 7, 8, 4, 0x9C5800)
+        janela_retângulo(jan, sx + 12, sy + 6, 8, 4, 0x4A2000)
+        janela_retângulo(jan, sx + 18, sy + 10, 4, 6, 0x4A2000)
+        janela_retângulo(jan, sx + 14, sy + 14, 4, 6, 0x4A2000)
+        janela_retângulo(jan, sx + 14, sy + 22, 4, 4, 0x4A2000)
     se_não_se cod igual 4:
         janela_retângulo(jan, sx, sy, 32, 32, 0x382410)
         janela_retângulo(jan, sx + 2, sy + 2, 28, 28, 0x8C6239)
@@ -854,7 +964,7 @@ função desenhar_bloco(ponteiro jan, Jogo j, inteiro_64 bx, inteiro_64 by, inte
         se ((j.quadro / 5) resto 2) igual 1:
             lw = 8
         inteiro_64 mx = sx + 16 - lw / 2
-        janela_retângulo(jan, mx - 2, sy + 4, lw + 4, 24, 0xB8860B)
+        janela_retângulo(jan, mx - 2, sy + 4, lw + 4, 24, 0x9A6E04)
         janela_retângulo(jan, mx, sy + 6, lw, 20, 0xFFD700)
         janela_retângulo(jan, mx + 2, sy + 10, lw / 2, 12, 0xFFF8DC)
     se_não_se cod igual 6:
@@ -895,7 +1005,7 @@ função desenhar_bloco(ponteiro jan, Jogo j, inteiro_64 bx, inteiro_64 by, inte
         janela_retângulo(jan, sx + 8, sy + 8, 16, 16, 0xB0B0B8)
 
 função desenhar_castelo(ponteiro jan, Jogo j) devolve vazio:
-    inteiro_64 sx = 95 * 32 - j.camara_x * 2
+    inteiro_64 sx = (j.meta_x + 3) * 32 - j.camara_x * 2
     inteiro_64 sy = 7 * 32
     se sx + 96 menor_que 0 ou sx maior_que 640:
         devolver
@@ -908,8 +1018,11 @@ função desenhar_castelo(ponteiro jan, Jogo j) devolve vazio:
     janela_retângulo(jan, sx + 32, sy + 20, 12, 8, 0xB85020)
     janela_retângulo(jan, sx + 52, sy + 20, 12, 8, 0xB85020)
     janela_retângulo(jan, sx + 72, sy + 20, 12, 8, 0xB85020)
-    janela_retângulo(jan, sx + 32, sy + 8, 8, 12, 0x201818)
-    janela_retângulo(jan, sx + 56, sy + 8, 8, 12, 0x201818)
+    inteiro_64 cor_jan = 0x201818
+    se j.tema igual 5:
+        cor_jan = 0xFFD040
+    janela_retângulo(jan, sx + 32, sy + 8, 8, 12, cor_jan)
+    janela_retângulo(jan, sx + 56, sy + 8, 8, 12, cor_jan)
     janela_retângulo(jan, sx + 36, sy + 56, 24, 40, 0x181010)
     janela_retângulo(jan, sx + 40, sy + 52, 16, 4, 0x181010)
 
@@ -919,13 +1032,14 @@ função desenhar_cogumelo(ponteiro jan, Jogo j) devolve vazio:
     inteiro_64 sx = (j.cogumelo.x - j.camara_x) * 2
     inteiro_64 sy = j.cogumelo.y * 2
     janela_retângulo(jan, sx + 2, sy - 2, 20, 18, 0x581010)
-    janela_retângulo(jan, sx + 2, sy, 20, 16, 0xE02020)
-    janela_retângulo(jan, sx, sy + 4, 24, 10, 0xE02020)
+    janela_retângulo(jan, sx + 2, sy, 20, 16, 0xE82424)
+    janela_retângulo(jan, sx, sy + 4, 24, 10, 0xE82424)
     janela_retângulo(jan, sx + 4, sy + 4, 6, 6, 0xFFFFFF)
     janela_retângulo(jan, sx + 14, sy + 4, 6, 6, 0xFFFFFF)
-    janela_retângulo(jan, sx + 6, sy + 16, 12, 12, 0xFCE0B0)
-    janela_retângulo(jan, sx + 8, sy + 18, 2, 4, 0x000000)
-    janela_retângulo(jan, sx + 14, sy + 18, 2, 4, 0x000000)
+    janela_retângulo(jan, sx + 10, sy + 1, 4, 3, 0xFF9090)
+    janela_retângulo(jan, sx + 6, sy + 16, 12, 12, 0xFAD8A4)
+    janela_retângulo(jan, sx + 8, sy + 18, 2, 4, 0x101010)
+    janela_retângulo(jan, sx + 14, sy + 18, 2, 4, 0x101010)
 
 função desenhar_inimigos(ponteiro jan, Jogo j) devolve vazio:
     inteiro_64 passo = (j.quadro / 5) resto 2
@@ -936,20 +1050,48 @@ função desenhar_inimigos(ponteiro jan, Jogo j) devolve vazio:
         inteiro_64 sy = ini.y * 2
         se sx + 28 menor_que 0 ou sx maior_que 640:
             continuar
-        janela_retângulo(jan, sx + 4, sy, 16, 4, 0x984818)
-        janela_retângulo(jan, sx, sy + 4, 24, 14, 0x984818)
-        janela_retângulo(jan, sx + 4, sy + 18, 16, 6, 0xF0C898)
-        janela_retângulo(jan, sx + 4, sy + 4, 6, 2, 0x201008)
-        janela_retângulo(jan, sx + 14, sy + 4, 6, 2, 0x201008)
-        janela_retângulo(jan, sx + 4, sy + 6, 4, 6, 0xFFFFFF)
-        janela_retângulo(jan, sx + 16, sy + 6, 4, 6, 0xFFFFFF)
-        janela_retângulo(jan, sx + 6, sy + 8, 2, 4, 0x000000)
-        janela_retângulo(jan, sx + 16, sy + 8, 2, 4, 0x000000)
         inteiro_64 dp = 2
         se passo igual 1:
             dp = -2
-        janela_retângulo(jan, sx + 2 + dp, sy + 22, 8, 6, 0x281408)
-        janela_retângulo(jan, sx + 14 - dp, sy + 22, 8, 6, 0x281408)
+
+        se ini.tipo igual 1:
+            ; Tartaruga (Koopa) HD: carapaça verde com placas amarelas, cabeça e botas.
+            janela_retângulo(jan, sx + 2, sy + 4, 20, 18, 0x0A4212)
+            janela_retângulo(jan, sx + 4, sy + 6, 16, 14, 0x1CA82C)
+            janela_retângulo(jan, sx + 6, sy + 7, 12, 4, 0x62EC68)
+            janela_retângulo(jan, sx + 6, sy + 12, 5, 4, 0xF5D048)
+            janela_retângulo(jan, sx + 13, sy + 12, 5, 4, 0xF5D048)
+            janela_retângulo(jan, sx + 4, sy + 18, 16, 4, 0xF6DFA8)
+            se ini.vx maior_ou_igual 0:
+                janela_retângulo(jan, sx + 16, sy - 2, 9, 10, 0x24A838)
+                janela_retângulo(jan, sx + 18, sy, 6, 7, 0xF6DFA8)
+                janela_retângulo(jan, sx + 20, sy + 1, 3, 3, 0xFFFFFF)
+                janela_retângulo(jan, sx + 21, sy + 2, 2, 2, 0x101010)
+            se_não:
+                janela_retângulo(jan, sx - 1, sy - 2, 9, 10, 0x24A838)
+                janela_retângulo(jan, sx, sy, 6, 7, 0xF6DFA8)
+                janela_retângulo(jan, sx + 1, sy + 1, 3, 3, 0xFFFFFF)
+                janela_retângulo(jan, sx + 1, sy + 2, 2, 2, 0x101010)
+            janela_retângulo(jan, sx + 3 + dp, sy + 22, 7, 6, 0xD89018)
+            janela_retângulo(jan, sx + 14 - dp, sy + 22, 7, 6, 0xD89018)
+        se_não:
+            ; Patrulheiro (Goomba) HD: chapéu sombreado, sobrancelhas em V, olhos, presas e botas.
+            janela_retângulo(jan, sx + 3, sy - 1, 18, 4, 0x4E1E08)
+            janela_retângulo(jan, sx + 1, sy + 2, 22, 15, 0x5C240A)
+            janela_retângulo(jan, sx + 4, sy + 1, 16, 3, 0xAE5822)
+            janela_retângulo(jan, sx + 2, sy + 4, 20, 11, 0x9C4C1C)
+            janela_retângulo(jan, sx + 6, sy + 3, 8, 2, 0xCE7840)
+            janela_retângulo(jan, sx + 4, sy + 15, 16, 8, 0xF6D2A2)
+            janela_retângulo(jan, sx + 3, sy + 4, 7, 2, 0x220E04)
+            janela_retângulo(jan, sx + 14, sy + 4, 7, 2, 0x220E04)
+            janela_retângulo(jan, sx + 5, sy + 6, 5, 6, 0xFFFFFF)
+            janela_retângulo(jan, sx + 14, sy + 6, 5, 6, 0xFFFFFF)
+            janela_retângulo(jan, sx + 7, sy + 8, 2, 4, 0x101010)
+            janela_retângulo(jan, sx + 15, sy + 8, 2, 4, 0x101010)
+            janela_retângulo(jan, sx + 7, sy + 17, 2, 2, 0xFFFFFF)
+            janela_retângulo(jan, sx + 15, sy + 17, 2, 2, 0xFFFFFF)
+            janela_retângulo(jan, sx + 2 + dp, sy + 22, 8, 6, 0x2C160A)
+            janela_retângulo(jan, sx + 14 - dp, sy + 22, 8, 6, 0x2C160A)
 
 função desenhar_jogador(ponteiro jan, Jogo j) devolve vazio:
     se j.jogador.invencivel maior_que 0 e ((j.jogador.invencivel / 3) resto 2) igual 1:
@@ -957,46 +1099,7 @@ função desenhar_jogador(ponteiro jan, Jogo j) devolve vazio:
     inteiro_64 sx = (j.jogador.x - j.camara_x) * 2
     inteiro_64 sy = j.jogador.y * 2
     inteiro_64 h = altura_jogador(j.jogador) * 2
-
-    ; Boné com emblema branco frontal.
-    janela_retângulo(jan, sx + 4, sy, 16, 4, 0xE02020)
-    janela_retângulo(jan, sx + 2, sy + 4, 20, 4, 0xE02020)
-    janela_retângulo(jan, sx + 9, sy + 1, 6, 4, 0xFFFFFF)
-    se j.jogador.dir maior_ou_igual 0:
-        janela_retângulo(jan, sx + 10, sy + 4, 16, 4, 0xE02020)
-    se_não:
-        janela_retângulo(jan, sx - 2, sy + 4, 16, 4, 0xE02020)
-
-    ; Rosto, olho, nariz e bigode.
-    janela_retângulo(jan, sx + 4, sy + 8, 16, 8, 0xF8C898)
-    se j.jogador.dir maior_ou_igual 0:
-        janela_retângulo(jan, sx + 2, sy + 8, 4, 6, 0x582808)
-        janela_retângulo(jan, sx + 14, sy + 8, 4, 4, 0x000000)
-        janela_retângulo(jan, sx + 20, sy + 10, 4, 4, 0xF8C898)
-        janela_retângulo(jan, sx + 12, sy + 14, 10, 2, 0x482008)
-    se_não:
-        janela_retângulo(jan, sx + 18, sy + 8, 4, 6, 0x582808)
-        janela_retângulo(jan, sx + 6, sy + 8, 4, 4, 0x000000)
-        janela_retângulo(jan, sx, sy + 10, 4, 4, 0xF8C898)
-        janela_retângulo(jan, sx + 2, sy + 14, 10, 2, 0x482008)
-
-    ; Camisola, jardineiras azuis e botões dourados.
-    inteiro_64 corpo_h = h - 22
-    janela_retângulo(jan, sx + 2, sy + 16, 20, corpo_h, 0xE02020)
-    se não j.jogador.no_chao:
-        se j.jogador.dir maior_ou_igual 0:
-            janela_retângulo(jan, sx + 20, sy + 12, 4, 8, 0xF8C898)
-        se_não:
-            janela_retângulo(jan, sx, sy + 12, 4, 8, 0xF8C898)
-    janela_retângulo(jan, sx + 4, sy + 20, 16, corpo_h - 4, 0x1858D8)
-    janela_retângulo(jan, sx + 6, sy + 20, 4, 4, 0xFFD700)
-    janela_retângulo(jan, sx + 14, sy + 20, 4, 4, 0xFFD700)
-
-    inteiro_64 passo = 0
-    se j.jogador.vx diferente 0 e ((j.quadro / 3) resto 2) igual 0:
-        passo = 2
-    janela_retângulo(jan, sx + 2 - passo, sy + h - 6, 8, 6, 0x582808)
-    janela_retângulo(jan, sx + 14 + passo, sy + h - 6, 8, 6, 0x582808)
+    desenhar_mario_sprite(jan, sx, sy, h, j.jogador.dir, j.jogador.no_chao, j.jogador.vx, j.quadro)
 
 função desenhar_efeitos(ponteiro jan, Jogo j) devolve vazio:
     se j.efeito_moeda.ativo:
@@ -1008,9 +1111,8 @@ função desenhar_efeitos(ponteiro jan, Jogo j) devolve vazio:
     para_cada Particula p em j.particulas:
         se p.ativa:
             inteiro_64 px = (p.x - j.camara_x) * 2
-            inteiro_64 py = p.y * 2
-            janela_retângulo(jan, px, py, 8, 8, p.cor)
-            janela_retângulo(jan, px, py, 4, 4, 0xFFFFFF)
+            janela_retângulo(jan, px, p.y * 2, 8, 8, p.cor)
+            janela_retângulo(jan, px, p.y * 2, 4, 4, 0xFFFFFF)
 
 função desenhar_hud(ponteiro jan, Jogo j) devolve vazio:
     janela_retângulo(jan, 0, 0, 640, 28, 0x141424)
@@ -1027,11 +1129,8 @@ função desenhar_hud(ponteiro jan, Jogo j) devolve vazio:
         janela_retângulo(jan, cx + 6, 18, 2, 2, 0xE02020)
         v = v + 1
 
-    se j.jogador.grande:
-        janela_retângulo(jan, 88, 8, 12, 8, 0xE02020)
-        janela_retângulo(jan, 90, 16, 8, 4, 0xFCE0B0)
-    se_não:
-        janela_retângulo(jan, 90, 10, 8, 8, 0x505068)
+    ; Indicador do Nível atual (N1..N5+).
+    desenhar_digito(jan, 88, 9, j.nivel_atual, 0x80E0FF)
 
     janela_retângulo(jan, 120, 8, 8, 12, 0xFFD700)
     janela_retângulo(jan, 122, 10, 4, 8, 0xFFF8DC)
@@ -1039,7 +1138,7 @@ função desenhar_hud(ponteiro jan, Jogo j) devolve vazio:
     desenhar_numero(jan, 180, 8, j.jogador.pontos, 5, 0xFFFFFF)
 
     janela_retângulo(jan, 260, 10, 280, 8, 0x2C2C44)
-    inteiro_64 prog = (j.jogador.x * 280) / (92 * 16)
+    inteiro_64 prog = (j.jogador.x * 280) / (j.meta_x * 16)
     se prog maior_que 280:
         prog = 280
     janela_retângulo(jan, 260, 10, prog, 8, 0x00D840)
@@ -1062,6 +1161,90 @@ função desenhar_hud(ponteiro jan, Jogo j) devolve vazio:
         janela_retângulo(jan, 186, 150, 268, 52, 0x241010)
         desenhar_numero(jan, 296, 170, j.jogador.pontos, 5, 0xFFFFFF)
 
+função desenhar_mapa_mundo(ponteiro jan, Jogo j) devolve vazio:
+    ; Fundo cénico do Mapa do Mundo (céu, ilha verde, oceano e caminho dourado).
+    janela_limpar(jan, 0x2558C4)
+    janela_retângulo(jan, 0, 70, 640, 80, 0x4580EC)
+    janela_retângulo(jan, 0, 150, 640, 110, 0x1F8A4C)
+    janela_retângulo(jan, 0, 150, 640, 8, 0x52D678)
+    janela_retângulo(jan, 0, 260, 640, 124, 0x12448C)
+    janela_retângulo(jan, 0, 260, 640, 6, 0x3894E8)
+
+    ; Nuvens decorativas no topo.
+    janela_retângulo(jan, 60, 48, 86, 18, 0xFFFFFF)
+    janela_retângulo(jan, 78, 38, 50, 14, 0xFFFFFF)
+    janela_retângulo(jan, 470, 56, 94, 18, 0xFFFFFF)
+    janela_retângulo(jan, 492, 44, 52, 16, 0xFFFFFF)
+
+    ; Barra superior do Mapa.
+    janela_retângulo(jan, 0, 0, 640, 32, 0x101424)
+    janela_retângulo(jan, 0, 30, 640, 2, 0x384468)
+    desenhar_digito(jan, 18, 11, j.nivel_desbloqueado, 0xFFD700)
+    janela_retângulo(jan, 30, 15, 6, 2, 0x90A0C0)
+    desenhar_digito(jan, 42, 11, j.total_niveis_disp, 0x80E0FF)
+    desenhar_numero(jan, 280, 11, j.jogador.pontos, 5, 0xFFFFFF)
+    inteiro_64 cor_mus = 0x505068
+    se j.musica_ativa:
+        cor_mus = 0x40E080
+    janela_retângulo(jan, 598, 10, 4, 12, cor_mus)
+    janela_retângulo(jan, 594, 18, 6, 4, cor_mus)
+    janela_retângulo(jan, 598, 10, 10, 4, cor_mus)
+
+    ; Calcula posições horizontais dinâmicas para 1..total_niveis_disp.
+    inteiro_64 n_tot = j.total_niveis_disp
+    inteiro_64 passo_x = 480 / (n_tot + 1)
+    inteiro_64 i = 1
+    enquanto i menor_que n_tot:
+        inteiro_64 x1 = 80 + i * passo_x
+        inteiro_64 x2 = 80 + (i + 1) * passo_x
+        inteiro_64 y1 = 196 + ((i resto 2) * 26)
+        inteiro_64 y2 = 196 + (((i + 1) resto 2) * 26)
+        inteiro_64 cor_cam = 0x485870
+        se i menor_que j.nivel_desbloqueado:
+            cor_cam = 0xF5C242
+        janela_retângulo(jan, x1, y1 - 3, x2 - x1, 6, cor_cam)
+        janela_retângulo(jan, x2 - 3, y1, 6, y2 - y1, cor_cam)
+        i = i + 1
+
+    ; Desenha os nós de cada nível (Concluído / Desbloqueado / Bloqueado).
+    i = 1
+    enquanto i menor_ou_igual n_tot:
+        inteiro_64 nx = 80 + i * passo_x
+        inteiro_64 ny = 196 + ((i resto 2) * 26)
+        booleano desbloq = i menor_ou_igual j.nivel_desbloqueado
+        booleano concl = i menor_que j.nivel_desbloqueado
+        booleano sel = i igual j.nivel_selecionado
+
+        se sel e ((j.quadro / 6) resto 2) igual 0:
+            janela_retângulo(jan, nx - 26, ny - 26, 52, 52, 0xFFF2A0)
+
+        janela_retângulo(jan, nx - 22, ny - 22, 44, 44, 0x101828)
+        inteiro_64 cor_no = 0x4A5568
+        se concl:
+            cor_no = 0x22C55E
+        se_não_se desbloq:
+            cor_no = 0xE5B94E
+        janela_retângulo(jan, nx - 18, ny - 18, 36, 36, cor_no)
+        desenhar_numero(jan, nx - 8, ny - 5, i, 2, 0xFFFFFF)
+
+        ; Cadeado para níveis bloqueados ou estrela para concluídos.
+        se não desbloq:
+            janela_retângulo(jan, nx - 5, ny + 10, 10, 8, 0xCBD5E1)
+            janela_retângulo(jan, nx - 3, ny + 6, 6, 4, 0x94A3B8)
+        se_não_se concl:
+            janela_retângulo(jan, nx - 3, ny - 15, 6, 6, 0xFFD700)
+
+        se sel:
+            desenhar_mario_sprite(jan, nx - 12, ny - 54, 28, 1, verdadeiro, 0, j.quadro)
+
+        i = i + 1
+
+    ; Cartão inferior de instrução rápida.
+    janela_retângulo(jan, 140, 316, 360, 44, 0x0D1526)
+    janela_retângulo(jan, 142, 318, 356, 40, 0x18243C)
+    desenhar_numero(jan, 310, 333, j.nivel_selecionado, 2, 0xFFD700)
+    janela_apresentar(jan)
+
 função desenhar_tudo(ponteiro jan, Jogo j) devolve vazio:
     inteiro_64 alvo_cam = j.jogador.x - 106
     inteiro_64 max_cam = j.largura * 16 - 320
@@ -1074,7 +1257,6 @@ função desenhar_tudo(ponteiro jan, Jogo j) devolve vazio:
     desenhar_fundo(jan, j)
     desenhar_castelo(jan, j)
 
-    ; Desenha apenas as colunas visíveis na câmara (frustum culling horizontal).
     inteiro_64 bx_ini = j.camara_x / 16 - 1
     se bx_ini menor_que 0:
         bx_ini = 0
@@ -1107,36 +1289,78 @@ função principal devolve inteiro_64:
     Jogo jogo = criar_jogo()
 
     enquanto janela_ativa(jan):
-        se tecla_premida(27):
-            quebrar
+        booleano tecla_esc = tecla_premida(27)
+        booleano esc_nova = tecla_esc e não jogo.esc_anterior
+        jogo.esc_anterior = tecla_esc
 
-        se tecla_premida(82):
-            jogo = criar_jogo()
+        se esc_nova:
+            se jogo.ecra igual 1:
+                jogo.ecra = 0
+            se_não:
+                quebrar
 
         booleano tecla_m = tecla_premida(77)
         se tecla_m e não jogo.tecla_m_anterior:
             jogo.musica_ativa = não jogo.musica_ativa
         jogo.tecla_m_anterior = tecla_m
 
-        se não jogo.jogador.vitoria e não jogo.jogador.fim_jogo:
-            booleano esq = tecla_premida(37) ou tecla_premida(65)
-            booleano dir = tecla_premida(39) ou tecla_premida(68)
-            booleano saltar = tecla_premida(38) ou tecla_premida(87) ou tecla_premida(32)
-            booleano correr = tecla_premida(16)
-            atualizar_jogador(jogo, esq, dir, saltar, correr)
-            se não jogo.jogador.vitoria e não jogo.jogador.fim_jogo:
-                atualizar_cogumelo(jogo)
-                atualizar_inimigos(jogo)
-            se (jogo.quadro resto 30) igual 29 e jogo.tempo_restante maior_que 0:
-                jogo.tempo_restante = jogo.tempo_restante - 1
-                se jogo.tempo_restante igual 0:
-                    jogo.jogador.vidas = 1
-                    aplicar_dano(jogo, verdadeiro)
+        booleano esq = tecla_premida(37) ou tecla_premida(65)
+        booleano dir = tecla_premida(39) ou tecla_premida(68)
+        booleano saltar = tecla_premida(38) ou tecla_premida(87) ou tecla_premida(32)
+        booleano confirmar = saltar ou tecla_premida(13)
 
-        atualizar_efeitos(jogo)
-        atualizar_audio(jogo)
-        jogo.quadro = jogo.quadro + 1
-        desenhar_tudo(jan, jogo)
+        se jogo.ecra igual 0:
+            ; --- Ecrã do Mapa do Mundo ---
+            booleano esq_novo = esq e não jogo.esq_anterior
+            booleano dir_novo = dir e não jogo.dir_anterior
+            booleano conf_novo = confirmar e não jogo.confirmar_anterior
+            jogo.esq_anterior = esq
+            jogo.dir_anterior = dir
+            jogo.confirmar_anterior = confirmar
+
+            se esq_novo e jogo.nivel_selecionado maior_que 1:
+                jogo.nivel_selecionado = jogo.nivel_selecionado - 1
+                tocar_efeito(jogo, 587, 0, 0)
+            se dir_novo e jogo.nivel_selecionado menor_que jogo.nivel_desbloqueado:
+                jogo.nivel_selecionado = jogo.nivel_selecionado + 1
+                tocar_efeito(jogo, 659, 0, 0)
+            se conf_novo:
+                iniciar_nivel(jogo, jogo.nivel_selecionado)
+                jogo.jogador.salto_anterior = verdadeiro
+
+            atualizar_audio(jogo)
+            jogo.quadro = jogo.quadro + 1
+            desenhar_mapa_mundo(jan, jogo)
+        se_não:
+            ; --- Ecrã de Jogo (Nível Ativo) ---
+            jogo.esq_anterior = esq
+            jogo.dir_anterior = dir
+            jogo.confirmar_anterior = confirmar
+
+            se tecla_premida(82):
+                iniciar_nivel(jogo, jogo.nivel_atual)
+
+            se jogo.jogador.vitoria ou jogo.jogador.fim_jogo:
+                jogo.tempo_vitoria = jogo.tempo_vitoria + 1
+                se jogo.tempo_vitoria maior_que 75 ou (confirmar e jogo.tempo_vitoria maior_que 20):
+                    jogo.ecra = 0
+            se_não:
+                booleano correr = tecla_premida(16)
+                atualizar_jogador(jogo, esq, dir, saltar, correr)
+                se não jogo.jogador.vitoria e não jogo.jogador.fim_jogo:
+                    atualizar_cogumelo(jogo)
+                    atualizar_inimigos(jogo)
+                se (jogo.quadro resto 30) igual 29 e jogo.tempo_restante maior_que 0:
+                    jogo.tempo_restante = jogo.tempo_restante - 1
+                    se jogo.tempo_restante igual 0:
+                        jogo.jogador.vidas = 1
+                        aplicar_dano(jogo, verdadeiro)
+
+            atualizar_efeitos(jogo)
+            atualizar_audio(jogo)
+            jogo.quadro = jogo.quadro + 1
+            desenhar_tudo(jan, jogo)
+
         esperar_milissegundos(33)
 
     devolver 0
