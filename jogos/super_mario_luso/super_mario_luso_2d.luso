@@ -1,22 +1,15 @@
 ; ============================================================================
-; Super Mário Luso — Motor de Física 2D Nativo em LusoCódigo (Nível 3)
+; Super Mário Luso 2D — Jogo Gráfico Nativo e Autónomo em LusoCódigo (Nível 3)
 ; ============================================================================
-; Toda a lógica, física sub-píxel, colisões AABB, inimigos, cogumelo mágico e
-; estado do jogo correm neste programa compilado nativamente em LusoCódigo.
+; 100% LusoCódigo puro, sem Python e sem bibliotecas externas.
+; Compila diretamente para um único executável Windows (.exe) com janela 2D,
+; desenho por píxeis (320x192 a escala 3x = 960x576) e teclado em tempo real.
 ;
-; Escala do mundo: 1 bloco = 16 unidades (mapa 60x12 = 960x192 unidades).
-;
-; Códigos de bloco:
-;   0 = Ar
-;   1 = Chão sólido
-;   2 = Tijolo (partível por baixo em estado Super Mário)
-;   3 = Bloco ? com moeda (+100)
-;   4 = Bloco usado
-;   5 = Moeda flutuante (+100)
-;   6 = Cano verde sólido
-;   7 = Mastro / bandeira de meta (vitória)
-;   8 = Bloco de escada/pedra sólido
-;   9 = Bloco ? com cogumelo mágico
+; Controlos:
+;   Setas Esquerda/Direita ou A/D : Mover
+;   Seta Cima, W ou Espaço        : Saltar
+;   R                             : Reiniciar nível
+;   Esc                           : Sair
 ; ============================================================================
 
 estrutura Jogador:
@@ -55,40 +48,32 @@ estrutura Jogo:
     Jogador jogador
     Cogumelo cogumelo
     lista[Inimigo] inimigos
-    texto mensagem
+    inteiro_64 quadro
+    inteiro_64 camara_x
 
-; Calcula o índice linear na grelha do mapa para a célula (bx, by).
 função indice_mapa(inteiro_64 largura, inteiro_64 bx, inteiro_64 by) devolve inteiro_64:
     devolver by * largura + bx
 
-; Obtém o código do bloco na célula (bx, by).
 função obter_bloco(Jogo j, inteiro_64 bx, inteiro_64 by) devolve inteiro_64:
     se bx menor_que 0 ou bx maior_ou_igual j.largura:
         devolver 1
-    se by menor_que 0:
-        devolver 0
-    se by maior_ou_igual j.altura:
+    se by menor_que 0 ou by maior_ou_igual j.altura:
         devolver 0
     devolver j.mapa[indice_mapa(j.largura, bx, by)]
 
-; Indica se um código de bloco é fisicamente sólido.
 função bloco_solido(inteiro_64 codigo) devolve booleano:
     devolver codigo igual 1 ou codigo igual 2 ou codigo igual 3 ou codigo igual 4 ou codigo igual 6 ou codigo igual 8 ou codigo igual 9
 
-; Altera um bloco do mapa e emite o evento B:<bx>:<by>:<codigo>.
 função alterar_bloco(Jogo j, inteiro_64 bx, inteiro_64 by, inteiro_64 novo_codigo) devolve vazio:
     se bx maior_ou_igual 0 e bx menor_que j.largura e by maior_ou_igual 0 e by menor_que j.altura:
         j.mapa[indice_mapa(j.largura, bx, by)] = novo_codigo
-        escrever_linha("B:" + inteiro_para_texto(bx) + ":" + inteiro_para_texto(by) + ":" + inteiro_para_texto(novo_codigo))
 
-; Preenche um segmento horizontal do mapa com um código de bloco.
 função preencher_faixa(lista[inteiro_64] mapa, inteiro_64 largura, inteiro_64 by, inteiro_64 x_ini, inteiro_64 x_fim, inteiro_64 codigo) devolve vazio:
     inteiro_64 bx = x_ini
     enquanto bx menor_ou_igual x_fim:
         mapa[indice_mapa(largura, bx, by)] = codigo
         bx = bx + 1
 
-; Constrói o mapa completo 60x12 inspirado no Mundo 1-1.
 função construir_mapa(inteiro_64 largura, inteiro_64 altura) devolve lista[inteiro_64]:
     lista[inteiro_64] mapa = []
     inteiro_64 total = largura * altura
@@ -105,10 +90,10 @@ função construir_mapa(inteiro_64 largura, inteiro_64 altura) devolve lista[int
     preencher_faixa(mapa, largura, 10, 42, 59, 1)
     preencher_faixa(mapa, largura, 11, 42, 59, 1)
 
-    ; Bloco ? isolado inicial.
+    ; Bloco ? inicial.
     mapa[indice_mapa(largura, 6, 7)] = 3
 
-    ; Primeira fila de tijolos e blocos surpresa (cogumelo em x=11).
+    ; Plataforma de tijolos e blocos surpresa (cogumelo em x=11).
     mapa[indice_mapa(largura, 9, 7)] = 2
     mapa[indice_mapa(largura, 10, 7)] = 3
     mapa[indice_mapa(largura, 11, 7)] = 9
@@ -116,7 +101,7 @@ função construir_mapa(inteiro_64 largura, inteiro_64 altura) devolve lista[int
     mapa[indice_mapa(largura, 13, 7)] = 3
     mapa[indice_mapa(largura, 11, 4)] = 3
 
-    ; Primeiro cano (altura 2).
+    ; Primeiro cano.
     mapa[indice_mapa(largura, 16, 8)] = 6
     mapa[indice_mapa(largura, 16, 9)] = 6
     mapa[indice_mapa(largura, 17, 8)] = 6
@@ -126,7 +111,7 @@ função construir_mapa(inteiro_64 largura, inteiro_64 altura) devolve lista[int
     mapa[indice_mapa(largura, 23, 7)] = 5
     mapa[indice_mapa(largura, 24, 7)] = 5
 
-    ; Segundo cano (altura 3) e plataforma elevada.
+    ; Segundo cano e plataforma elevada.
     mapa[indice_mapa(largura, 27, 7)] = 6
     mapa[indice_mapa(largura, 27, 8)] = 6
     mapa[indice_mapa(largura, 27, 9)] = 6
@@ -146,7 +131,7 @@ função construir_mapa(inteiro_64 largura, inteiro_64 altura) devolve lista[int
     mapa[indice_mapa(largura, 40, 6)] = 5
     mapa[indice_mapa(largura, 41, 6)] = 5
 
-    ; Escada de pedra antes da meta.
+    ; Escada de pedra antes da bandeira.
     mapa[indice_mapa(largura, 46, 9)] = 8
     mapa[indice_mapa(largura, 47, 8)] = 8
     mapa[indice_mapa(largura, 47, 9)] = 8
@@ -168,7 +153,6 @@ função construir_mapa(inteiro_64 largura, inteiro_64 altura) devolve lista[int
 
     devolver mapa
 
-; Cria os inimigos iniciais no cenário.
 função criar_inimigos devolve lista[Inimigo]:
     lista[Inimigo] lista_ini = []
     adicionar(lista_ini, Inimigo(verdadeiro, 12 * 16, 9 * 16 + 2, -1, 0))
@@ -178,7 +162,6 @@ função criar_inimigos devolve lista[Inimigo]:
     adicionar(lista_ini, Inimigo(verdadeiro, 44 * 16, 9 * 16 + 2, -1, 0))
     devolver lista_ini
 
-; Inicializa uma nova partida.
 função criar_jogo devolve Jogo:
     inteiro_64 largura = 60
     inteiro_64 altura = 12
@@ -186,27 +169,13 @@ função criar_jogo devolve Jogo:
     Jogador jog = Jogador(32, 9 * 16 + 2, 0, 0, 1, falso, verdadeiro, 0, 3, 0, 0, falso, falso)
     Cogumelo cog = Cogumelo(falso, 0, 0, 0, 0)
     lista[Inimigo] inimigos = criar_inimigos()
-    devolver Jogo(largura, altura, mapa, jog, cog, inimigos, "Chega à bandeira! Usa as setas ou A/D e Espaço/W.")
+    devolver Jogo(largura, altura, mapa, jog, cog, inimigos, 0, 0)
 
-; Emite todo o mapa inicial (linhas R:0..11).
-função emitir_mapa_completo(Jogo j) devolve vazio:
-    inteiro_64 by = 0
-    enquanto by menor_que j.altura:
-        texto linha = ""
-        inteiro_64 bx = 0
-        enquanto bx menor_que j.largura:
-            linha = linha + inteiro_para_texto(obter_bloco(j, bx, by))
-            bx = bx + 1
-        escrever_linha("R:" + inteiro_para_texto(by) + ":" + linha)
-        by = by + 1
-
-; Devolve a altura da caixa de colisão do jogador consoante o estado.
 função altura_jogador(Jogador jog) devolve inteiro_64:
     se jog.grande:
         devolver 22
     devolver 14
 
-; Verifica se uma caixa AABB (x, y, w, h) colide com algum bloco sólido da grelha.
 função caixa_colide_mapa(Jogo j, inteiro_64 x, inteiro_64 y, inteiro_64 w, inteiro_64 h) devolve booleano:
     se x menor_que 0 ou x + w maior_que j.largura * 16:
         devolver verdadeiro
@@ -228,7 +197,6 @@ função caixa_colide_mapa(Jogo j, inteiro_64 x, inteiro_64 y, inteiro_64 w, int
         by = by + 1
     devolver falso
 
-; Verifica recolha de moedas e toque na bandeira dentro da caixa do jogador.
 função verificar_coletaveis_e_meta(Jogo j) devolve vazio:
     inteiro_64 w = 12
     inteiro_64 h = altura_jogador(j.jogador)
@@ -249,23 +217,18 @@ função verificar_coletaveis_e_meta(Jogo j) devolve vazio:
                 alterar_bloco(j, bx, by, 0)
                 j.jogador.moedas = j.jogador.moedas + 1
                 j.jogador.pontos = j.jogador.pontos + 100
-                j.mensagem = "Apanhaste uma moeda! (+100 pontos)"
             se_não_se bloco igual 7 e não j.jogador.vitoria:
                 j.jogador.vitoria = verdadeiro
-                inteiro_64 bonus = j.jogador.vidas * 500 + j.jogador.moedas * 50
-                j.jogador.pontos = j.jogador.pontos + 1000 + bonus
-                j.mensagem = "Vitória! Alcançaste a bandeira!"
+                j.jogador.pontos = j.jogador.pontos + 1000 + j.jogador.vidas * 500 + j.jogador.moedas * 50
             bx = bx + 1
         by = by + 1
 
-; Ativa um bloco atingido por baixo com a cabeça do jogador.
 função ativar_bloco_por_baixo(Jogo j, inteiro_64 bx, inteiro_64 by) devolve vazio:
     inteiro_64 bloco = obter_bloco(j, bx, by)
     se bloco igual 3:
         alterar_bloco(j, bx, by, 4)
         j.jogador.moedas = j.jogador.moedas + 1
         j.jogador.pontos = j.jogador.pontos + 100
-        j.mensagem = "Bloco ? libertou uma moeda! (+100 pontos)"
     se_não_se bloco igual 9:
         alterar_bloco(j, bx, by, 4)
         j.cogumelo.ativo = verdadeiro
@@ -273,24 +236,17 @@ função ativar_bloco_por_baixo(Jogo j, inteiro_64 bx, inteiro_64 by) devolve va
         j.cogumelo.y = (by - 1) * 16 + 2
         j.cogumelo.vx = 2
         j.cogumelo.vy = 0
-        j.mensagem = "Saiu um cogumelo mágico!"
-    se_não_se bloco igual 2:
-        se j.jogador.grande:
-            alterar_bloco(j, bx, by, 0)
-            j.jogador.pontos = j.jogador.pontos + 50
-            j.mensagem = "O Super Mário partiu um tijolo! (+50 pontos)"
-        se_não:
-            j.mensagem = "Tijolo! Precisas do cogumelo para o partir."
+    se_não_se bloco igual 2 e j.jogador.grande:
+        alterar_bloco(j, bx, by, 0)
+        j.jogador.pontos = j.jogador.pontos + 50
 
-; Aplica dano ao jogador; se grande, encolhe; caso contrário perde 1 vida.
-função aplicar_dano(Jogo j, texto motivo, booleano queda_abismo) devolve vazio:
+função aplicar_dano(Jogo j, booleano queda_abismo) devolve vazio:
     se não queda_abismo e j.jogador.invencivel maior_que 0:
         devolver
     se não queda_abismo e j.jogador.grande:
         j.jogador.grande = falso
         j.jogador.y = j.jogador.y + 8
         j.jogador.invencivel = 45
-        j.mensagem = motivo + " Perdeste o estado Super Mário!"
         devolver
     j.jogador.grande = falso
     j.jogador.vidas = j.jogador.vidas - 1
@@ -301,17 +257,13 @@ função aplicar_dano(Jogo j, texto motivo, booleano queda_abismo) devolve vazio
         j.jogador.vy = 0
         j.jogador.no_chao = verdadeiro
         j.jogador.invencivel = 45
-        j.mensagem = motivo + " Perdeste 1 vida!"
     se_não:
         j.jogador.fim_jogo = verdadeiro
-        j.mensagem = motivo + " Fim de jogo!"
 
-; Move o jogador com física sub-píxel e resolução AABB em X e Y.
 função atualizar_jogador(Jogo j, booleano esq, booleano dir, booleano saltar) devolve vazio:
     se j.jogador.invencivel maior_que 0:
         j.jogador.invencivel = j.jogador.invencivel - 1
 
-    ; Aceleração e atrito horizontal.
     se esq e não dir:
         j.jogador.dir = -1
         se j.jogador.vx maior_que -4:
@@ -326,7 +278,6 @@ função atualizar_jogador(Jogo j, booleano esq, booleano dir, booleano saltar) 
         se_não_se j.jogador.vx menor_que 0:
             j.jogador.vx = j.jogador.vx + 1
 
-    ; Salto e gravidade.
     se saltar e j.jogador.no_chao:
         j.jogador.vy = -10
         j.jogador.no_chao = falso
@@ -340,7 +291,6 @@ função atualizar_jogador(Jogo j, booleano esq, booleano dir, booleano saltar) 
     inteiro_64 w = 12
     inteiro_64 h = altura_jogador(j.jogador)
 
-    ; Movimento horizontal passo a passo (1 unidade de cada vez para precisão).
     inteiro_64 passos_x = valor_absoluto(j.jogador.vx)
     inteiro_64 dir_x = 1
     se j.jogador.vx menor_que 0:
@@ -354,7 +304,6 @@ função atualizar_jogador(Jogo j, booleano esq, booleano dir, booleano saltar) 
             quebrar
         ix = ix + 1
 
-    ; Movimento vertical passo a passo.
     j.jogador.no_chao = falso
     inteiro_64 passos_y = valor_absoluto(j.jogador.vy)
     inteiro_64 dir_y = 1
@@ -376,18 +325,15 @@ função atualizar_jogador(Jogo j, booleano esq, booleano dir, booleano saltar) 
             quebrar
         iy = iy + 1
 
-    ; Verifica apoio no chão mesmo quando vy == 0.
     se caixa_colide_mapa(j, j.jogador.x, j.jogador.y + 1, w, h):
         j.jogador.no_chao = verdadeiro
 
-    ; Verifica queda em abismo.
     se j.jogador.y maior_ou_igual j.altura * 16:
-        aplicar_dano(j, "Caíste num abismo!", verdadeiro)
+        aplicar_dano(j, verdadeiro)
         devolver
 
     verificar_coletaveis_e_meta(j)
 
-; Atualiza a física do cogumelo mágico e verifica recolha pelo jogador.
 função atualizar_cogumelo(Jogo j) devolve vazio:
     se não j.cogumelo.ativo:
         devolver
@@ -418,7 +364,6 @@ função atualizar_cogumelo(Jogo j) devolve vazio:
         j.cogumelo.ativo = falso
         devolver
 
-    ; Colisão AABB entre jogador e cogumelo.
     inteiro_64 jh = altura_jogador(j.jogador)
     booleano sobrepoe_x = j.jogador.x menor_que j.cogumelo.x + 12 e j.jogador.x + 12 maior_que j.cogumelo.x
     booleano sobrepoe_y = j.jogador.y menor_que j.cogumelo.y + 14 e j.jogador.y + jh maior_que j.cogumelo.y
@@ -428,12 +373,9 @@ função atualizar_cogumelo(Jogo j) devolve vazio:
             j.jogador.grande = verdadeiro
             j.jogador.y = j.jogador.y - 8
             j.jogador.pontos = j.jogador.pontos + 500
-            j.mensagem = "Apanhaste o cogumelo! Agora és o Super Mário! (+500)"
         se_não:
             j.jogador.pontos = j.jogador.pontos + 300
-            j.mensagem = "Cogumelo extra! (+300 pontos)"
 
-; Atualiza inimigos patrulheiros e trata colisões com o jogador.
 função atualizar_inimigos(Jogo j) devolve vazio:
     inteiro_64 jh = altura_jogador(j.jogador)
     para_cada Inimigo ini em j.inimigos:
@@ -471,88 +413,262 @@ função atualizar_inimigos(Jogo j) devolve vazio:
                 ini.vivo = falso
                 j.jogador.vy = -7
                 j.jogador.pontos = j.jogador.pontos + 200
-                j.mensagem = "Esmagaste um inimigo! (+200 pontos)"
             se_não:
                 ini.vx = 0 - ini.vx
-                aplicar_dano(j, "Foste atingido por um inimigo!", falso)
+                aplicar_dano(j, falso)
 
-; Emite o estado completo do fotograma atual para o renderizador 2D.
-função emitir_estado(Jogo j) devolve vazio:
-    inteiro_64 grande_int = 0
-    se j.jogador.grande:
-        grande_int = 1
-    inteiro_64 vitoria_int = 0
-    se j.jogador.vitoria:
-        vitoria_int = 1
-    inteiro_64 fim_int = 0
-    se j.jogador.fim_jogo:
-        fim_int = 1
-    inteiro_64 cog_int = 0
-    se j.cogumelo.ativo:
-        cog_int = 1
+função desenhar_fundo(ponteiro jan, Jogo j) devolve vazio:
+    janela_limpar(jan, 0x5C94FC)
 
-    texto s = "S:" + inteiro_para_texto(j.jogador.x)
-    s = s + ":" + inteiro_para_texto(j.jogador.y)
-    s = s + ":" + inteiro_para_texto(j.jogador.vx)
-    s = s + ":" + inteiro_para_texto(j.jogador.vy)
-    s = s + ":" + inteiro_para_texto(j.jogador.dir)
-    s = s + ":" + inteiro_para_texto(grande_int)
-    s = s + ":" + inteiro_para_texto(j.jogador.invencivel)
-    s = s + ":" + inteiro_para_texto(j.jogador.vidas)
-    s = s + ":" + inteiro_para_texto(j.jogador.moedas)
-    s = s + ":" + inteiro_para_texto(j.jogador.pontos)
-    s = s + ":" + inteiro_para_texto(vitoria_int)
-    s = s + ":" + inteiro_para_texto(fim_int)
-    s = s + ":" + inteiro_para_texto(cog_int)
-    s = s + ":" + inteiro_para_texto(j.cogumelo.x)
-    s = s + ":" + inteiro_para_texto(j.cogumelo.y)
-    s = s + ":" + j.mensagem
-    escrever_linha(s)
+    ; Colinas com paralaxe suave.
+    inteiro_64 desloc_col = (j.camara_x / 3) resto 160
+    inteiro_64 i = -1
+    enquanto i menor_que 4:
+        inteiro_64 cx = i * 160 - desloc_col
+        janela_retangulo(jan, cx + 10, 124, 68, 36, 0x2E8B57)
+        janela_retangulo(jan, cx + 22, 112, 44, 14, 0x3CB371)
+        i = i + 1
 
-    texto linha_ini = "E:"
-    inteiro_64 idx = 0
+    ; Nuvens com paralaxe.
+    inteiro_64 desloc_nuv = (j.camara_x / 5) resto 140
+    i = -1
+    enquanto i menor_que 4:
+        inteiro_64 nx = i * 140 - desloc_nuv + 12
+        inteiro_64 ny = 22 + (i resto 2) * 14
+        janela_retangulo(jan, nx, ny + 5, 34, 10, 0xFFFFFF)
+        janela_retangulo(jan, nx + 7, ny, 20, 15, 0xFFFFFF)
+        i = i + 1
+
+função desenhar_bloco(ponteiro jan, Jogo j, inteiro_64 bx, inteiro_64 by, inteiro_64 cod) devolve vazio:
+    inteiro_64 sx = bx * 16 - j.camara_x
+    inteiro_64 sy = by * 16
+    se sx + 16 menor_que 0 ou sx maior_que 320:
+        devolver
+
+    se cod igual 1:
+        janela_retangulo(jan, sx, sy, 16, 16, 0xC84C0C)
+        janela_retangulo(jan, sx, sy, 16, 3, 0xE07030)
+        janela_retangulo(jan, sx + 5, sy + 4, 1, 12, 0x682000)
+        janela_retangulo(jan, sx + 11, sy + 4, 1, 12, 0x682000)
+    se_não_se cod igual 2:
+        janela_retangulo(jan, sx, sy, 16, 16, 0xB84010)
+        janela_retangulo(jan, sx, sy + 5, 16, 1, 0x581800)
+        janela_retangulo(jan, sx, sy + 11, 16, 1, 0x581800)
+        janela_retangulo(jan, sx + 8, sy, 1, 5, 0x581800)
+        janela_retangulo(jan, sx + 4, sy + 6, 1, 5, 0x581800)
+        janela_retangulo(jan, sx + 12, sy + 6, 1, 5, 0x581800)
+    se_não_se cod igual 3 ou cod igual 9:
+        inteiro_64 cor_q = 0xF8B800
+        se ((j.quadro / 6) resto 2) igual 1:
+            cor_q = 0xFCE040
+        janela_retangulo(jan, sx, sy, 16, 16, 0x784000)
+        janela_retangulo(jan, sx + 1, sy + 1, 14, 14, cor_q)
+        ; Desenho de ponto de interrogação em píxeis.
+        janela_retangulo(jan, sx + 6, sy + 3, 4, 2, 0x582800)
+        janela_retangulo(jan, sx + 9, sy + 5, 2, 3, 0x582800)
+        janela_retangulo(jan, sx + 7, sy + 7, 2, 3, 0x582800)
+        janela_retangulo(jan, sx + 7, sy + 11, 2, 2, 0x582800)
+    se_não_se cod igual 4:
+        janela_retangulo(jan, sx, sy, 16, 16, 0x483018)
+        janela_retangulo(jan, sx + 1, sy + 1, 14, 14, 0x8C6239)
+    se_não_se cod igual 5:
+        inteiro_64 lw = 8
+        se ((j.quadro / 5) resto 2) igual 1:
+            lw = 4
+        inteiro_64 mx = sx + 8 - lw / 2
+        janela_retangulo(jan, mx, sy + 3, lw, 10, 0xFFD700)
+        janela_retangulo(jan, mx + 1, sy + 5, lw / 2, 6, 0xFFF8DC)
+    se_não_se cod igual 6:
+        janela_retangulo(jan, sx + 1, sy, 14, 16, 0x00A800)
+        janela_retangulo(jan, sx + 3, sy, 3, 16, 0x58E858)
+        se by maior_que 0 e obter_bloco(j, bx, by - 1) diferente 6:
+            janela_retangulo(jan, sx, sy, 16, 6, 0x00C800)
+            janela_retangulo(jan, sx + 2, sy + 1, 3, 4, 0x70F870)
+    se_não_se cod igual 7:
+        janela_retangulo(jan, sx + 7, sy, 2, 16, 0xE8E8E8)
+        se by igual 4:
+            janela_retangulo(jan, sx + 5, sy - 1, 6, 4, 0xFFD700)
+            janela_retangulo(jan, sx + 9, sy + 3, 12, 8, 0x00B800)
+    se_não_se cod igual 8:
+        janela_retangulo(jan, sx, sy, 16, 16, 0x404040)
+        janela_retangulo(jan, sx + 1, sy + 1, 14, 14, 0x9A9A9A)
+        janela_retangulo(jan, sx + 3, sy + 3, 10, 10, 0xB8B8B8)
+
+função desenhar_castelo(ponteiro jan, Jogo j) devolve vazio:
+    inteiro_64 sx = 56 * 16 - j.camara_x
+    inteiro_64 sy = 7 * 16
+    se sx + 48 menor_que 0 ou sx maior_que 320:
+        devolver
+    janela_retangulo(jan, sx + 4, sy + 14, 40, 34, 0xB85020)
+    janela_retangulo(jan, sx + 12, sy, 24, 14, 0xB85020)
+    janela_retangulo(jan, sx + 6, sy + 10, 6, 4, 0xB85020)
+    janela_retangulo(jan, sx + 16, sy + 10, 6, 4, 0xB85020)
+    janela_retangulo(jan, sx + 26, sy + 10, 6, 4, 0xB85020)
+    janela_retangulo(jan, sx + 36, sy + 10, 6, 4, 0xB85020)
+    janela_retangulo(jan, sx + 18, sy + 28, 12, 20, 0x201818)
+
+função desenhar_cogumelo(ponteiro jan, Jogo j) devolve vazio:
+    se não j.cogumelo.ativo:
+        devolver
+    inteiro_64 sx = j.cogumelo.x - j.camara_x
+    inteiro_64 sy = j.cogumelo.y
+    janela_retangulo(jan, sx, sy, 12, 8, 0xE02020)
+    janela_retangulo(jan, sx + 2, sy + 2, 3, 3, 0xFFFFFF)
+    janela_retangulo(jan, sx + 7, sy + 2, 3, 3, 0xFFFFFF)
+    janela_retangulo(jan, sx + 3, sy + 8, 6, 6, 0xFCE0B0)
+
+função desenhar_inimigos(ponteiro jan, Jogo j) devolve vazio:
+    inteiro_64 passo = (j.quadro / 5) resto 2
     para_cada Inimigo ini em j.inimigos:
-        se idx maior_que 0:
-            linha_ini = linha_ini + ";"
-        inteiro_64 vivo_int = 0
-        se ini.vivo:
-            vivo_int = 1
-        linha_ini = linha_ini + inteiro_para_texto(vivo_int) + "," + inteiro_para_texto(ini.x) + "," + inteiro_para_texto(ini.y) + "," + inteiro_para_texto(ini.vx)
-        idx = idx + 1
-    escrever_linha(linha_ini)
-    escrever_linha("END")
-
-; Ciclo principal do motor 2D.
-função principal devolve inteiro_64:
-    Jogo jogo = criar_jogo()
-    emitir_mapa_completo(jogo)
-    emitir_estado(jogo)
-
-    enquanto verdadeiro:
-        texto entrada = ler_linha()
-        se comprimento_octetos(entrada) menor_que 4:
-            quebrar
-
-        caractere c0 = caractere_em(entrada, 0)
-        se c0 igual '9':
-            quebrar
-
-        caractere c_reset = caractere_em(entrada, 3)
-        se c_reset igual '1':
-            jogo = criar_jogo()
-            emitir_mapa_completo(jogo)
-            emitir_estado(jogo)
+        se não ini.vivo:
             continuar
+        inteiro_64 sx = ini.x - j.camara_x
+        inteiro_64 sy = ini.y
+        se sx + 14 menor_que 0 ou sx maior_que 320:
+            continuar
+        janela_retangulo(jan, sx, sy, 12, 9, 0x984818)
+        janela_retangulo(jan, sx + 2, sy + 9, 8, 3, 0xF0C898)
+        janela_retangulo(jan, sx + 2, sy + 3, 2, 3, 0xFFFFFF)
+        janela_retangulo(jan, sx + 8, sy + 3, 2, 3, 0xFFFFFF)
+        janela_retangulo(jan, sx + 3, sy + 4, 1, 2, 0x000000)
+        janela_retangulo(jan, sx + 8, sy + 4, 1, 2, 0x000000)
+        inteiro_64 dp = 1
+        se passo igual 1:
+            dp = -1
+        janela_retangulo(jan, sx + 1 + dp, sy + 11, 4, 3, 0x281408)
+        janela_retangulo(jan, sx + 7 - dp, sy + 11, 4, 3, 0x281408)
+
+função desenhar_jogador(ponteiro jan, Jogo j) devolve vazio:
+    se j.jogador.invencivel maior_que 0 e ((j.jogador.invencivel / 3) resto 2) igual 1:
+        devolver
+    inteiro_64 sx = j.jogador.x - j.camara_x
+    inteiro_64 sy = j.jogador.y
+    inteiro_64 h = altura_jogador(j.jogador)
+
+    ; Boné vermelho e pala.
+    janela_retangulo(jan, sx + 1, sy, 10, 4, 0xE02020)
+    se j.jogador.dir maior_ou_igual 0:
+        janela_retangulo(jan, sx + 4, sy + 2, 9, 2, 0xE02020)
+    se_não:
+        janela_retangulo(jan, sx - 1, sy + 2, 9, 2, 0xE02020)
+
+    ; Rosto, olho e bigode.
+    janela_retangulo(jan, sx + 2, sy + 4, 8, 4, 0xF8C898)
+    se j.jogador.dir maior_ou_igual 0:
+        janela_retangulo(jan, sx + 7, sy + 5, 2, 2, 0x000000)
+        janela_retangulo(jan, sx + 5, sy + 7, 5, 1, 0x482008)
+    se_não:
+        janela_retangulo(jan, sx + 3, sy + 5, 2, 2, 0x000000)
+        janela_retangulo(jan, sx + 2, sy + 7, 5, 1, 0x482008)
+
+    ; Camisola vermelha e jardineiras azuis.
+    inteiro_64 corpo_h = h - 11
+    janela_retangulo(jan, sx + 1, sy + 8, 10, corpo_h, 0xE02020)
+    janela_retangulo(jan, sx + 2, sy + 10, 8, corpo_h - 2, 0x1858D8)
+    janela_retangulo(jan, sx + 3, sy + 10, 2, 2, 0xFFD700)
+    janela_retangulo(jan, sx + 7, sy + 10, 2, 2, 0xFFD700)
+
+    ; Botas com animação de corrida.
+    inteiro_64 passo = 0
+    se j.jogador.vx diferente 0 e ((j.quadro / 3) resto 2) igual 0:
+        passo = 1
+    janela_retangulo(jan, sx + 1 - passo, sy + h - 3, 4, 3, 0x582808)
+    janela_retangulo(jan, sx + 7 + passo, sy + h - 3, 4, 3, 0x582808)
+
+função desenhar_hud(ponteiro jan, Jogo j) devolve vazio:
+    janela_retangulo(jan, 0, 0, 320, 12, 0x181828)
+
+    ; Vidas (corações vermelhos no canto superior esquerdo).
+    inteiro_64 v = 0
+    enquanto v menor_que j.jogador.vidas:
+        janela_retangulo(jan, 6 + v * 10, 3, 7, 6, 0xE02020)
+        v = v + 1
+
+    ; Indicador de estado Super Mário (quadrado dourado).
+    se j.jogador.grande:
+        janela_retangulo(jan, 46, 3, 6, 6, 0xFFD700)
+    se_não:
+        janela_retangulo(jan, 46, 4, 4, 4, 0x808090)
+
+    ; Moedas apanhadas (ícones dourados).
+    inteiro_64 m = j.jogador.moedas
+    se m maior_que 10:
+        m = 10
+    inteiro_64 im = 0
+    enquanto im menor_que m:
+        janela_retangulo(jan, 64 + im * 7, 3, 4, 6, 0xFFD700)
+        im = im + 1
+
+    ; Barra de progresso até à bandeira (coluna 54).
+    janela_retangulo(jan, 180, 4, 130, 4, 0x303048)
+    inteiro_64 prog = (j.jogador.x * 130) / (54 * 16)
+    se prog maior_que 130:
+        prog = 130
+    janela_retangulo(jan, 180, 4, prog, 4, 0x00D840)
+
+    ; Faixa de vitória ou fim de jogo no centro.
+    se j.jogador.vitoria:
+        janela_retangulo(jan, 80, 74, 160, 28, 0x00A800)
+        janela_retangulo(jan, 84, 78, 152, 20, 0x142414)
+        janela_retangulo(jan, 150, 82, 20, 12, 0xFFD700)
+    se_não_se j.jogador.fim_jogo:
+        janela_retangulo(jan, 80, 74, 160, 28, 0xE02020)
+        janela_retangulo(jan, 84, 78, 152, 20, 0x241414)
+        janela_retangulo(jan, 150, 82, 20, 12, 0xE02020)
+
+função desenhar_tudo(ponteiro jan, Jogo j) devolve vazio:
+    inteiro_64 alvo_cam = j.jogador.x - 106
+    inteiro_64 max_cam = j.largura * 16 - 320
+    se alvo_cam menor_que 0:
+        alvo_cam = 0
+    se alvo_cam maior_que max_cam:
+        alvo_cam = max_cam
+    j.camara_x = alvo_cam
+
+    desenhar_fundo(jan, j)
+    desenhar_castelo(jan, j)
+
+    inteiro_64 by = 0
+    enquanto by menor_que j.altura:
+        inteiro_64 bx = 0
+        enquanto bx menor_que j.largura:
+            inteiro_64 cod = obter_bloco(j, bx, by)
+            se cod diferente 0:
+                desenhar_bloco(jan, j, bx, by, cod)
+            bx = bx + 1
+        by = by + 1
+
+    desenhar_cogumelo(jan, j)
+    desenhar_inimigos(jan, j)
+    desenhar_jogador(jan, j)
+    desenhar_hud(jan, j)
+    janela_apresentar(jan)
+
+função principal devolve inteiro_64:
+    ponteiro jan = janela_criar("Super Mário Luso 2D (LusoCódigo Puro)", 320, 192, 3)
+    se jan igual 0:
+        devolver 1
+
+    Jogo jogo = criar_jogo()
+
+    enquanto janela_ativa(jan):
+        se tecla_premida(27):
+            quebrar
+
+        se tecla_premida(82):
+            jogo = criar_jogo()
 
         se não jogo.jogador.vitoria e não jogo.jogador.fim_jogo:
-            booleano esq = c0 igual '1'
-            booleano dir = caractere_em(entrada, 1) igual '1'
-            booleano saltar = caractere_em(entrada, 2) igual '1'
+            booleano esq = tecla_premida(37) ou tecla_premida(65)
+            booleano dir = tecla_premida(39) ou tecla_premida(68)
+            booleano saltar = tecla_premida(38) ou tecla_premida(87) ou tecla_premida(32)
             atualizar_jogador(jogo, esq, dir, saltar)
             se não jogo.jogador.vitoria e não jogo.jogador.fim_jogo:
                 atualizar_cogumelo(jogo)
                 atualizar_inimigos(jogo)
 
-        emitir_estado(jogo)
+        jogo.quadro = jogo.quadro + 1
+        desenhar_tudo(jan, jogo)
+        esperar_ms(33)
 
     devolver 0

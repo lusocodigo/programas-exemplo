@@ -1,18 +1,17 @@
 # Super Mário Luso
 
-Jogo de plataformas inspirado no clássico *Mundo 1-1*, com **ambiente gráfico 2D em tempo real** e motor de física nativo escrito em **LusoCódigo (Nível 3)**.
+Jogo de plataformas inspirado no clássico *Mundo 1-1*, escrito **100% em LusoCódigo (Nível 3)** — sem Python, sem compilador C e sem dependências externas.
 
 ---
 
-## Como Jogar em Ambiente 2D Real (Recomendado)
+## Como Compilar e Jogar em Ambiente 2D Real (`super_mario_luso_2d.luso`)
 
-Toda a física, colisões AABB, inimigos, blocos surpresa e regras do jogo correm em [`motor_2d.luso`](motor_2d.luso) (compilado nativamente para executável sem dependências externas), enquanto [`jogar_2d.py`](jogar_2d.py) abre a janela 2D em tempo real (30 FPS) usando `tkinter`.
+Um único ficheiro `.luso` compila diretamente para um executável nativo Windows (`.exe`) com janela gráfica 2D (`320 × 192` a escala `3×` = `960 × 576`), fundo com paralaxe, sprites coloridos e teclado em tempo real:
 
 ```powershell
-python jogos/super_mario_luso/jogar_2d.py
+lusocodigo compilar jogos/super_mario_luso/super_mario_luso_2d.luso arquitetura x86_64 formato executavel_windows saida super_mario_luso_2d.exe
+.\super_mario_luso_2d.exe
 ```
-
-O script compila automaticamente `motor_2d.luso` na primeira execução.
 
 ### Controlos na Janela 2D
 
@@ -23,23 +22,18 @@ O script compila automaticamente `motor_2d.luso` na primeira execução.
 
 ---
 
-## Funcionalidades do Motor 2D (`motor_2d.luso`)
+## Funcionalidades
 
-- **Mapa 2D (`60 × 12` blocos, `16` unidades/bloco)** com câmara horizontal deslizante e paralaxe de nuvens e colinas
+- **Motor 100% autónomo:** usa as primitivas gráficas nativas do LusoCódigo (`janela_criar`, `janela_ativa`, `janela_limpar`, `janela_retangulo`, `janela_apresentar`, `tecla_premida`, `esperar_ms`)
 - **Física sub-píxel em tempo real:** aceleração horizontal, atrito, salto com altura variável e gravidade
-- **Blocos e interações:**
-  - Chão sólido, escadas de pedra e canos verdes clássicos
-  - Tijolos (partíveis por baixo quando estás em **Super Mário**)
-  - Blocos `?` com moedas (`+100` pontos) e cogumelo mágico (`+500` pontos e transformação em **Super Mário**)
-  - Moedas flutuantes animadas (`+100` pontos)
-  - Mastro, bandeira de meta e castelo final
-- **Inimigos patrulheiros:** invertem direção em obstáculos; saltar por cima esmaga-os (`+200` pontos e ressalto)
+- **Cenário `60 × 12` blocos:** chão texturado, tijolos partíveis em estado **Super Mário**, blocos `?` com moedas e cogumelo mágico, canos verdes, escadas de pedra, mastro com bandeira e castelo final
+- **Inimigos patrulheiros:** invertem direção em obstáculos; saltar por cima esmaga-os
 
 ---
 
 ## Versão Alternativa em Consola Pura
 
-Também está incluída a versão 100% consola [`super_mario_luso.luso`](super_mario_luso.luso), compilável diretamente para um único executável autónomo:
+Para sistemas sem janela gráfica nativa (ou Linux/macOS em consola), está também disponível [`super_mario_luso.luso`](super_mario_luso.luso):
 
 ```powershell
 lusocodigo compilar jogos/super_mario_luso/super_mario_luso.luso arquitetura x86_64 formato executavel_windows saida super_mario_luso.exe

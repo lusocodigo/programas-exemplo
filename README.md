@@ -21,16 +21,17 @@ python -m pip install lusocodigo
 
 | Programa | Nível | Pasta | Descrição |
 |----------|-------|-------|-----------|
-| **Super Mário Luso** | Nível 3 | [jogos/super_mario_luso/](jogos/super_mario_luso/README.md) | Jogo de plataformas com ambiente gráfico 2D em tempo real (`motor_2d.luso` + `jogar_2d.py`) e versão alternativa em consola pura |
+| **Super Mário Luso 2D** | Nível 3 | [jogos/super_mario_luso/](jogos/super_mario_luso/README.md) | Jogo de plataformas 2D nativo e autónomo (`.luso` → `.exe` sem Python nem dependências) + versão alternativa em consola |
 
 ---
 
 ## Como Verificar, Compilar e Executar
 
-### Jogar em Ambiente 2D Real (`Super Mário Luso`)
+### Compilar e Jogar em Ambiente 2D Real (`Super Mário Luso 2D`)
 
 ```powershell
-python jogos/super_mario_luso/jogar_2d.py
+lusocodigo compilar jogos/super_mario_luso/super_mario_luso_2d.luso arquitetura x86_64 formato executavel_windows saida super_mario_luso_2d.exe
+.\super_mario_luso_2d.exe
 ```
 
 ### Verificar sintaxe e tipos de um ficheiro `.luso`
