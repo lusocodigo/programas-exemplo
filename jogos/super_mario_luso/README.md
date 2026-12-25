@@ -31,7 +31,15 @@ chmod +x super_mario_luso_2d
 ./super_mario_luso_2d
 ```
 
-> **Nota de compatibilidade:** A versão Windows foi testada em execução gráfica real; os empacotadores Linux (`ELF64` X11) e macOS (`Mach-O` AppKit/CoreGraphics) foram validados estruturalmente e beneficiam de teste em máquina Linux/macOS real.
+### Navegador Web (`WebAssembly` — `.html` autónomo, qualquer SO)
+
+```bash
+lusocodigo compilar jogos/super_mario_luso/super_mario_luso_2d.luso formato executavel_web saida super_mario_luso_2d.html
+```
+
+Abre `super_mario_luso_2d.html` diretamente em qualquer navegador moderno (Chrome, Firefox, Edge, Safari) sem servidor nem dependências.
+
+> **Nota de compatibilidade:** As versões Windows (`PE32+`) e Navegador (`WebAssembly` no motor V8) foram validadas em execução; os empacotadores Linux (`ELF64` X11) e macOS (`Mach-O` AppKit/CoreGraphics) foram validados estruturalmente e beneficiam de teste em máquina Linux/macOS real.
 
 ### Controlos na Janela 2D
 

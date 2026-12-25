@@ -43,6 +43,9 @@ chmod +x super_mario_luso_2d && ./super_mario_luso_2d
 # macOS (AppKit / CoreGraphics)
 lusocodigo compilar jogos/super_mario_luso/super_mario_luso_2d.luso arquitetura x86_64 formato executavel_macos saida super_mario_luso_2d
 chmod +x super_mario_luso_2d && ./super_mario_luso_2d
+
+# Navegador Web (WebAssembly + HTML autónomo, sem dependências)
+lusocodigo compilar jogos/super_mario_luso/super_mario_luso_2d.luso formato executavel_web saida super_mario_luso_2d.html
 ```
 
 ### Verificar sintaxe e tipos de um ficheiro `.luso`
