@@ -16,6 +16,7 @@ lusocodigo compilar jogos/super_mario_luso/super_mario_luso_2d.luso arquitetura 
 ### Controlos na Janela 2D
 
 - **Mover:** `←` / `→` ou `A` / `D`
+- **Correr:** `Shift`
 - **Saltar:** `↑`, `W` ou `Espaço`
 - **Reiniciar:** `R`
 - **Sair:** `Esc`
