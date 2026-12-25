@@ -45,7 +45,7 @@ chmod +x super_mario_luso_2d
 
 ## Funcionalidades
 
-- **Motor 100% autónomo:** usa as primitivas gráficas nativas do LusoCódigo (`janela_criar`, `janela_ativa`, `janela_limpar`, `janela_retangulo`, `janela_apresentar`, `tecla_premida`, `esperar_ms`)
+- **Motor 100% autónomo:** usa as primitivas gráficas nativas do LusoCódigo (`janela_criar`, `janela_ativa`, `janela_limpar`, `janela_retângulo`, `janela_apresentar`, `tecla_premida`, `esperar_milissegundos`)
 - **Física sub-píxel em tempo real:** aceleração horizontal, atrito, salto com altura variável e gravidade
 - **Cenário `60 × 12` blocos:** chão texturado, tijolos partíveis em estado **Super Mário**, blocos `?` com moedas e cogumelo mágico, canos verdes, escadas de pedra, mastro com bandeira e castelo final
 - **Inimigos patrulheiros:** invertem direção em obstáculos; saltar por cima esmaga-os
