@@ -1,0 +1,59 @@
+# Programas de Exemplo em LusoCódigo (`.luso`)
+
+[![Linguagem LusoCódigo](https://img.shields.io/badge/LusoC%C3%B3digo-%3E%3D0.3.0-0d9488)](https://github.com/lusocodigo/lusocodigo)
+[![Licença MIT](https://img.shields.io/badge/licen%C3%A7a-MIT-green)](LICENSE)
+
+Repositório oficial de programas de exemplo, jogos e demonstrações escritos em **LusoCódigo** (`100% Português Clássico`), com compilação direta para executáveis nativos sem dependências externas.
+
+---
+
+## Requisitos
+
+- **Compilador LusoCódigo** (`>= 0.3.0`):
+
+```bash
+python -m pip install lusocodigo
+```
+
+---
+
+## Catálogo de Programas
+
+| Programa | Nível | Pasta | Descrição |
+|----------|-------|-------|-----------|
+| **Super Mário Luso** | Nível 3 | [jogos/super_mario_luso/](jogos/super_mario_luso/README.md) | Jogo de plataformas na consola inspirado no Mundo 1-1, com gravidade, blocos `?`, moedas, cogumelo, inimigos patrulheiros e bandeira de meta |
+
+---
+
+## Como Verificar, Compilar e Executar
+
+### Verificar sintaxe e tipos
+
+```bash
+lusocodigo verificar jogos/super_mario_luso/super_mario_luso.luso
+```
+
+### Compilar no Windows (`x86_64`)
+
+```powershell
+lusocodigo compilar jogos/super_mario_luso/super_mario_luso.luso arquitetura x86_64 formato executavel_windows saida super_mario_luso.exe
+.\super_mario_luso.exe
+```
+
+### Compilar no Linux (`x86_64`)
+
+```bash
+lusocodigo compilar jogos/super_mario_luso/super_mario_luso.luso arquitetura x86_64 formato executavel_linux saida super_mario_luso
+chmod +x super_mario_luso
+./super_mario_luso
+```
+
+---
+
+## Contribuir
+
+Contribuições com novos jogos, utilitários e desafios pedagógicos em LusoCódigo são muito bem-vindas:
+
+1. Escreve todo o código, comentários e documentação em **Português Clássico** e em **minúsculas** para diretivas, palavras-chave e identificadores.
+2. Verifica o programa com `lusocodigo verificar <ficheiro.luso>` e testa a compilação nativa antes de abrir um Pedido de Integração (*Pull Request*).
+3. Inclui um `README.md` na pasta do programa a explicar o objetivo e como jogar ou utilizar.

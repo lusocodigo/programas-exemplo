@@ -1,0 +1,14 @@
+# Binários e objetos compilados pelo LusoCódigo
+*.exe
+*.elf
+*.o
+*.obj
+*.bin
+*.hex
+build/
+
+# Python e editores
+__pycache__/
+*.pyc
+.vscode/
+.idea/

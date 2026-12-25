@@ -1,0 +1,442 @@
+; ============================================================================
+; Super Mário Luso — Jogo de Plataformas na Consola em LusoCódigo (Nível 3)
+; ============================================================================
+; Homenagem pedagógica ao clássico Mundo 1-1, escrita a 100% em Português
+; Clássico sem dependências externas.
+;
+; Códigos dos blocos do mapa:
+;   0 = Ar (vazio)
+;   1 = Chão sólido (=)
+;   2 = Tijolo (#)
+;   3 = Bloco surpresa com moeda (?)
+;   4 = Bloco usado (.)
+;   5 = Moeda flutuante (o)
+;   6 = Cano sólido (H)
+;   7 = Mastro / bandeira de meta (P)
+;   9 = Bloco surpresa com cogumelo mágico (?)
+; ============================================================================
+
+estrutura Jogador:
+    inteiro_64 x
+    inteiro_64 y
+    inteiro_64 vel_y
+    inteiro_64 vidas
+    inteiro_64 moedas
+    inteiro_64 pontos
+    booleano grande
+    booleano no_chao
+    booleano vitoria
+
+estrutura Inimigo:
+    inteiro_64 x
+    inteiro_64 y
+    inteiro_64 dir
+    booleano vivo
+
+estrutura Jogo:
+    inteiro_64 largura
+    inteiro_64 altura
+    lista[inteiro_64] mapa
+    Jogador jogador
+    lista[Inimigo] inimigos
+    inteiro_64 turno
+    texto mensagem
+
+; Calcula o índice linear na lista do mapa para a coordenada (x, y).
+função indice_mapa(inteiro_64 largura, inteiro_64 x, inteiro_64 y) devolve inteiro_64:
+    devolver y * largura + x
+
+; Lê o tipo de bloco em (x, y); devolve 1 (sólido) fora dos limites laterais e 0 no topo.
+função obter_bloco(Jogo j, inteiro_64 x, inteiro_64 y) devolve inteiro_64:
+    se x menor_que 0 ou x maior_ou_igual j.largura:
+        devolver 1
+    se y menor_que 0:
+        devolver 0
+    se y maior_ou_igual j.altura:
+        devolver 0
+    devolver j.mapa[indice_mapa(j.largura, x, y)]
+
+; Atualiza o bloco em (x, y) se estiver dentro dos limites do mapa.
+função definir_bloco(Jogo j, inteiro_64 x, inteiro_64 y, inteiro_64 valor) devolve vazio:
+    se x maior_ou_igual 0 e x menor_que j.largura e y maior_ou_igual 0 e y menor_que j.altura:
+        j.mapa[indice_mapa(j.largura, x, y)] = valor
+
+; Indica se um código de bloco impede a passagem física.
+função bloco_solido(inteiro_64 codigo) devolve booleano:
+    devolver codigo igual 1 ou codigo igual 2 ou codigo igual 3 ou codigo igual 4 ou codigo igual 6 ou codigo igual 9
+
+; Preenche uma faixa horizontal no mapa com um determinado código de bloco.
+função preencher_linha(lista[inteiro_64] mapa, inteiro_64 largura, inteiro_64 y, inteiro_64 x_ini, inteiro_64 x_fim, inteiro_64 codigo) devolve vazio:
+    inteiro_64 x = x_ini
+    enquanto x menor_ou_igual x_fim:
+        mapa[indice_mapa(largura, x, y)] = codigo
+        x = x + 1
+
+; Constrói o nível 48x10 inspirado no Mundo 1-1.
+função construir_mapa(inteiro_64 largura, inteiro_64 altura) devolve lista[inteiro_64]:
+    lista[inteiro_64] mapa = []
+    inteiro_64 total = largura * altura
+    inteiro_64 i = 0
+    enquanto i menor_que total:
+        adicionar(mapa, 0)
+        i = i + 1
+
+    ; Chão principal (linhas 8 e 9), com dois abismos (colunas 19..20 e 33..34).
+    preencher_linha(mapa, largura, 8, 0, 18, 1)
+    preencher_linha(mapa, largura, 9, 0, 18, 1)
+    preencher_linha(mapa, largura, 8, 21, 32, 1)
+    preencher_linha(mapa, largura, 9, 21, 32, 1)
+    preencher_linha(mapa, largura, 8, 35, 47, 1)
+    preencher_linha(mapa, largura, 9, 35, 47, 1)
+
+    ; Primeira plataforma de tijolos e blocos surpresa (cogumelo em x=7, moedas em x=5 e x=9).
+    mapa[indice_mapa(largura, 5, 5)] = 3
+    mapa[indice_mapa(largura, 6, 5)] = 2
+    mapa[indice_mapa(largura, 7, 5)] = 9
+    mapa[indice_mapa(largura, 8, 5)] = 2
+    mapa[indice_mapa(largura, 9, 5)] = 3
+    mapa[indice_mapa(largura, 7, 2)] = 3
+
+    ; Primeiro cano (altura 2).
+    mapa[indice_mapa(largura, 13, 6)] = 6
+    mapa[indice_mapa(largura, 13, 7)] = 6
+
+    ; Moedas flutuantes sobre o primeiro abismo.
+    mapa[indice_mapa(largura, 19, 5)] = 5
+    mapa[indice_mapa(largura, 20, 5)] = 5
+
+    ; Segundo cano (altura 2) e plataforma elevada após o abismo.
+    mapa[indice_mapa(largura, 24, 6)] = 6
+    mapa[indice_mapa(largura, 24, 7)] = 6
+
+    preencher_linha(mapa, largura, 5, 27, 31, 2)
+    mapa[indice_mapa(largura, 29, 5)] = 3
+    mapa[indice_mapa(largura, 28, 3)] = 5
+    mapa[indice_mapa(largura, 29, 3)] = 5
+    mapa[indice_mapa(largura, 30, 3)] = 5
+
+    ; Degraus finais antes da bandeira.
+    mapa[indice_mapa(largura, 38, 7)] = 2
+    mapa[indice_mapa(largura, 39, 6)] = 2
+    mapa[indice_mapa(largura, 39, 7)] = 2
+    mapa[indice_mapa(largura, 40, 5)] = 2
+    mapa[indice_mapa(largura, 40, 6)] = 2
+    mapa[indice_mapa(largura, 40, 7)] = 2
+
+    ; Mastro e bandeira de meta na coluna 44.
+    mapa[indice_mapa(largura, 44, 3)] = 7
+    mapa[indice_mapa(largura, 44, 4)] = 7
+    mapa[indice_mapa(largura, 44, 5)] = 7
+    mapa[indice_mapa(largura, 44, 6)] = 7
+    mapa[indice_mapa(largura, 44, 7)] = 7
+
+    devolver mapa
+
+; Cria a lista inicial de inimigos patrulheiros.
+função criar_inimigos_iniciais devolve lista[Inimigo]:
+    lista[Inimigo] lista_ini = []
+    adicionar(lista_ini, Inimigo(10, 7, -1, verdadeiro))
+    adicionar(lista_ini, Inimigo(17, 7, -1, verdadeiro))
+    adicionar(lista_ini, Inimigo(29, 7, -1, verdadeiro))
+    adicionar(lista_ini, Inimigo(42, 7, -1, verdadeiro))
+    devolver lista_ini
+
+; Inicializa ou reinicia uma partida completa.
+função criar_jogo devolve Jogo:
+    inteiro_64 largura = 48
+    inteiro_64 altura = 10
+    lista[inteiro_64] mapa = construir_mapa(largura, altura)
+    Jogador jog = Jogador(2, 7, 0, 3, 0, 0, falso, verdadeiro, falso)
+    lista[Inimigo] inimigos = criar_inimigos_iniciais()
+    devolver Jogo(largura, altura, mapa, jog, inimigos, 0, "Bem-vindo ao Super Mário Luso! Chega à bandeira (P).")
+
+; Trata a recolha de moeda ou chegada à meta na posição atual do jogador.
+função verificar_celula_jogador(Jogo j) devolve vazio:
+    inteiro_64 bloco = obter_bloco(j, j.jogador.x, j.jogador.y)
+    se bloco igual 5:
+        definir_bloco(j, j.jogador.x, j.jogador.y, 0)
+        j.jogador.moedas = j.jogador.moedas + 1
+        j.jogador.pontos = j.jogador.pontos + 100
+        j.mensagem = "Apanhaste uma moeda! (+100 pontos)"
+    se_não_se bloco igual 7:
+        j.jogador.vitoria = verdadeiro
+        inteiro_64 bonus = j.jogador.vidas * 500 + j.jogador.moedas * 50
+        j.jogador.pontos = j.jogador.pontos + 1000 + bonus
+        j.mensagem = "Vitória! Alcançaste a bandeira de meta!"
+
+; Trata o impacto de cabeça contra um bloco acima do jogador.
+função ativar_bloco_cabeca(Jogo j, inteiro_64 bx, inteiro_64 by) devolve vazio:
+    inteiro_64 bloco = obter_bloco(j, bx, by)
+    se bloco igual 3:
+        definir_bloco(j, bx, by, 4)
+        j.jogador.moedas = j.jogador.moedas + 1
+        j.jogador.pontos = j.jogador.pontos + 100
+        j.mensagem = "Bloco ? libertou uma moeda! (+100 pontos)"
+    se_não_se bloco igual 9:
+        definir_bloco(j, bx, by, 4)
+        se não j.jogador.grande:
+            j.jogador.grande = verdadeiro
+            j.jogador.pontos = j.jogador.pontos + 500
+            j.mensagem = "Cogumelo mágico! Transformaste-te em Super Mário! (+500)"
+        se_não:
+            j.jogador.pontos = j.jogador.pontos + 300
+            j.mensagem = "Cogumelo extra! (+300 pontos)"
+    se_não_se bloco igual 2:
+        se j.jogador.grande:
+            definir_bloco(j, bx, by, 0)
+            j.jogador.pontos = j.jogador.pontos + 50
+            j.mensagem = "O Super Mário partiu um tijolo! (+50 pontos)"
+        se_não:
+            j.mensagem = "Tijolo resistente! Precisas de um cogumelo para o partir."
+
+; Aplica dano ao jogador quando sofre uma colisão lateral com um inimigo.
+função sofrer_dano(Jogo j, texto motivo) devolve vazio:
+    se j.jogador.grande:
+        j.jogador.grande = falso
+        j.mensagem = motivo + " Perdeste o estado Super Mário!"
+        devolver
+    j.jogador.vidas = j.jogador.vidas - 1
+    se j.jogador.vidas maior_que 0:
+        j.jogador.x = 2
+        j.jogador.y = 7
+        j.jogador.vel_y = 0
+        j.jogador.no_chao = verdadeiro
+        j.mensagem = motivo + " Perdeste 1 vida e voltaste ao início."
+    se_não:
+        j.mensagem = motivo + " Fim de jogo!"
+
+; Move o jogador horizontalmente se não houver obstáculo sólido.
+função mover_horizontal(Jogo j, inteiro_64 dx) devolve vazio:
+    se dx igual 0:
+        devolver
+    inteiro_64 novo_x = j.jogador.x + dx
+    se novo_x menor_que 0 ou novo_x maior_ou_igual j.largura:
+        j.mensagem = "Limite do cenário atingido."
+        devolver
+    inteiro_64 bloco_alvo = obter_bloco(j, novo_x, j.jogador.y)
+    se bloco_solido(bloco_alvo):
+        j.mensagem = "Caminho bloqueado por um obstáculo."
+        devolver
+    j.jogador.x = novo_x
+    verificar_celula_jogador(j)
+
+; Atualiza a física vertical (salto e gravidade) passo a passo.
+função atualizar_fisica_vertical(Jogo j) devolve vazio:
+    se j.jogador.vitoria ou j.jogador.vidas menor_ou_igual 0:
+        devolver
+
+    se j.jogador.vel_y menor_que 0:
+        inteiro_64 acima_y = j.jogador.y - 1
+        inteiro_64 bloco_acima = obter_bloco(j, j.jogador.x, acima_y)
+        se bloco_solido(bloco_acima):
+            ativar_bloco_cabeca(j, j.jogador.x, acima_y)
+            j.jogador.vel_y = 0
+        se_não:
+            j.jogador.y = acima_y
+            j.jogador.vel_y = j.jogador.vel_y + 1
+            j.jogador.no_chao = falso
+            verificar_celula_jogador(j)
+    se_não:
+        inteiro_64 abaixo_y = j.jogador.y + 1
+        se abaixo_y maior_ou_igual j.altura:
+            j.jogador.grande = falso
+            sofrer_dano(j, "Caíste num abismo!")
+            devolver
+        inteiro_64 bloco_abaixo = obter_bloco(j, j.jogador.x, abaixo_y)
+        se bloco_solido(bloco_abaixo):
+            j.jogador.vel_y = 0
+            j.jogador.no_chao = verdadeiro
+        se_não:
+            j.jogador.y = abaixo_y
+            j.jogador.no_chao = falso
+            verificar_celula_jogador(j)
+            se j.jogador.y + 1 menor_que j.altura:
+                se bloco_solido(obter_bloco(j, j.jogador.x, j.jogador.y + 1)):
+                    j.jogador.no_chao = verdadeiro
+
+; Verifica colisões entre o jogador e todos os inimigos vivos.
+função verificar_colisoes_inimigos(Jogo j) devolve vazio:
+    para_cada Inimigo ini em j.inimigos:
+        se ini.vivo e ini.x igual j.jogador.x e ini.y igual j.jogador.y:
+            se não j.jogador.no_chao e j.jogador.vel_y maior_ou_igual 0:
+                ini.vivo = falso
+                j.jogador.vel_y = -1
+                j.jogador.pontos = j.jogador.pontos + 200
+                j.mensagem = "Esmagaste um inimigo! (+200 pontos)"
+            se_não:
+                ini.dir = 0 - ini.dir
+                sofrer_dano(j, "Foste atingido por um inimigo!")
+
+; Atualiza o movimento de patrulha de todos os inimigos vivos.
+função mover_inimigos(Jogo j) devolve vazio:
+    para_cada Inimigo ini em j.inimigos:
+        se não ini.vivo:
+            continuar
+        inteiro_64 prox_x = ini.x + ini.dir
+        booleano bateu_borda = prox_x menor_que 0 ou prox_x maior_ou_igual j.largura
+        booleano bateu_bloco = falso
+        booleano tem_chao = falso
+        se não bateu_borda:
+            bateu_bloco = bloco_solido(obter_bloco(j, prox_x, ini.y))
+            tem_chao = bloco_solido(obter_bloco(j, prox_x, ini.y + 1))
+        se bateu_borda ou bateu_bloco ou não tem_chao:
+            ini.dir = 0 - ini.dir
+        se_não:
+            ini.x = prox_x
+
+; Procura um inimigo vivo na coordenada (x, y).
+função existe_inimigo_em(Jogo j, inteiro_64 x, inteiro_64 y) devolve booleano:
+    para_cada Inimigo ini em j.inimigos:
+        se ini.vivo e ini.x igual x e ini.y igual y:
+            devolver verdadeiro
+    devolver falso
+
+; Converte um código de bloco no símbolo visual para o ecrã da consola.
+função simbolo_bloco(inteiro_64 codigo) devolve texto:
+    se codigo igual 1:
+        devolver "="
+    se_não_se codigo igual 2:
+        devolver "#"
+    se_não_se codigo igual 3 ou codigo igual 9:
+        devolver "?"
+    se_não_se codigo igual 4:
+        devolver "."
+    se_não_se codigo igual 5:
+        devolver "o"
+    se_não_se codigo igual 6:
+        devolver "H"
+    se_não_se codigo igual 7:
+        devolver "P"
+    devolver " "
+
+; Desenha a barra de estado, a janela visível do mapa, a mensagem e a legenda.
+função desenhar_ecra(Jogo j) devolve vazio:
+    inteiro_64 janela = 28
+    inteiro_64 inicio_x = j.jogador.x - 10
+    se inicio_x menor_que 0:
+        inicio_x = 0
+    se inicio_x + janela maior_que j.largura:
+        inicio_x = j.largura - janela
+
+    texto estado = "Normal"
+    se j.jogador.grande:
+        estado = "Super Mário"
+
+    escrever_linha("")
+    escrever_linha("+----------------------------------------------------------+")
+    escrever_linha("| SUPER MÁRIO LUSO  |  Vidas: " + inteiro_para_texto(j.jogador.vidas) + "  Moedas: " + inteiro_para_texto(j.jogador.moedas) + "  Pontos: " + inteiro_para_texto(j.jogador.pontos))
+    escrever_linha("| Estado: " + estado + "  |  Posição: " + inteiro_para_texto(j.jogador.x) + "/" + inteiro_para_texto(j.largura - 1) + "  |  Turno: " + inteiro_para_texto(j.turno))
+    escrever_linha("+----------------------------------------------------------+")
+
+    inteiro_64 y = 0
+    enquanto y menor_que j.altura:
+        texto linha = "| "
+        inteiro_64 x = inicio_x
+        inteiro_64 fim_x = inicio_x + janela
+        enquanto x menor_que fim_x:
+            se x igual j.jogador.x e y igual j.jogador.y:
+                se j.jogador.grande:
+                    linha = linha + "M"
+                se_não:
+                    linha = linha + "m"
+            se_não_se existe_inimigo_em(j, x, y):
+                linha = linha + "g"
+            se_não:
+                linha = linha + simbolo_bloco(obter_bloco(j, x, y))
+            linha = linha + " "
+            x = x + 1
+        linha = linha + "|"
+        escrever_linha(linha)
+        y = y + 1
+
+    escrever_linha("+----------------------------------------------------------+")
+    escrever_linha("Evento: " + j.mensagem)
+    escrever_linha("Comandos: [a] esq | [d] dir | [w] saltar | [e] saltar dir | [q] saltar esq | [s] esperar | [r] reiniciar | [x] sair")
+    escrever_linha("Legenda: m/M Mário | g Inimigo | ? Surpresa | o Moeda | # Tijolo | H Cano | = Chão | P Meta")
+
+; Processa um comando do jogador e avança um turno completo da simulação.
+função processar_turno(Jogo j, caractere cmd) devolve booleano:
+    j.turno = j.turno + 1
+
+    se cmd igual 'x' ou cmd igual 'X':
+        j.mensagem = "Saíste do jogo. Até à próxima!"
+        devolver falso
+
+    se cmd igual 'r' ou cmd igual 'R':
+        devolver verdadeiro
+
+    inteiro_64 dx = 0
+    booleano quer_saltar = falso
+
+    se cmd igual 'a' ou cmd igual 'A':
+        dx = -1
+        j.mensagem = "Moveste-te para a esquerda."
+    se_não_se cmd igual 'd' ou cmd igual 'D':
+        dx = 1
+        j.mensagem = "Moveste-te para a direita."
+    se_não_se cmd igual 'w' ou cmd igual 'W':
+        quer_saltar = verdadeiro
+    se_não_se cmd igual 'e' ou cmd igual 'E':
+        dx = 1
+        quer_saltar = verdadeiro
+    se_não_se cmd igual 'q' ou cmd igual 'Q':
+        dx = -1
+        quer_saltar = verdadeiro
+    se_não_se cmd igual 's' ou cmd igual 'S':
+        j.mensagem = "Aguardaste um instante."
+    se_não:
+        j.mensagem = "Comando desconhecido. Usa a, d, w, e, q, s, r ou x."
+        devolver verdadeiro
+
+    se quer_saltar:
+        se j.jogador.no_chao:
+            j.jogador.vel_y = -2
+            j.jogador.no_chao = falso
+            j.mensagem = "Salto!"
+        se_não:
+            j.mensagem = "Já estás no ar!"
+
+    mover_horizontal(j, dx)
+    verificar_colisoes_inimigos(j)
+    atualizar_fisica_vertical(j)
+    verificar_colisoes_inimigos(j)
+
+    se não j.jogador.vitoria e j.jogador.vidas maior_que 0:
+        mover_inimigos(j)
+        verificar_colisoes_inimigos(j)
+
+    devolver verdadeiro
+
+; Ponto de entrada do jogo.
+função principal devolve inteiro_64:
+    Jogo jogo = criar_jogo()
+    booleano ativo = verdadeiro
+
+    enquanto ativo:
+        desenhar_ecra(jogo)
+
+        se jogo.jogador.vitoria:
+            escrever_linha("")
+            escrever_linha("*** PARABÉNS! VENCESTE O SUPER MÁRIO LUSO! ***")
+            escrever_linha("Pontuação final: " + inteiro_para_texto(jogo.jogador.pontos))
+            quebrar
+
+        se jogo.jogador.vidas menor_ou_igual 0:
+            escrever_linha("")
+            escrever_linha("*** FIM DE JOGO — Fica para a próxima! ***")
+            escrever_linha("Pontuação final: " + inteiro_para_texto(jogo.jogador.pontos))
+            quebrar
+
+        escrever("Comando > ")
+        texto entrada = ler_linha()
+        se comprimento_octetos(entrada) igual 0:
+            quebrar
+
+        caractere cmd = caractere_em(entrada, 0)
+        se cmd igual 'r' ou cmd igual 'R':
+            jogo = criar_jogo()
+            continuar
+
+        ativo = processar_turno(jogo, cmd)
+
+    devolver 0
