@@ -2,8 +2,8 @@
 ; Módulo de Sprites Detalhados — Super Mário Luso 2D (LusoCódigo Nível 3)
 ; ============================================================================
 ; Renderização de alta definição em camadas de 1-2 px para resolução 960x576:
-; silhuetas arredondadas, animação fluida de corrida em 3 fases, sombreado
-; multi-tom e elementos visuais oficiais da marca LusoCódigo (.luso).
+; brasão oficial com 5 quinas, moedas em formato de brasão, poderes (Cogumelo,
+; Flor de Fogo, Estrela), bolas de fogo e personagens com detalhe fino.
 ; ============================================================================
 
 função desenhar_quina_chip(ponteiro jan, inteiro_64 x, inteiro_64 y) devolve vazio:
@@ -12,7 +12,6 @@ função desenhar_quina_chip(ponteiro jan, inteiro_64 x, inteiro_64 y) devolve v
     janela_retângulo(jan, x, y + 2, 10, 6, 0xC89E38)
     janela_retângulo(jan, x + 1, y + 1, 8, 8, 0x1A2028)
     janela_retângulo(jan, x + 2, y + 2, 6, 6, 0x262E38)
-    ; 5 besantes dourados (4 cantos + centro).
     janela_retângulo(jan, x + 2, y + 2, 2, 2, 0xF7D57A)
     janela_retângulo(jan, x + 6, y + 2, 2, 2, 0xF7D57A)
     janela_retângulo(jan, x + 4, y + 4, 2, 2, 0xF7D57A)
@@ -27,7 +26,6 @@ função desenhar_brasao_lusocodigo_grande(ponteiro jan, inteiro_64 x, inteiro_6
     janela_retângulo(jan, x + 18, y + 60, 28, 6, 0x7A5408)
     janela_retângulo(jan, x + 26, y + 66, 12, 4, 0x7A5408)
 
-    ; Moldura dourada biselada.
     janela_retângulo(jan, x + 2, y + 2, 60, 38, 0xE5B94E)
     janela_retângulo(jan, x + 5, y + 40, 54, 11, 0xE5B94E)
     janela_retângulo(jan, x + 11, y + 51, 42, 8, 0xE5B94E)
@@ -35,14 +33,12 @@ função desenhar_brasao_lusocodigo_grande(ponteiro jan, inteiro_64 x, inteiro_6
     janela_retângulo(jan, x + 27, y + 65, 10, 3, 0xE5B94E)
     janela_retângulo(jan, x + 3, y + 2, 58, 3, 0xF7D57A)
 
-    ; Campo interior PCB verde-esmeralda escuro.
     janela_retângulo(jan, x + 6, y + 6, 52, 34, 0x0B4B3C)
     janela_retângulo(jan, x + 9, y + 40, 46, 10, 0x0B4B3C)
     janela_retângulo(jan, x + 14, y + 50, 36, 7, 0x0B4B3C)
     janela_retângulo(jan, x + 22, y + 57, 20, 5, 0x0B4B3C)
     janela_retângulo(jan, x + 8, y + 8, 48, 30, 0x0F5E4B)
 
-    ; Pistas de circuito douradas a irradiar do escudete central.
     janela_retângulo(jan, x + 8, y + 12, 10, 1, 0xC89E38)
     janela_retângulo(jan, x + 8, y + 18, 10, 1, 0xE5B94E)
     janela_retângulo(jan, x + 8, y + 24, 10, 1, 0xC89E38)
@@ -57,13 +53,11 @@ função desenhar_brasao_lusocodigo_grande(ponteiro jan, inteiro_64 x, inteiro_6
     janela_retângulo(jan, x + 24, y + 50, 1, 9, 0xC89E38)
     janela_retângulo(jan, x + 32, y + 50, 1, 12, 0xE5B94E)
     janela_retângulo(jan, x + 40, y + 50, 1, 9, 0xC89E38)
-    ; Vias / terminais dourados nos cantos.
     janela_retângulo(jan, x + 10, y + 9, 3, 3, 0xF7D57A)
     janela_retângulo(jan, x + 51, y + 9, 3, 3, 0xF7D57A)
     janela_retângulo(jan, x + 14, y + 48, 4, 4, 0xE5B94E)
     janela_retângulo(jan, x + 46, y + 48, 4, 4, 0xE5B94E)
 
-    ; Escudete central escuro com borda dourada.
     janela_retângulo(jan, x + 15, y + 14, 34, 24, 0xE5B94E)
     janela_retângulo(jan, x + 18, y + 38, 28, 7, 0xE5B94E)
     janela_retângulo(jan, x + 23, y + 45, 18, 5, 0xE5B94E)
@@ -71,7 +65,6 @@ função desenhar_brasao_lusocodigo_grande(ponteiro jan, inteiro_64 x, inteiro_6
     janela_retângulo(jan, x + 20, y + 37, 24, 6, 0x1E242C)
     janela_retângulo(jan, x + 25, y + 43, 14, 4, 0x1E242C)
 
-    ; As 5 Quinas em cruz (topo, esquerda, centro, direita, baixo).
     desenhar_quina_chip(jan, x + 27, y + 17)
     desenhar_quina_chip(jan, x + 18, y + 26)
     desenhar_quina_chip(jan, x + 27, y + 26)
@@ -94,13 +87,11 @@ função desenhar_brasao_lusocodigo(ponteiro jan, inteiro_64 x, inteiro_64 y) de
     janela_retângulo(jan, x + 5, y + 17, 18, 5, 0x0B4B3C)
     janela_retângulo(jan, x + 9, y + 22, 10, 4, 0x0B4B3C)
 
-    ; Pistas douradas laterais.
     janela_retângulo(jan, x + 4, y + 8, 3, 1, 0xC89E38)
     janela_retângulo(jan, x + 4, y + 12, 3, 1, 0xC89E38)
     janela_retângulo(jan, x + 21, y + 8, 3, 1, 0xC89E38)
     janela_retângulo(jan, x + 21, y + 12, 3, 1, 0xC89E38)
 
-    ; Escudete central escuro com 5 quinas em cruz.
     janela_retângulo(jan, x + 7, y + 6, 14, 13, 0xE5B94E)
     janela_retângulo(jan, x + 9, y + 19, 10, 4, 0xE5B94E)
     janela_retângulo(jan, x + 8, y + 7, 12, 11, 0x1E242C)
@@ -112,38 +103,104 @@ função desenhar_brasao_lusocodigo(ponteiro jan, inteiro_64 x, inteiro_64 y) de
     janela_retângulo(jan, x + 17, y + 12, 2, 2, 0xF7D57A)
     janela_retângulo(jan, x + 13, y + 16, 2, 2, 0xF7D57A)
 
+função desenhar_moeda_brasao_luso(ponteiro jan, inteiro_64 sx, inteiro_64 sy, inteiro_64 quadro) devolve vazio:
+    ; Moeda colecionável em formato real de Brasão LusoCódigo (22x26 px) com flutuação e brilho.
+    inteiro_64 flut = 0
+    inteiro_64 fase = (quadro / 6) resto 4
+    se fase igual 1:
+        flut = -2
+    se_não_se fase igual 3:
+        flut = 2
+    inteiro_64 x = sx + 13
+    inteiro_64 y = sy + 11 + flut
+
+    janela_retângulo(jan, x, y, 22, 14, 0x7A5408)
+    janela_retângulo(jan, x + 2, y + 14, 18, 5, 0x7A5408)
+    janela_retângulo(jan, x + 5, y + 19, 12, 4, 0x7A5408)
+    janela_retângulo(jan, x + 9, y + 23, 4, 3, 0x7A5408)
+
+    inteiro_64 cor_ouro = 0xE5B94E
+    se ((quadro / 5) resto 2) igual 1:
+        cor_ouro = 0xFFE270
+    janela_retângulo(jan, x + 1, y + 1, 20, 13, cor_ouro)
+    janela_retângulo(jan, x + 3, y + 14, 16, 4, cor_ouro)
+    janela_retângulo(jan, x + 6, y + 18, 10, 4, cor_ouro)
+    janela_retângulo(jan, x + 10, y + 22, 2, 3, cor_ouro)
+    janela_retângulo(jan, x + 2, y + 1, 18, 2, 0xFFF8C8)
+
+    janela_retângulo(jan, x + 3, y + 3, 16, 11, 0x0B4B3C)
+    janela_retângulo(jan, x + 5, y + 14, 12, 3, 0x0B4B3C)
+    janela_retângulo(jan, x + 8, y + 17, 6, 3, 0x0B4B3C)
+
+    janela_retângulo(jan, x + 6, y + 5, 10, 9, 0x1E242C)
+    janela_retângulo(jan, x + 8, y + 14, 6, 3, 0x1E242C)
+    janela_retângulo(jan, x + 10, y + 6, 2, 2, 0xF7D57A)
+    janela_retângulo(jan, x + 7, y + 9, 2, 2, 0xF7D57A)
+    janela_retângulo(jan, x + 10, y + 9, 2, 2, 0xF7D57A)
+    janela_retângulo(jan, x + 13, y + 9, 2, 2, 0xF7D57A)
+    janela_retângulo(jan, x + 10, y + 12, 2, 2, 0xF7D57A)
+
 função desenhar_bandeira_inicial_luso(ponteiro jan, inteiro_64 sx, inteiro_64 sy) devolve vazio:
     ; Bandeira inicial grande (no chão em sy = 10*48) com o brasão completo 64x70.
     se sx + 92 menor_que 0 ou sx maior_que 960:
         devolver
-    ; Base de pedra e mastro metálico com remate dourado no topo.
     janela_retângulo(jan, sx, sy - 10, 18, 10, 0x475569)
     janela_retângulo(jan, sx + 2, sy - 8, 14, 6, 0x64748B)
     janela_retângulo(jan, sx + 6, sy - 120, 5, 110, 0xCBD5E1)
     janela_retângulo(jan, sx + 8, sy - 120, 2, 110, 0x94A3B8)
     janela_retângulo(jan, sx + 4, sy - 128, 9, 9, 0xE5B94E)
     janela_retângulo(jan, sx + 5, sy - 127, 4, 4, 0xFFF4B8)
-    ; Pano da bandeira e brasão grande do LusoCódigo em destaque.
     janela_retângulo(jan, sx + 11, sy - 116, 76, 80, 0x064E3B)
     janela_retângulo(jan, sx + 11, sy - 114, 74, 76, 0x0D9488)
     janela_retângulo(jan, sx + 11, sy - 114, 74, 4, 0xE5B94E)
     janela_retângulo(jan, sx + 11, sy - 42, 74, 4, 0xE5B94E)
     desenhar_brasao_lusocodigo_grande(jan, sx + 16, sy - 110)
 
-função desenhar_mario_sprite(ponteiro jan, inteiro_64 sx, inteiro_64 sy, inteiro_64 h, inteiro_64 dir, booleano no_chao, inteiro_64 vx, inteiro_64 quadro) devolve vazio:
-    ; 1. Boné arredondado em 8 faixas curvas com contorno, degradê e brilho.
-    janela_retângulo(jan, sx + 11, sy - 3, 14, 1, 0x380808)
-    janela_retângulo(jan, sx + 8, sy - 2, 20, 2, 0x380808)
-    janela_retângulo(jan, sx + 5, sy, 26, 2, 0x380808)
-    janela_retângulo(jan, sx + 3, sy + 2, 30, 8, 0x5A0A0A)
-    janela_retângulo(jan, sx + 11, sy - 2, 14, 2, 0xE82424)
-    janela_retângulo(jan, sx + 8, sy, 20, 2, 0xE82424)
-    janela_retângulo(jan, sx + 5, sy + 2, 26, 7, 0xD81C1C)
-    janela_retângulo(jan, sx + 6, sy + 1, 18, 3, 0xF43A3A)
-    janela_retângulo(jan, sx + 9, sy, 10, 2, 0xFF8888)
-    janela_retângulo(jan, sx + 5, sy + 7, 26, 2, 0xA81212)
+função desenhar_mario_sprite(ponteiro jan, inteiro_64 sx, inteiro_64 sy, inteiro_64 h, inteiro_64 dir, booleano no_chao, inteiro_64 vx, inteiro_64 quadro, inteiro_64 poder, inteiro_64 tempo_estrela) devolve vazio:
+    ; Paleta dinâmica: Normal/Super, Mário de Fogo (poder==2) ou Estrela cintilante.
+    inteiro_64 c_bone_esc = 0x5A0A0A
+    inteiro_64 c_bone = 0xD81C1C
+    inteiro_64 c_bone_brilho = 0xFF8888
+    inteiro_64 c_jard_esc = 0x0A2E78
+    inteiro_64 c_jard = 0x1652C8
+    inteiro_64 c_jard_claro = 0x226CE8
 
-    ; Emblema oval branco com M vermelho nítido.
+    se poder igual 2:
+        c_bone_esc = 0x94A3B8
+        c_bone = 0xF8FAFC
+        c_bone_brilho = 0xFFFFFF
+        c_jard_esc = 0x7A0C0C
+        c_jard = 0xC81818
+        c_jard_claro = 0xE82828
+
+    se tempo_estrela maior_que 0:
+        inteiro_64 est = (quadro / 2) resto 3
+        se est igual 0:
+            c_bone = 0xFFD700
+            c_jard = 0x22C55E
+            c_jard_claro = 0x4ADE80
+        se_não_se est igual 1:
+            c_bone = 0x38BDF8
+            c_jard = 0xE82424
+            c_jard_claro = 0xFF6060
+        se_não:
+            c_bone = 0xFFFFFF
+            c_jard = 0xF59E0B
+            c_jard_claro = 0xFCD34D
+
+    ; 1. Boné arredondado em camadas de 1px com contorno escuro, degradê e brilho.
+    janela_retângulo(jan, sx + 12, sy - 4, 12, 1, 0x380808)
+    janela_retângulo(jan, sx + 9, sy - 3, 18, 1, 0x380808)
+    janela_retângulo(jan, sx + 7, sy - 2, 22, 2, 0x380808)
+    janela_retângulo(jan, sx + 5, sy, 26, 2, 0x380808)
+    janela_retângulo(jan, sx + 3, sy + 2, 30, 8, c_bone_esc)
+    janela_retângulo(jan, sx + 12, sy - 3, 12, 1, c_bone)
+    janela_retângulo(jan, sx + 9, sy - 2, 18, 2, c_bone)
+    janela_retângulo(jan, sx + 7, sy, 22, 2, c_bone)
+    janela_retângulo(jan, sx + 5, sy + 2, 26, 6, c_bone)
+    janela_retângulo(jan, sx + 9, sy - 1, 10, 2, c_bone_brilho)
+
+    ; Emblema oval branco com M vermelho.
     janela_retângulo(jan, sx + 14, sy + 1, 8, 7, 0xFFFFFF)
     janela_retângulo(jan, sx + 13, sy + 2, 10, 5, 0xFFFFFF)
     janela_retângulo(jan, sx + 15, sy + 2, 1, 5, 0xD81C1C)
@@ -152,19 +209,19 @@ função desenhar_mario_sprite(ponteiro jan, inteiro_64 sx, inteiro_64 sy, intei
     janela_retângulo(jan, sx + 19, sy + 3, 1, 2, 0xD81C1C)
     janela_retângulo(jan, sx + 20, sy + 2, 1, 5, 0xD81C1C)
 
-    ; Pala arredondada com brilho superior e sombra projetada na testa.
+    ; Pala arredondada e sombra na testa.
     se dir maior_ou_igual 0:
-        janela_retângulo(jan, sx + 13, sy + 9, 25, 3, 0x520808)
-        janela_retângulo(jan, sx + 14, sy + 8, 23, 3, 0xB81414)
-        janela_retângulo(jan, sx + 15, sy + 7, 20, 2, 0xE82424)
+        janela_retângulo(jan, sx + 13, sy + 9, 25, 2, c_bone_esc)
+        janela_retângulo(jan, sx + 14, sy + 8, 23, 2, c_bone)
+        janela_retângulo(jan, sx + 15, sy + 7, 20, 1, c_bone_brilho)
         janela_retângulo(jan, sx + 14, sy + 11, 20, 1, 0x9C6B42)
     se_não:
-        janela_retângulo(jan, sx - 2, sy + 9, 25, 3, 0x520808)
-        janela_retângulo(jan, sx - 1, sy + 8, 23, 3, 0xB81414)
-        janela_retângulo(jan, sx + 1, sy + 7, 20, 2, 0xE82424)
+        janela_retângulo(jan, sx - 2, sy + 9, 25, 2, c_bone_esc)
+        janela_retângulo(jan, sx - 1, sy + 8, 23, 2, c_bone)
+        janela_retângulo(jan, sx + 1, sy + 7, 20, 1, c_bone_brilho)
         janela_retângulo(jan, sx + 2, sy + 11, 20, 1, 0x9C6B42)
 
-    ; 2. Rosto esculpido com bochecha curva, orelha, cabelo e olho detalhado.
+    ; 2. Rosto esculpido com bochecha rosada, orelha, cabelo, olho detalhado e bigode.
     janela_retângulo(jan, sx + 5, sy + 11, 26, 13, 0xA87246)
     janela_retângulo(jan, sx + 7, sy + 23, 22, 2, 0xA87246)
     janela_retângulo(jan, sx + 6, sy + 12, 24, 11, 0xFAD0A0)
@@ -174,9 +231,9 @@ função desenhar_mario_sprite(ponteiro jan, inteiro_64 sx, inteiro_64 sy, intei
     se dir maior_ou_igual 0:
         janela_retângulo(jan, sx + 3, sy + 11, 7, 9, 0x3E1A06)
         janela_retângulo(jan, sx + 9, sy + 12, 3, 7, 0x4E2208)
-        janela_retângulo(jan, sx + 12, sy + 12, 2, 3, 0x4E2208)
         janela_retângulo(jan, sx + 4, sy + 15, 5, 5, 0xFAD0A0)
         janela_retângulo(jan, sx + 5, sy + 16, 2, 3, 0xD49A68)
+        janela_retângulo(jan, sx + 12, sy + 18, 3, 2, 0xF4A498)
         janela_retângulo(jan, sx + 19, sy + 12, 6, 7, 0x4A2610)
         janela_retângulo(jan, sx + 20, sy + 12, 5, 6, 0xFFFFFF)
         janela_retângulo(jan, sx + 22, sy + 13, 3, 5, 0x1E68E0)
@@ -188,13 +245,12 @@ função desenhar_mario_sprite(ponteiro jan, inteiro_64 sx, inteiro_64 sy, intei
         janela_retângulo(jan, sx + 16, sy + 20, 15, 2, 0x361404)
         janela_retângulo(jan, sx + 18, sy + 22, 12, 2, 0x361404)
         janela_retângulo(jan, sx + 15, sy + 19, 3, 2, 0x4A2008)
-        janela_retângulo(jan, sx + 29, sy + 21, 3, 2, 0x361404)
     se_não:
         janela_retângulo(jan, sx + 26, sy + 11, 7, 9, 0x3E1A06)
         janela_retângulo(jan, sx + 24, sy + 12, 3, 7, 0x4E2208)
-        janela_retângulo(jan, sx + 22, sy + 12, 2, 3, 0x4E2208)
         janela_retângulo(jan, sx + 27, sy + 15, 5, 5, 0xFAD0A0)
         janela_retângulo(jan, sx + 29, sy + 16, 2, 3, 0xD49A68)
+        janela_retângulo(jan, sx + 21, sy + 18, 3, 2, 0xF4A498)
         janela_retângulo(jan, sx + 11, sy + 12, 6, 7, 0x4A2610)
         janela_retângulo(jan, sx + 11, sy + 12, 5, 6, 0xFFFFFF)
         janela_retângulo(jan, sx + 11, sy + 13, 3, 5, 0x1E64D8)
@@ -206,14 +262,12 @@ função desenhar_mario_sprite(ponteiro jan, inteiro_64 sx, inteiro_64 sy, intei
         janela_retângulo(jan, sx + 5, sy + 20, 15, 2, 0x361404)
         janela_retângulo(jan, sx + 6, sy + 22, 12, 2, 0x361404)
         janela_retângulo(jan, sx + 18, sy + 19, 3, 2, 0x4A2008)
-        janela_retângulo(jan, sx + 4, sy + 21, 3, 2, 0x361404)
 
-    ; 3. Camisola com gola, animação de corrida em 3 fases, luvas e jardineiras.
+    ; 3. Camisola, luvas arredondadas com linha de dedos e jardineiras.
     inteiro_64 corpo_h = h - 33
-    janela_retângulo(jan, sx + 3, sy + 25, 30, corpo_h, 0x7A0C0C)
-    janela_retângulo(jan, sx + 4, sy + 25, 28, corpo_h - 1, 0xD81C1C)
-    janela_retângulo(jan, sx + 6, sy + 26, 24, corpo_h - 3, 0xE82828)
-    janela_retângulo(jan, sx + 12, sy + 25, 12, 2, 0xFF6868)
+    janela_retângulo(jan, sx + 3, sy + 25, 30, corpo_h, c_bone_esc)
+    janela_retângulo(jan, sx + 4, sy + 25, 28, corpo_h - 1, c_bone)
+    janela_retângulo(jan, sx + 12, sy + 25, 12, 2, c_bone_brilho)
 
     inteiro_64 passo = 0
     se vx diferente 0:
@@ -225,13 +279,13 @@ função desenhar_mario_sprite(ponteiro jan, inteiro_64 sx, inteiro_64 sy, intei
 
     se não no_chao:
         se dir maior_ou_igual 0:
-            janela_retângulo(jan, sx + 28, sy + 15, 8, 11, 0xD81C1C)
+            janela_retângulo(jan, sx + 28, sy + 15, 8, 11, c_bone)
             janela_retângulo(jan, sx + 29, sy + 10, 7, 6, 0xDCE6F2)
             janela_retângulo(jan, sx + 30, sy + 11, 5, 4, 0xFFFFFF)
             janela_retângulo(jan, sx - 1, sy + 27, 6, 7, 0xDCE6F2)
             janela_retângulo(jan, sx, sy + 28, 4, 5, 0xFFFFFF)
         se_não:
-            janela_retângulo(jan, sx, sy + 15, 8, 11, 0xD81C1C)
+            janela_retângulo(jan, sx, sy + 15, 8, 11, c_bone)
             janela_retângulo(jan, sx, sy + 10, 7, 6, 0xDCE6F2)
             janela_retângulo(jan, sx + 1, sy + 11, 5, 4, 0xFFFFFF)
             janela_retângulo(jan, sx + 31, sy + 27, 6, 7, 0xDCE6F2)
@@ -242,11 +296,11 @@ função desenhar_mario_sprite(ponteiro jan, inteiro_64 sx, inteiro_64 sy, intei
         janela_retângulo(jan, sx + 30 - passo / 2, sy + 28, 6, 8, 0xB8C6DC)
         janela_retângulo(jan, sx + 31 - passo / 2, sy + 29, 4, 6, 0xFFFFFF)
 
-    janela_retângulo(jan, sx + 6, sy + 29, 24, corpo_h - 3, 0x0A2E78)
-    janela_retângulo(jan, sx + 7, sy + 30, 22, corpo_h - 5, 0x1652C8)
-    janela_retângulo(jan, sx + 9, sy + 31, 18, corpo_h - 7, 0x226CE8)
-    janela_retângulo(jan, sx + 9, sy + 25, 4, 6, 0x226CE8)
-    janela_retângulo(jan, sx + 23, sy + 25, 4, 6, 0x226CE8)
+    janela_retângulo(jan, sx + 6, sy + 29, 24, corpo_h - 3, c_jard_esc)
+    janela_retângulo(jan, sx + 7, sy + 30, 22, corpo_h - 5, c_jard)
+    janela_retângulo(jan, sx + 9, sy + 31, 18, corpo_h - 7, c_jard_claro)
+    janela_retângulo(jan, sx + 9, sy + 25, 4, 6, c_jard_claro)
+    janela_retângulo(jan, sx + 23, sy + 25, 4, 6, c_jard_claro)
     janela_retângulo(jan, sx + 9, sy + 30, 5, 5, 0xB87E00)
     janela_retângulo(jan, sx + 10, sy + 31, 3, 3, 0xFFE248)
     janela_retângulo(jan, sx + 10, sy + 31, 1, 1, 0xFFFFFF)
@@ -254,7 +308,7 @@ função desenhar_mario_sprite(ponteiro jan, inteiro_64 sx, inteiro_64 sy, intei
     janela_retângulo(jan, sx + 23, sy + 31, 3, 3, 0xFFE248)
     janela_retângulo(jan, sx + 23, sy + 31, 1, 1, 0xFFFFFF)
 
-    ; 4. Botas arredondadas animadas com sola escura e brilho.
+    ; 4. Botas arredondadas com sola e brilho.
     janela_retângulo(jan, sx + 3 - passo, sy + h - 9, 12, 9, 0x280E04)
     janela_retângulo(jan, sx + 2 - passo, sy + h - 7, 14, 7, 0x280E04)
     janela_retângulo(jan, sx + 4 - passo, sy + h - 8, 10, 5, 0x6E3212)
@@ -265,15 +319,17 @@ função desenhar_mario_sprite(ponteiro jan, inteiro_64 sx, inteiro_64 sy, intei
     janela_retângulo(jan, sx + 23 + passo, sy + h - 7, 5, 2, 0xAD5E30)
 
 função desenhar_goomba_sprite(ponteiro jan, inteiro_64 sx, inteiro_64 sy, inteiro_64 dp) devolve vazio:
-    janela_retângulo(jan, sx + 11, sy - 3, 14, 2, 0x361204)
-    janela_retângulo(jan, sx + 7, sy - 1, 22, 2, 0x361204)
+    janela_retângulo(jan, sx + 12, sy - 4, 12, 1, 0x361204)
+    janela_retângulo(jan, sx + 9, sy - 3, 18, 2, 0x361204)
+    janela_retângulo(jan, sx + 6, sy - 1, 24, 2, 0x361204)
     janela_retângulo(jan, sx + 4, sy + 1, 28, 3, 0x361204)
     janela_retângulo(jan, sx + 2, sy + 4, 32, 18, 0x4E1C06)
-    janela_retângulo(jan, sx + 11, sy - 2, 14, 2, 0xB8622A)
+    janela_retângulo(jan, sx + 12, sy - 3, 12, 1, 0xC46C32)
+    janela_retângulo(jan, sx + 9, sy - 2, 18, 2, 0xB8622A)
     janela_retângulo(jan, sx + 7, sy, 22, 3, 0xAD5822)
     janela_retângulo(jan, sx + 5, sy + 3, 26, 17, 0x9C4C1C)
     janela_retângulo(jan, sx + 3, sy + 7, 30, 11, 0x9C4C1C)
-    janela_retângulo(jan, sx + 9, sy + 1, 14, 3, 0xDC884E)
+    janela_retângulo(jan, sx + 10, sy + 1, 13, 2, 0xE29258)
     janela_retângulo(jan, sx + 5, sy + 18, 26, 3, 0x7A3812)
 
     janela_retângulo(jan, sx + 6, sy + 21, 24, 13, 0xD8A878)
@@ -309,11 +365,12 @@ função desenhar_goomba_sprite(ponteiro jan, inteiro_64 sx, inteiro_64 sy, inte
     janela_retângulo(jan, sx + 23 - dp, sy + 34, 4, 2, 0x7A4628)
 
 função desenhar_koopa_sprite(ponteiro jan, inteiro_64 sx, inteiro_64 sy, inteiro_64 vx, inteiro_64 dp) devolve vazio:
-    janela_retângulo(jan, sx + 7, sy + 4, 22, 2, 0x08380E)
-    janela_retângulo(jan, sx + 4, sy + 6, 28, 22, 0x08380E)
-    janela_retângulo(jan, sx + 8, sy + 5, 20, 20, 0x1CA82C)
+    janela_retângulo(jan, sx + 9, sy + 3, 18, 2, 0x08380E)
+    janela_retângulo(jan, sx + 6, sy + 5, 24, 2, 0x08380E)
+    janela_retângulo(jan, sx + 4, sy + 7, 28, 20, 0x08380E)
+    janela_retângulo(jan, sx + 9, sy + 4, 18, 20, 0x1CA82C)
     janela_retângulo(jan, sx + 5, sy + 8, 26, 16, 0x1CA82C)
-    janela_retângulo(jan, sx + 9, sy + 6, 16, 5, 0x62EC68)
+    janela_retângulo(jan, sx + 10, sy + 5, 14, 4, 0x62EC68)
     janela_retângulo(jan, sx + 8, sy + 14, 8, 6, 0xF5D048)
     janela_retângulo(jan, sx + 20, sy + 14, 8, 6, 0xF5D048)
     janela_retângulo(jan, sx + 14, sy + 10, 8, 6, 0x34C844)
@@ -342,12 +399,13 @@ função desenhar_koopa_sprite(ponteiro jan, inteiro_64 sx, inteiro_64 sy, intei
     janela_retângulo(jan, sx + 22 - dp, sy + 34, 8, 6, 0xE89C20)
 
 função desenhar_cogumelo_sprite(ponteiro jan, inteiro_64 sx, inteiro_64 sy) devolve vazio:
-    janela_retângulo(jan, sx + 8, sy - 3, 20, 2, 0x480A0A)
-    janela_retângulo(jan, sx + 4, sy - 1, 28, 3, 0x480A0A)
+    janela_retângulo(jan, sx + 10, sy - 4, 16, 1, 0x480A0A)
+    janela_retângulo(jan, sx + 6, sy - 3, 24, 2, 0x480A0A)
+    janela_retângulo(jan, sx + 3, sy - 1, 30, 3, 0x480A0A)
     janela_retângulo(jan, sx + 1, sy + 2, 34, 19, 0x480A0A)
-    janela_retângulo(jan, sx + 8, sy - 2, 20, 2, 0xE82424)
-    janela_retângulo(jan, sx + 5, sy, 26, 4, 0xE82424)
-    janela_retângulo(jan, sx + 2, sy + 4, 32, 16, 0xD81C1C)
+    janela_retângulo(jan, sx + 10, sy - 3, 16, 2, 0xE82424)
+    janela_retângulo(jan, sx + 5, sy - 1, 26, 4, 0xE82424)
+    janela_retângulo(jan, sx + 2, sy + 3, 32, 17, 0xD81C1C)
     janela_retângulo(jan, sx + 11, sy, 12, 3, 0xFF8888)
     janela_retângulo(jan, sx + 5, sy + 6, 8, 8, 0xFFFFFF)
     janela_retângulo(jan, sx + 23, sy + 6, 8, 8, 0xFFFFFF)
@@ -360,3 +418,49 @@ função desenhar_cogumelo_sprite(ponteiro jan, inteiro_64 sx, inteiro_64 sy) de
     janela_retângulo(jan, sx + 21, sy + 25, 1, 2, 0xFFFFFF)
     janela_retângulo(jan, sx + 10, sy + 32, 3, 2, 0xF49090)
     janela_retângulo(jan, sx + 23, sy + 32, 3, 2, 0xF49090)
+
+função desenhar_flor_fogo_sprite(ponteiro jan, inteiro_64 sx, inteiro_64 sy, inteiro_64 quadro) devolve vazio:
+    ; Flor de Fogo animada com pétalas flamejantes, olhos e folhas verdes.
+    inteiro_64 cor_ext = 0xE82424
+    inteiro_64 cor_med = 0xFF8820
+    se ((quadro / 4) resto 2) igual 1:
+        cor_ext = 0xFF7818
+        cor_med = 0xFFD700
+    janela_retângulo(jan, sx + 15, sy + 21, 6, 21, 0x1E781E)
+    janela_retângulo(jan, sx + 16, sy + 21, 4, 21, 0x34C834)
+    janela_retângulo(jan, sx + 5, sy + 28, 11, 8, 0x1E781E)
+    janela_retângulo(jan, sx + 7, sy + 30, 8, 4, 0x58E858)
+    janela_retângulo(jan, sx + 20, sy + 28, 11, 8, 0x1E781E)
+    janela_retângulo(jan, sx + 21, sy + 30, 8, 4, 0x58E858)
+
+    janela_retângulo(jan, sx + 3, sy + 1, 30, 20, 0x580A0A)
+    janela_retângulo(jan, sx + 5, sy + 2, 26, 18, cor_ext)
+    janela_retângulo(jan, sx + 8, sy + 4, 20, 14, cor_med)
+    janela_retângulo(jan, sx + 11, sy + 6, 14, 10, 0xFFF8D0)
+    janela_retângulo(jan, sx + 13, sy + 8, 3, 5, 0x101010)
+    janela_retângulo(jan, sx + 20, sy + 8, 3, 5, 0x101010)
+
+função desenhar_estrela_sprite(ponteiro jan, inteiro_64 sx, inteiro_64 sy, inteiro_64 quadro) devolve vazio:
+    ; Estrela Invencível cintilante com contorno escuro e olhos.
+    inteiro_64 c_est = 0xFFD700
+    se ((quadro / 3) resto 2) igual 1:
+        c_est = 0xFFF060
+    janela_retângulo(jan, sx + 14, sy - 2, 8, 44, 0x7A5408)
+    janela_retângulo(jan, sx + 2, sy + 11, 32, 12, 0x7A5408)
+    janela_retângulo(jan, sx + 6, sy + 22, 24, 16, 0x7A5408)
+    janela_retângulo(jan, sx + 15, sy, 6, 40, c_est)
+    janela_retângulo(jan, sx + 4, sy + 12, 28, 10, c_est)
+    janela_retângulo(jan, sx + 8, sy + 14, 20, 18, c_est)
+    janela_retângulo(jan, sx + 6, sy + 32, 8, 8, c_est)
+    janela_retângulo(jan, sx + 22, sy + 32, 8, 8, c_est)
+    janela_retângulo(jan, sx + 13, sy + 15, 3, 6, 0x101010)
+    janela_retângulo(jan, sx + 20, sy + 15, 3, 6, 0x101010)
+
+função desenhar_bola_fogo_sprite(ponteiro jan, inteiro_64 sx, inteiro_64 sy, inteiro_64 quadro) devolve vazio:
+    inteiro_64 c_f = 0xFF4500
+    se ((quadro / 2) resto 2) igual 1:
+        c_f = 0xFFA500
+    janela_retângulo(jan, sx + 2, sy, 14, 14, c_f)
+    janela_retângulo(jan, sx, sy + 2, 18, 10, c_f)
+    janela_retângulo(jan, sx + 4, sy + 3, 10, 8, 0xFFE248)
+    janela_retângulo(jan, sx + 6, sy + 5, 6, 4, 0xFFFFFF)

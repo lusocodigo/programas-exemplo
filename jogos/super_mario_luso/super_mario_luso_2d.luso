@@ -18,6 +18,9 @@ estrutura Jogador:
     inteiro_64 vy
     inteiro_64 dir
     booleano grande
+    inteiro_64 poder
+    inteiro_64 tempo_estrela
+    booleano fogo_anterior
     booleano no_chao
     booleano salto_anterior
     inteiro_64 coyote
@@ -31,10 +34,19 @@ estrutura Jogador:
 
 estrutura Cogumelo:
     booleano ativo
+    inteiro_64 tipo
     inteiro_64 x
     inteiro_64 y
     inteiro_64 vx
     inteiro_64 vy
+
+estrutura BolaFogo:
+    booleano ativa
+    inteiro_64 x
+    inteiro_64 y
+    inteiro_64 vx
+    inteiro_64 vy
+    inteiro_64 vida
 
 estrutura EfeitoMoeda:
     booleano ativo
@@ -64,12 +76,16 @@ estrutura Jogo:
     lista[inteiro_64] mapa
     Jogador jogador
     Cogumelo cogumelo
+    lista[BolaFogo] bolas_fogo
     lista[Inimigo] inimigos
     EfeitoMoeda efeito_moeda
     lista[Particula] particulas
     lista melodia
     lista baixo
+    lista fanfarra_vitoria
+    lista melodia_derrota
     inteiro_64 indice_nota
+    inteiro_64 indice_fanfarra
     booleano musica_ativa
     booleano tecla_m_anterior
     booleano esq_anterior
@@ -117,6 +133,14 @@ função criar_particulas devolve lista[Particula]:
         i = i + 1
     devolver ps
 
+função criar_bolas_fogo devolve lista[BolaFogo]:
+    lista[BolaFogo] bs = []
+    inteiro_64 i = 0
+    enquanto i menor_que 3:
+        adicionar(bs, BolaFogo(falso, 0, 0, 0, 0, 0))
+        i = i + 1
+    devolver bs
+
 função iniciar_nivel(Jogo j, inteiro_64 num_nivel) devolve vazio:
     DefinicaoNivel def = carregar_nivel(num_nivel)
     j.ecra = 1
@@ -134,26 +158,31 @@ função iniciar_nivel(Jogo j, inteiro_64 num_nivel) devolve vazio:
     j.bump_bx = -1
     j.bump_by = -1
     j.bump_vida = 0
-    j.cogumelo = Cogumelo(falso, 0, 0, 0, 0)
+    j.cogumelo = Cogumelo(falso, 0, 0, 0, 0, 0)
+    j.bolas_fogo = criar_bolas_fogo()
     j.efeito_moeda = EfeitoMoeda(falso, 0, 0, 0)
     j.particulas = criar_particulas()
+    j.indice_fanfarra = 0
 
     inteiro_64 vidas_act = j.jogador.vidas
     se vidas_act menor_ou_igual 0:
         vidas_act = 3
-    j.jogador = Jogador(32, 9 * 16 + 2, 0, 0, 1, falso, verdadeiro, falso, 4, 0, 0, vidas_act, j.jogador.moedas, j.jogador.pontos, falso, falso)
+    j.jogador = Jogador(32, 9 * 16 + 2, 0, 0, 1, falso, 0, 0, falso, verdadeiro, falso, 4, 0, 0, vidas_act, j.jogador.moedas, j.jogador.pontos, falso, falso)
     tocar_efeito(j, 523, 659, 784)
 
 função criar_jogo devolve Jogo:
     DefinicaoNivel def1 = carregar_nivel(1)
-    Jogador jog = Jogador(32, 9 * 16 + 2, 0, 0, 1, falso, verdadeiro, falso, 4, 0, 0, 3, 0, 0, falso, falso)
-    Cogumelo cog = Cogumelo(falso, 0, 0, 0, 0)
+    Jogador jog = Jogador(32, 9 * 16 + 2, 0, 0, 1, falso, 0, 0, falso, verdadeiro, falso, 4, 0, 0, 3, 0, 0, falso, falso)
+    Cogumelo cog = Cogumelo(falso, 0, 0, 0, 0, 0)
+    lista[BolaFogo] bs_fogo = criar_bolas_fogo()
     EfeitoMoeda ef_m = EfeitoMoeda(falso, 0, 0, 0)
     lista[Particula] parts = criar_particulas()
     lista mel = criar_melodia_completa()
     lista bx_mus = criar_baixo_completo()
+    lista fan_v = criar_fanfarra_vitoria()
+    lista mel_d = criar_melodia_derrota()
     inteiro_64 tot = total_niveis()
-    devolver Jogo(0, 1, 1, 1, tot, def1.tema, def1.largura, def1.altura, def1.meta_x, def1.mapa, jog, cog, def1.inimigos, ef_m, parts, mel, bx_mus, 0, verdadeiro, falso, falso, falso, falso, falso, 0, 0, 0, 0, -1, -1, 0, 0, def1.tempo_limite, 0, 0, 4 * 16 + 3)
+    devolver Jogo(0, 1, 1, 1, tot, def1.tema, def1.largura, def1.altura, def1.meta_x, def1.mapa, jog, cog, bs_fogo, def1.inimigos, ef_m, parts, mel, bx_mus, fan_v, mel_d, 0, 0, verdadeiro, falso, falso, falso, falso, falso, 0, 0, 0, 0, -1, -1, 0, 0, def1.tempo_limite, 0, 0, 4 * 16 + 3)
 
 função altura_jogador(Jogador jog) devolve inteiro_64:
     se jog.grande:
@@ -260,11 +289,12 @@ função verificar_coletaveis_e_meta(Jogo j) devolve vazio:
             se_não_se bloco igual 7 e não j.jogador.vitoria:
                 j.jogador.vitoria = verdadeiro
                 j.tempo_vitoria = 0
+                j.indice_fanfarra = 0
                 j.jogador.pontos = j.jogador.pontos + 1000 + j.jogador.vidas * 500 + j.jogador.moedas * 50 + j.tempo_restante * 5
                 se j.nivel_atual maior_ou_igual j.nivel_desbloqueado e j.nivel_desbloqueado menor_que j.total_niveis_disp:
                     j.nivel_desbloqueado = j.nivel_atual + 1
                     j.nivel_selecionado = j.nivel_desbloqueado
-                tocar_efeito(j, 523, 659, 1046)
+                tocar_efeito(j, 784, 1047, 1319)
                 gerar_fogo_artificio(j, j.jogador.x, j.jogador.y - 16)
             bx = bx + 1
         by = by + 1
@@ -288,8 +318,16 @@ função ativar_bloco_por_baixo(Jogo j, inteiro_64 bx, inteiro_64 by) devolve va
         j.cogumelo.ativo = verdadeiro
         j.cogumelo.x = bx * 16 + 2
         j.cogumelo.y = (by - 1) * 16 + 2
-        j.cogumelo.vx = 2
         j.cogumelo.vy = 0
+        se não j.jogador.grande:
+            j.cogumelo.tipo = 0
+            j.cogumelo.vx = 2
+        se_não_se j.jogador.poder menor_que 2:
+            j.cogumelo.tipo = 1
+            j.cogumelo.vx = 0
+        se_não:
+            j.cogumelo.tipo = 2
+            j.cogumelo.vx = 2
         tocar_efeito(j, 523, 659, 784)
     se_não_se bloco igual 2:
         se j.jogador.grande:
@@ -301,15 +339,18 @@ função ativar_bloco_por_baixo(Jogo j, inteiro_64 bx, inteiro_64 by) devolve va
             tocar_efeito(j, 160, 0, 0)
 
 função aplicar_dano(Jogo j, booleano queda_abismo) devolve vazio:
-    se não queda_abismo e j.jogador.invencivel maior_que 0:
+    se não queda_abismo e (j.jogador.invencivel maior_que 0 ou j.jogador.tempo_estrela maior_que 0):
         devolver
     se não queda_abismo e j.jogador.grande:
         j.jogador.grande = falso
+        j.jogador.poder = 0
         j.jogador.y = j.jogador.y + 8
         j.jogador.invencivel = 45
         tocar_efeito(j, 330, 247, 185)
         devolver
     j.jogador.grande = falso
+    j.jogador.poder = 0
+    j.jogador.tempo_estrela = 0
     j.jogador.vidas = j.jogador.vidas - 1
     tocar_efeito(j, 260, 196, 130)
     se j.jogador.vidas maior_que 0:
@@ -322,11 +363,33 @@ função aplicar_dano(Jogo j, booleano queda_abismo) devolve vazio:
         j.jogador.invencivel = 45
     se_não:
         j.jogador.fim_jogo = verdadeiro
+        j.indice_fanfarra = 0
         j.tempo_vitoria = 0
+
+função lancar_bola_fogo(Jogo j) devolve vazio:
+    para_cada BolaFogo b em j.bolas_fogo:
+        se não b.ativa:
+            b.ativa = verdadeiro
+            b.x = j.jogador.x + 6
+            se j.jogador.dir menor_que 0:
+                b.x = j.jogador.x - 4
+            b.y = j.jogador.y + 8
+            b.vx = j.jogador.dir * 5
+            b.vy = 1
+            b.vida = 75
+            tocar_efeito(j, 784, 523, 0)
+            devolver
 
 função atualizar_jogador(Jogo j, booleano esq, booleano dir, booleano saltar, booleano correr) devolve vazio:
     se j.jogador.invencivel maior_que 0:
         j.jogador.invencivel = j.jogador.invencivel - 1
+    se j.jogador.tempo_estrela maior_que 0:
+        j.jogador.tempo_estrela = j.jogador.tempo_estrela - 1
+
+    booleano fogo_novo = correr e não j.jogador.fogo_anterior
+    j.jogador.fogo_anterior = correr
+    se fogo_novo e j.jogador.poder igual 2:
+        lancar_bola_fogo(j)
 
     inteiro_64 vel_max = 4
     se correr:
@@ -434,10 +497,11 @@ função atualizar_cogumelo(Jogo j) devolve vazio:
     se j.cogumelo.vy maior_que 6:
         j.cogumelo.vy = 6
 
-    se não caixa_colide_mapa(j, j.cogumelo.x + j.cogumelo.vx, j.cogumelo.y, 12, 14):
-        j.cogumelo.x = j.cogumelo.x + j.cogumelo.vx
-    se_não:
-        j.cogumelo.vx = 0 - j.cogumelo.vx
+    se j.cogumelo.vx diferente 0:
+        se não caixa_colide_mapa(j, j.cogumelo.x + j.cogumelo.vx, j.cogumelo.y, 12, 14):
+            j.cogumelo.x = j.cogumelo.x + j.cogumelo.vx
+        se_não:
+            j.cogumelo.vx = 0 - j.cogumelo.vx
 
     inteiro_64 passos_y = valor_absoluto(j.cogumelo.vy)
     inteiro_64 dir_y = 1
@@ -448,7 +512,10 @@ função atualizar_cogumelo(Jogo j) devolve vazio:
         se não caixa_colide_mapa(j, j.cogumelo.x, j.cogumelo.y + dir_y, 12, 14):
             j.cogumelo.y = j.cogumelo.y + dir_y
         se_não:
-            j.cogumelo.vy = 0
+            se j.cogumelo.tipo igual 2 e dir_y maior_que 0:
+                j.cogumelo.vy = -7
+            se_não:
+                j.cogumelo.vy = 0
             quebrar
         iy = iy + 1
 
@@ -461,13 +528,60 @@ função atualizar_cogumelo(Jogo j) devolve vazio:
     booleano sobrepoe_y = j.jogador.y menor_que j.cogumelo.y + 14 e j.jogador.y + jh maior_que j.cogumelo.y
     se sobrepoe_x e sobrepoe_y:
         j.cogumelo.ativo = falso
-        se não j.jogador.grande:
-            j.jogador.grande = verdadeiro
-            j.jogador.y = j.jogador.y - 8
-            j.jogador.pontos = j.jogador.pontos + 500
+        se j.cogumelo.tipo igual 2:
+            j.jogador.tempo_estrela = 240
+            j.jogador.pontos = j.jogador.pontos + 1000
+            tocar_efeito(j, 784, 1047, 1568)
+        se_não_se j.cogumelo.tipo igual 1:
+            se não j.jogador.grande:
+                j.jogador.grande = verdadeiro
+                j.jogador.y = j.jogador.y - 8
+            j.jogador.poder = 2
+            j.jogador.pontos = j.jogador.pontos + 750
+            tocar_efeito(j, 659, 880, 1319)
         se_não:
-            j.jogador.pontos = j.jogador.pontos + 300
-        tocar_efeito(j, 523, 784, 1046)
+            se não j.jogador.grande:
+                j.jogador.grande = verdadeiro
+                j.jogador.y = j.jogador.y - 8
+                j.jogador.poder = 1
+                j.jogador.pontos = j.jogador.pontos + 500
+            se_não:
+                j.jogador.pontos = j.jogador.pontos + 300
+            tocar_efeito(j, 523, 784, 1046)
+
+função atualizar_bolas_fogo(Jogo j) devolve vazio:
+    para_cada BolaFogo b em j.bolas_fogo:
+        se não b.ativa:
+            continuar
+        b.vida = b.vida - 1
+        se b.vida menor_ou_igual 0:
+            b.ativa = falso
+            continuar
+        b.vy = b.vy + 1
+        se b.vy maior_que 5:
+            b.vy = 5
+        se não caixa_colide_mapa(j, b.x + b.vx, b.y, 6, 6):
+            b.x = b.x + b.vx
+        se_não:
+            b.ativa = falso
+            continuar
+        se não caixa_colide_mapa(j, b.x, b.y + b.vy, 6, 6):
+            b.y = b.y + b.vy
+        se_não:
+            se b.vy maior_que 0:
+                b.vy = -5
+            se_não:
+                b.vy = 0
+        para_cada Inimigo ini em j.inimigos:
+            se ini.vivo:
+                booleano ac_x = b.x menor_que ini.x + 12 e b.x + 6 maior_que ini.x
+                booleano ac_y = b.y menor_que ini.y + 14 e b.y + 6 maior_que ini.y
+                se ac_x e ac_y:
+                    ini.vivo = falso
+                    b.ativa = falso
+                    j.jogador.pontos = j.jogador.pontos + 250
+                    tocar_efeito(j, 523, 784, 0)
+                    quebrar
 
 função atualizar_inimigos(Jogo j) devolve vazio:
     inteiro_64 jh = altura_jogador(j.jogador)
@@ -501,15 +615,20 @@ função atualizar_inimigos(Jogo j) devolve vazio:
         booleano sobrepoe_x = j.jogador.x menor_que ini.x + 12 e j.jogador.x + 12 maior_que ini.x
         booleano sobrepoe_y = j.jogador.y menor_que ini.y + 14 e j.jogador.y + jh maior_que ini.y
         se sobrepoe_x e sobrepoe_y:
-            booleano pisou = j.jogador.vy maior_que 0 e (j.jogador.y + jh - j.jogador.vy) menor_ou_igual (ini.y + 6)
-            se pisou:
+            se j.jogador.tempo_estrela maior_que 0:
                 ini.vivo = falso
-                j.jogador.vy = -7
-                j.jogador.pontos = j.jogador.pontos + 200
-                tocar_efeito(j, 330, 587, 0)
+                j.jogador.pontos = j.jogador.pontos + 300
+                tocar_efeito(j, 659, 988, 0)
             se_não:
-                ini.vx = 0 - ini.vx
-                aplicar_dano(j, falso)
+                booleano pisou = j.jogador.vy maior_que 0 e (j.jogador.y + jh - j.jogador.vy) menor_ou_igual (ini.y + 6)
+                se pisou:
+                    ini.vivo = falso
+                    j.jogador.vy = -7
+                    j.jogador.pontos = j.jogador.pontos + 200
+                    tocar_efeito(j, 330, 587, 0)
+                se_não:
+                    ini.vx = 0 - ini.vx
+                    aplicar_dano(j, falso)
 
 função atualizar_efeitos(Jogo j) devolve vazio:
     se j.bump_vida maior_que 0:
@@ -532,8 +651,11 @@ função atualizar_efeitos(Jogo j) devolve vazio:
 
     se j.jogador.vitoria e j.altura_bandeira menor_que 9 * 16:
         j.altura_bandeira = j.altura_bandeira + 2
+        se (j.quadro resto 4) igual 0:
+            som_tocar(880 - j.altura_bandeira * 3, 45)
     se j.jogador.vitoria e (j.quadro resto 22) igual 0:
         gerar_fogo_artificio(j, (j.meta_x + 1) * 16, 4 * 16)
+        som_tocar(1319, 60)
 
 função atualizar_audio(Jogo j) devolve vazio:
     ; Canal 1: efeitos sonoros curtos (< 110 ms), em paralelo com a música.
@@ -552,8 +674,22 @@ função atualizar_audio(Jogo j) devolve vazio:
             se j.sfx_passo maior_que 3:
                 j.sfx_passo = 0
 
-    ; Canal 2: música completa multi-secção (melodia + baixo sincronizado >= 110 ms).
-    se não j.musica_ativa ou (j.ecra igual 1 e (j.jogador.vitoria ou j.jogador.fim_jogo)):
+    ; Canal 2: fanfarra da bandeira, melodia de Game Over ou música completa (464 tempos).
+    se não j.musica_ativa:
+        devolver
+    se j.ecra igual 1 e j.jogador.vitoria:
+        se (j.quadro resto 3) igual 0 e j.indice_fanfarra menor_que comprimento(j.fanfarra_vitoria):
+            inteiro_64 fn = j.fanfarra_vitoria[j.indice_fanfarra]
+            se fn maior_que 0:
+                som_tocar(fn, 125)
+            j.indice_fanfarra = j.indice_fanfarra + 1
+        devolver
+    se j.ecra igual 1 e j.jogador.fim_jogo:
+        se (j.quadro resto 5) igual 0 e j.indice_fanfarra menor_que comprimento(j.melodia_derrota):
+            inteiro_64 fd = j.melodia_derrota[j.indice_fanfarra]
+            se fd maior_que 0:
+                som_tocar(fd, 130)
+            j.indice_fanfarra = j.indice_fanfarra + 1
         devolver
     se (j.quadro resto 5) igual 0:
         inteiro_64 n_notas = comprimento(j.melodia)
@@ -869,16 +1005,7 @@ função desenhar_bloco(ponteiro jan, Jogo j, inteiro_64 bx, inteiro_64 by, inte
         janela_retângulo(jan, sx + 6, sy + 39, 3, 3, 0x382410)
         janela_retângulo(jan, sx + 39, sy + 39, 3, 3, 0x382410)
     se_não_se cod igual 5:
-        inteiro_64 lw = 24
-        se ((j.quadro / 5) resto 2) igual 1:
-            lw = 12
-        inteiro_64 mx = sx + 24 - lw / 2
-        janela_retângulo(jan, mx - 3, sy + 6, lw + 6, 36, 0x9A6E04)
-        janela_retângulo(jan, mx, sy + 9, lw, 30, 0xFFD700)
-        janela_retângulo(jan, mx + 3, sy + 15, lw / 2, 18, 0xFFF8DC)
-        se lw maior_que 16:
-            janela_retângulo(jan, sx + 21, sy + 17, 3, 14, 0xB8860B)
-            janela_retângulo(jan, sx + 21, sy + 28, 7, 3, 0xB8860B)
+        desenhar_moeda_brasao_luso(jan, sx, sy, j.quadro)
     se_não_se cod igual 6:
         booleano tem_esq = bx maior_que 0 e obter_bloco(j, bx - 1, by) igual 6
         booleano tem_dir = bx + 1 menor_que j.largura e obter_bloco(j, bx + 1, by) igual 6
@@ -945,7 +1072,17 @@ função desenhar_cogumelo(ponteiro jan, Jogo j) devolve vazio:
         devolver
     inteiro_64 sx = (j.cogumelo.x - j.camara_x) * 3
     inteiro_64 sy = j.cogumelo.y * 3
-    desenhar_cogumelo_sprite(jan, sx, sy)
+    se j.cogumelo.tipo igual 2:
+        desenhar_estrela_sprite(jan, sx, sy, j.quadro)
+    se_não_se j.cogumelo.tipo igual 1:
+        desenhar_flor_fogo_sprite(jan, sx, sy, j.quadro)
+    se_não:
+        desenhar_cogumelo_sprite(jan, sx, sy)
+
+função desenhar_bolas_fogo(ponteiro jan, Jogo j) devolve vazio:
+    para_cada BolaFogo b em j.bolas_fogo:
+        se b.ativa:
+            desenhar_bola_fogo_sprite(jan, (b.x - j.camara_x) * 3, b.y * 3, j.quadro)
 
 função desenhar_inimigos(ponteiro jan, Jogo j) devolve vazio:
     inteiro_64 passo = (j.quadro / 5) resto 2
@@ -971,14 +1108,15 @@ função desenhar_jogador(ponteiro jan, Jogo j) devolve vazio:
     inteiro_64 sx = (j.jogador.x - j.camara_x) * 3
     inteiro_64 sy = j.jogador.y * 3
     inteiro_64 h = altura_jogador(j.jogador) * 3
-    desenhar_mario_sprite(jan, sx, sy, h, j.jogador.dir, j.jogador.no_chao, j.jogador.vx, j.quadro)
+    desenhar_mario_sprite(jan, sx, sy, h, j.jogador.dir, j.jogador.no_chao, j.jogador.vx, j.quadro, j.jogador.poder, j.jogador.tempo_estrela)
 
 função desenhar_efeitos(ponteiro jan, Jogo j) devolve vazio:
     se j.efeito_moeda.ativo:
         inteiro_64 mx = (j.efeito_moeda.x - j.camara_x) * 3
         inteiro_64 my = j.efeito_moeda.y * 3
-        janela_retângulo(jan, mx, my, 12, 24, 0xFFD700)
-        janela_retângulo(jan, mx + 3, my + 3, 6, 18, 0xFFF8DC)
+        janela_retângulo(jan, mx - 2, my, 16, 20, 0x0B4B3C)
+        janela_retângulo(jan, mx, my + 2, 12, 14, 0xE5B94E)
+        janela_retângulo(jan, mx + 2, my + 4, 8, 10, 0x0D9488)
 
     para_cada Particula p em j.particulas:
         se p.ativa:
@@ -1003,8 +1141,10 @@ função desenhar_hud(ponteiro jan, Jogo j) devolve vazio:
 
     desenhar_digito(jan, 132, 13, j.nivel_atual, 0x80E0FF)
 
-    janela_retângulo(jan, 180, 12, 12, 18, 0xFFD700)
-    janela_retângulo(jan, 183, 15, 6, 12, 0xFFF8DC)
+    janela_retângulo(jan, 178, 11, 16, 12, 0xE5B94E)
+    janela_retângulo(jan, 180, 23, 12, 5, 0xE5B94E)
+    janela_retângulo(jan, 183, 28, 6, 3, 0xE5B94E)
+    janela_retângulo(jan, 180, 13, 12, 10, 0x0D9488)
     desenhar_numero(jan, 201, 13, j.jogador.moedas, 2, 0xFFD700)
     desenhar_numero(jan, 270, 13, j.jogador.pontos, 5, 0xFFFFFF)
 
@@ -1100,7 +1240,7 @@ função desenhar_mapa_mundo(ponteiro jan, Jogo j) devolve vazio:
             janela_retângulo(jan, nx - 5, ny - 22, 9, 9, 0xFFD700)
 
         se sel:
-            desenhar_mario_sprite(jan, nx - 18, ny - 80, 42, 1, verdadeiro, 0, j.quadro)
+            desenhar_mario_sprite(jan, nx - 18, ny - 80, 42, 1, verdadeiro, 0, j.quadro, 0, 0)
 
         i = i + 1
 
@@ -1143,6 +1283,7 @@ função desenhar_tudo(ponteiro jan, Jogo j) devolve vazio:
 
     desenhar_efeitos(jan, j)
     desenhar_cogumelo(jan, j)
+    desenhar_bolas_fogo(jan, j)
     desenhar_inimigos(jan, j)
     desenhar_jogador(jan, j)
     desenhar_hud(jan, j)
@@ -1207,13 +1348,14 @@ função principal devolve inteiro_64:
 
             se jogo.jogador.vitoria ou jogo.jogador.fim_jogo:
                 jogo.tempo_vitoria = jogo.tempo_vitoria + 1
-                se jogo.tempo_vitoria maior_que 75 ou (confirmar e jogo.tempo_vitoria maior_que 20):
+                se jogo.tempo_vitoria maior_que 110 ou (confirmar e jogo.tempo_vitoria maior_que 30):
                     jogo.ecra = 0
             se_não:
                 booleano correr = tecla_premida(16)
                 atualizar_jogador(jogo, esq, dir, saltar, correr)
                 se não jogo.jogador.vitoria e não jogo.jogador.fim_jogo:
                     atualizar_cogumelo(jogo)
+                    atualizar_bolas_fogo(jogo)
                     atualizar_inimigos(jogo)
                 se (jogo.quadro resto 30) igual 29 e jogo.tempo_restante maior_que 0:
                     jogo.tempo_restante = jogo.tempo_restante - 1

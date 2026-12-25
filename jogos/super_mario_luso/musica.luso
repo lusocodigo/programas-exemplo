@@ -80,3 +80,11 @@ função criar_baixo_completo devolve lista:
     anexar_trecho(bx, b_sec_d1)
     anexar_trecho(bx, b_sec_d2)
     devolver bx
+
+função criar_fanfarra_vitoria devolve lista:
+    ; Arpejos ascendentes clássicos ao concluir o nível na bandeira.
+    devolver [392, 523, 659, 784, 1047, 1319, 1568, 0, 1319, 0, 415, 523, 622, 831, 1047, 1245, 1661, 0, 1245, 0, 466, 587, 698, 932, 1175, 1397, 1865, 1865, 1865, 2093]
+
+função criar_melodia_derrota devolve lista:
+    ; Cadência descendente clássica de fim de jogo.
+    devolver [523, 0, 392, 0, 330, 0, 440, 494, 440, 415, 466, 415, 392, 349, 392, 0]
