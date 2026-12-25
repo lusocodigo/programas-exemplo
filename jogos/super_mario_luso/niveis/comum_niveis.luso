@@ -36,6 +36,9 @@ estrutura Inimigo:
     inteiro_64 vy
     inteiro_64 tipo
     inteiro_64 esmagado
+    inteiro_64 estado_casco
+    inteiro_64 tempo_reviver
+    inteiro_64 cooldown_chute
 
 estrutura DefinicaoNivel:
     inteiro_64 numero
@@ -100,4 +103,4 @@ função colocar_bandeira(lista[inteiro_64] mapa, inteiro_64 largura, inteiro_64
         by = by + 1
 
 função adicionar_inimigo(lista[Inimigo] lista_ini, inteiro_64 bx, inteiro_64 by, inteiro_64 vx, inteiro_64 tipo) devolve vazio:
-    adicionar(lista_ini, Inimigo(verdadeiro, bx * 16, by * 16 + 2, vx, 0, tipo, 0))
+    adicionar(lista_ini, Inimigo(verdadeiro, bx * 16, by * 16 + 2, vx, 0, tipo, 0, 0, 0, 0))

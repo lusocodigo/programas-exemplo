@@ -333,6 +333,8 @@ função desenhar_inimigos(ponteiro jan, Jogo j) devolve vazio:
 
         se ini.esmagado maior_que 0:
             desenhar_goomba_esmagado_sprite(jan, sx, sy)
+        se_não_se ini.tipo igual 1 e ini.estado_casco maior_que 0:
+            desenhar_casco_koopa_sprite(jan, sx, sy, ini.estado_casco, ini.tempo_reviver, j.quadro)
         se_não_se ini.tipo igual 1:
             desenhar_koopa_sprite(jan, sx, sy, ini.vx, dp)
         se_não:

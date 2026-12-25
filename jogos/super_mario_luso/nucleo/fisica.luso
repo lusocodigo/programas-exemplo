@@ -162,12 +162,14 @@ função aplicar_dano(Jogo j, booleano queda_abismo) devolve vazio:
     se não queda_abismo e j.jogador.grande:
         j.jogador.grande = falso
         j.jogador.poder = 0
+        j.jogador.segurando_casco = falso
         j.jogador.y = j.jogador.y + 8
         j.jogador.invencivel = 45
         tocar_efeito(j, 330, 247, 185)
         devolver
     j.jogador.grande = falso
     j.jogador.poder = 0
+    j.jogador.segurando_casco = falso
     j.jogador.tempo_estrela = 0
     j.jogador.vidas = j.jogador.vidas - 1
     tocar_efeito(j, 260, 196, 130)
@@ -496,7 +498,7 @@ função atualizar_bolas_fogo(Jogo j) devolve vazio:
                     tocar_efeito(j, 523, 784, 0)
                     quebrar
 
-função atualizar_inimigos(Jogo j) devolve vazio:
+função atualizar_inimigos(Jogo j, booleano correr) devolve vazio:
     inteiro_64 jh = altura_jogador(j.jogador)
     para_cada Inimigo ini em j.inimigos:
         se ini.esmagado maior_que 0:
@@ -507,14 +509,58 @@ função atualizar_inimigos(Jogo j) devolve vazio:
         se não ini.vivo:
             continuar
 
+        se ini.cooldown_chute maior_que 0:
+            ini.cooldown_chute = ini.cooldown_chute - 1
+
+        se ini.estado_casco igual 3:
+            se não j.jogador.segurando_casco:
+                ini.estado_casco = 1
+                ini.vx = 0
+                ini.tempo_reviver = 180
+                ini.cooldown_chute = 10
+                continuar
+            ini.x = j.jogador.x + j.jogador.dir * 10
+            ini.y = j.jogador.y + jh - 14
+            para_cada Inimigo outro em j.inimigos:
+                se outro.vivo e outro.esmagado igual 0 e outro.estado_casco diferente 3:
+                    booleano bat_x = ini.x menor_que outro.x + 12 e ini.x + 12 maior_que outro.x
+                    booleano bat_y = ini.y menor_que outro.y + 14 e ini.y + 14 maior_que outro.y
+                    se bat_x e bat_y:
+                        outro.vivo = falso
+                        j.jogador.pontos = j.jogador.pontos + 200
+                        tocar_efeito(j, 523, 784, 0)
+            se não correr:
+                ini.estado_casco = 2
+                ini.vx = j.jogador.dir * 6
+                ini.cooldown_chute = 10
+                j.jogador.segurando_casco = falso
+                j.jogador.tempo_disparo = 8
+                tocar_efeito(j, 523, 784, 0)
+            continuar
+
         ini.vy = ini.vy + 1
         se ini.vy maior_que 6:
             ini.vy = 6
 
-        se não caixa_colide_mapa(j, ini.x + ini.vx, ini.y, 12, 14):
-            ini.x = ini.x + ini.vx
-        se_não:
-            ini.vx = 0 - ini.vx
+        se ini.estado_casco igual 0:
+            se não caixa_colide_mapa(j, ini.x + ini.vx, ini.y, 12, 14):
+                ini.x = ini.x + ini.vx
+            se_não:
+                ini.vx = 0 - ini.vx
+        se_não_se ini.estado_casco igual 2:
+            inteiro_64 passos_sx = valor_absoluto(ini.vx)
+            inteiro_64 dir_sx = 1
+            se ini.vx menor_que 0:
+                dir_sx = -1
+            inteiro_64 ix = 0
+            enquanto ix menor_que passos_sx:
+                se não caixa_colide_mapa(j, ini.x + dir_sx, ini.y, 12, 14):
+                    ini.x = ini.x + dir_sx
+                se_não:
+                    ini.vx = 0 - ini.vx
+                    tocar_efeito(j, 220, 0, 0)
+                    quebrar
+                ix = ix + 1
 
         inteiro_64 passos_y = valor_absoluto(ini.vy)
         inteiro_64 iy = 0
@@ -530,6 +576,23 @@ função atualizar_inimigos(Jogo j) devolve vazio:
             ini.vivo = falso
             continuar
 
+        se ini.estado_casco igual 1:
+            ini.tempo_reviver = ini.tempo_reviver - 1
+            se ini.tempo_reviver menor_ou_igual 0:
+                ini.estado_casco = 0
+                ini.vx = -1
+                ini.tempo_reviver = 0
+
+        se ini.estado_casco igual 2:
+            para_cada Inimigo outro em j.inimigos:
+                se outro.vivo e outro.esmagado igual 0 e outro.estado_casco diferente 3 e (outro.x diferente ini.x ou outro.y diferente ini.y):
+                    booleano col_x = ini.x menor_que outro.x + 12 e ini.x + 12 maior_que outro.x
+                    booleano col_y = ini.y menor_que outro.y + 14 e ini.y + 14 maior_que outro.y
+                    se col_x e col_y:
+                        outro.vivo = falso
+                        j.jogador.pontos = j.jogador.pontos + 200
+                        tocar_efeito(j, 523, 784, 0)
+
         booleano sobrepoe_x = j.jogador.x menor_que ini.x + 12 e j.jogador.x + 12 maior_que ini.x
         booleano sobrepoe_y = j.jogador.y menor_que ini.y + 14 e j.jogador.y + jh maior_que ini.y
         se sobrepoe_x e sobrepoe_y:
@@ -537,15 +600,48 @@ função atualizar_inimigos(Jogo j) devolve vazio:
                 ini.vivo = falso
                 j.jogador.pontos = j.jogador.pontos + 300
                 tocar_efeito(j, 659, 988, 0)
+            se_não_se ini.estado_casco igual 1:
+                se ini.cooldown_chute igual 0:
+                    se correr e não j.jogador.segurando_casco:
+                        ini.estado_casco = 3
+                        ini.vx = 0
+                        ini.vy = 0
+                        j.jogador.segurando_casco = verdadeiro
+                        tocar_efeito(j, 440, 587, 0)
+                    se_não:
+                        ini.estado_casco = 2
+                        ini.cooldown_chute = 10
+                        se j.jogador.x + 6 menor_que ini.x + 6:
+                            ini.vx = 6
+                        se_não:
+                            ini.vx = -6
+                        j.jogador.tempo_disparo = 6
+                        tocar_efeito(j, 440, 659, 0)
+            se_não_se ini.estado_casco igual 2:
+                booleano pisou_c = j.jogador.vy maior_que 0 e (j.jogador.y + jh - j.jogador.vy) menor_ou_igual (ini.y + 6)
+                se pisou_c:
+                    ini.estado_casco = 1
+                    ini.vx = 0
+                    ini.tempo_reviver = 180
+                    ini.cooldown_chute = 8
+                    j.jogador.vy = -7
+                    j.jogador.pontos = j.jogador.pontos + 100
+                    tocar_efeito(j, 330, 587, 0)
+                se_não_se ini.cooldown_chute igual 0:
+                    aplicar_dano(j, falso)
             se_não:
                 booleano pisou = j.jogador.vy maior_que 0 e (j.jogador.y + jh - j.jogador.vy) menor_ou_igual (ini.y + 6)
                 se pisou:
                     se ini.tipo igual 0:
                         ini.esmagado = 14
+                        j.jogador.pontos = j.jogador.pontos + 200
                     se_não:
-                        ini.vivo = falso
+                        ini.estado_casco = 1
+                        ini.vx = 0
+                        ini.tempo_reviver = 180
+                        ini.cooldown_chute = 8
+                        j.jogador.pontos = j.jogador.pontos + 100
                     j.jogador.vy = -7
-                    j.jogador.pontos = j.jogador.pontos + 200
                     tocar_efeito(j, 330, 587, 0)
                 se_não:
                     ini.vx = 0 - ini.vx

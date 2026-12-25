@@ -89,7 +89,7 @@ função principal devolve inteiro_64:
                 se não jogo.jogador.vitoria e não jogo.jogador.fim_jogo:
                     atualizar_cogumelo(jogo)
                     atualizar_bolas_fogo(jogo)
-                    atualizar_inimigos(jogo)
+                    atualizar_inimigos(jogo, correr)
                 se (jogo.quadro resto 30) igual 29 e jogo.tempo_restante maior_que 0:
                     jogo.tempo_restante = jogo.tempo_restante - 1
                     se jogo.tempo_restante igual 0:

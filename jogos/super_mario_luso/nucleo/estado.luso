@@ -30,6 +30,7 @@ estrutura Jogador:
     inteiro_64 pontos
     booleano vitoria
     booleano fim_jogo
+    booleano segurando_casco
 
 estrutura Cogumelo:
     booleano ativo
@@ -166,12 +167,12 @@ função iniciar_nivel(Jogo j, inteiro_64 num_nivel) devolve vazio:
     inteiro_64 vidas_act = j.jogador.vidas
     se vidas_act menor_ou_igual 0:
         vidas_act = 3
-    j.jogador = Jogador(32, 9 * 16 + 2, 0, 0, 1, falso, 0, 0, falso, falso, falso, falso, falso, 0, 0, falso, 0, verdadeiro, falso, 4, 0, 0, vidas_act, j.jogador.moedas, j.jogador.pontos, falso, falso)
+    j.jogador = Jogador(32, 9 * 16 + 2, 0, 0, 1, falso, 0, 0, falso, falso, falso, falso, falso, 0, 0, falso, 0, verdadeiro, falso, 4, 0, 0, vidas_act, j.jogador.moedas, j.jogador.pontos, falso, falso, falso)
     tocar_efeito(j, 523, 659, 784)
 
 função criar_jogo devolve Jogo:
     DefinicaoNivel def1 = carregar_nivel(1)
-    Jogador jog = Jogador(32, 9 * 16 + 2, 0, 0, 1, falso, 0, 0, falso, falso, falso, falso, falso, 0, 0, falso, 0, verdadeiro, falso, 4, 0, 0, 3, 0, 0, falso, falso)
+    Jogador jog = Jogador(32, 9 * 16 + 2, 0, 0, 1, falso, 0, 0, falso, falso, falso, falso, falso, 0, 0, falso, 0, verdadeiro, falso, 4, 0, 0, 3, 0, 0, falso, falso, falso)
     Cogumelo cog = Cogumelo(falso, 0, 0, 0, 0, 0)
     lista[BolaFogo] bs_fogo = criar_bolas_fogo()
     EfeitoMoeda ef_m = EfeitoMoeda(falso, 0, 0, 0)

@@ -278,6 +278,33 @@ função desenhar_koopa_sprite(ponteiro jan, inteiro_64 sx, inteiro_64 sy, intei
     janela_retângulo(jan, sx + 21 - dp, sy + 33, 10, 9, 0x8A5208)
     janela_retângulo(jan, sx + 22 - dp, sy + 34, 8, 6, 0xE89C20)
 
+função desenhar_casco_koopa_sprite(ponteiro jan, inteiro_64 sx, inteiro_64 sy, inteiro_64 estado, inteiro_64 tempo_reviver, inteiro_64 quadro) devolve vazio:
+    inteiro_64 treme = 0
+    se estado igual 1 e tempo_reviver menor_que 60:
+        se ((quadro / 2) resto 2) igual 0:
+            treme = -2
+        se_não:
+            treme = 2
+
+    inteiro_64 cx = sx + treme
+    inteiro_64 cy = sy + 8
+    janela_retângulo(jan, cx + 6, cy + 2, 24, 3, 0x08380E)
+    janela_retângulo(jan, cx + 3, cy + 5, 30, 18, 0x08380E)
+    janela_retângulo(jan, cx + 7, cy + 3, 22, 18, 0x1CA82C)
+    janela_retângulo(jan, cx + 4, cy + 6, 28, 13, 0x1CA82C)
+    janela_retângulo(jan, cx + 8, cy + 4, 18, 4, 0x62EC68)
+    janela_retângulo(jan, cx + 7, cy + 12, 8, 5, 0xF5D048)
+    janela_retângulo(jan, cx + 21, cy + 12, 8, 5, 0xF5D048)
+    janela_retângulo(jan, cx + 14, cy + 9, 8, 5, 0x34C844)
+    janela_retângulo(jan, cx + 3, cy + 19, 30, 3, 0xFFFFFF)
+    janela_retângulo(jan, cx + 5, cy + 22, 26, 4, 0xF6DFA8)
+    janela_retângulo(jan, cx + 8, cy + 24, 20, 2, 0xD4B878)
+
+    se estado igual 1 e tempo_reviver menor_que 60:
+        se ((quadro / 4) resto 2) igual 0:
+            janela_retângulo(jan, cx + 4, cy + 18, 5, 5, 0xF6DFA8)
+            janela_retângulo(jan, cx + 27, cy + 18, 5, 5, 0xF6DFA8)
+
 função desenhar_cogumelo_sprite(ponteiro jan, inteiro_64 sx, inteiro_64 sy) devolve vazio:
     janela_retângulo(jan, sx + 10, sy - 4, 16, 1, 0x480A0A)
     janela_retângulo(jan, sx + 6, sy - 3, 24, 2, 0x480A0A)
