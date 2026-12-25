@@ -1,8 +1,8 @@
 ; ============================================================================
 ; Super Mário Luso — Jogo de Plataformas na Consola em LusoCódigo (Nível 3)
 ; ============================================================================
-; Homenagem pedagógica ao clássico Mundo 1-1, escrita a 100% em Português
-; Clássico sem dependências externas.
+; Homenagem pedagógica ao clássico Mundo 1-1, escrita em LusoCódigo
+; (linguagem 100% Português), sem dependências externas.
 ;
 ; Códigos dos blocos do mapa:
 ;   0 = Ar (vazio)

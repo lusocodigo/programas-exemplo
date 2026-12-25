@@ -3,7 +3,7 @@
 [![Linguagem LusoCódigo](https://img.shields.io/badge/LusoC%C3%B3digo-%3E%3D0.3.0-0d9488)](https://github.com/lusocodigo/lusocodigo)
 [![Licença MIT](https://img.shields.io/badge/licen%C3%A7a-MIT-green)](LICENSE)
 
-Repositório oficial de programas de exemplo, jogos e demonstrações escritos em **LusoCódigo** (`100% Português Clássico`), com compilação direta para executáveis nativos sem dependências externas.
+Repositório oficial de programas de exemplo, jogos e demonstrações escritos em **LusoCódigo** (linguagem 100% Português), com compilação direta para executáveis nativos sem dependências externas.
 
 ---
 
@@ -75,6 +75,6 @@ chmod +x super_mario_luso
 
 Contribuições com novos jogos, utilitários e desafios pedagógicos em LusoCódigo são muito bem-vindas:
 
-1. Escreve todo o código, comentários e documentação em **Português Clássico** e em **minúsculas** para diretivas, palavras-chave e identificadores.
+1. Escreve todo o código, comentários e documentação em **LusoCódigo (linguagem 100% Português)** e em **minúsculas** para diretivas, palavras-chave e identificadores.
 2. Verifica o programa com `lusocodigo verificar <ficheiro.luso>` e testa a compilação nativa antes de abrir um Pedido de Integração (*Pull Request*).
 3. Inclui um `README.md` na pasta do programa a explicar o objetivo e como jogar ou utilizar.
