@@ -15,7 +15,7 @@ RAIZ_JOGO = Path(__file__).resolve().parent
 FONTE_LUSO = RAIZ_JOGO / "super_mario_luso_2d.luso"
 DESTINO_SITE = Path(r"c:\Users\JPara\Desktop\lusocodigo.github.io\jogos\super-mario-luso")
 PASTA_DOWNLOADS = DESTINO_SITE / "downloads"
-FAVICON_ORIGEM = Path(r"c:\Users\JPara\Desktop\lusocodigo.github.io\favicon.png")
+ICONE_ORIGEM = Path(r"c:\Users\JPara\Desktop\lusocodigo.github.io\assets\mario_luso_icone.png")
 URL_BASE_DOWNLOADS = "https://lusocodigo.org/jogos/super-mario-luso/downloads"
 
 
@@ -35,9 +35,9 @@ def sha256_ficheiro(caminho: Path) -> str:
 
 
 def gerar_icones_lusocodigo(pasta: Path) -> tuple[Path, Path]:
-    png_dest = pasta / "lusocodigo.png"
-    ico_dest = pasta / "lusocodigo.ico"
-    shutil.copy2(FAVICON_ORIGEM, png_dest)
+    png_dest = pasta / "mario_luso.png"
+    ico_dest = pasta / "mario_luso.ico"
+    shutil.copy2(ICONE_ORIGEM, png_dest)
     png_bytes = png_dest.read_bytes()
     larg, alt = struct.unpack(">II", png_bytes[16:24])
     w_byte = 0 if larg >= 256 else larg
@@ -119,7 +119,7 @@ def aplicar_patch_html_web(caminho_html: Path, versao: str) -> None:
 
 def main() -> int:
     PASTA_DOWNLOADS.mkdir(parents=True, exist_ok=True)
-    versao = datetime.now(timezone.utc).strftime("%Y.%m.%d.%H%M")
+    versao = datetime.now(timezone.utc).strftime("v1.0-%Y%m%d-%H%M")
 
     executar(["lusocodigo", "verificar", str(FONTE_LUSO)])
 
@@ -141,6 +141,7 @@ def main() -> int:
         "versao": versao,
         "publicado_em_utc": datetime.now(timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ"),
         "web_url": "https://lusocodigo.org/jogos/super-mario-luso/",
+        "url_web_standalone": "https://lusocodigo.org/jogos/super-mario-luso/index.html",
         "icone_ico": f"{URL_BASE_DOWNLOADS}/{ico_saida.name}",
         "icone_png": f"{URL_BASE_DOWNLOADS}/{png_saida.name}",
         "plataformas": {
