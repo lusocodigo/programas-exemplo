@@ -1,0 +1,90 @@
+; ============================================================================
+; Nível 8 — Deserto das Pirâmides (Tema 8: Deserto, inspirado no Mundo 2 de SMB3)
+; ============================================================================
+
+função construir_nivel_08 devolve DefinicaoNivel:
+    inteiro_64 largura = 232
+    inteiro_64 altura = 12
+    lista[inteiro_64] mapa = criar_mapa_vazio(largura, altura)
+
+    ; Troços arenosos separados por fossos de areia movediça.
+    colocar_chao(mapa, largura, 0, 34)
+    colocar_chao(mapa, largura, 37, 68)
+    colocar_chao(mapa, largura, 72, 108)
+    colocar_chao(mapa, largura, 112, 150)
+    colocar_chao(mapa, largura, 153, 207)
+
+    ; Oásis inicial com blocos surpresa, poder e dois canos.
+    mapa[indice_mapa(largura, 11, 7)] = 3
+    mapa[indice_mapa(largura, 15, 7)] = 2
+    mapa[indice_mapa(largura, 16, 7)] = 9
+    mapa[indice_mapa(largura, 17, 7)] = 2
+    mapa[indice_mapa(largura, 16, 4)] = 3
+    colocar_cano(mapa, largura, 23, 2)
+    colocar_cano(mapa, largura, 28, 3)
+
+    ; Primeira pirâmide dupla e plataformas altas com moedas.
+    colocar_arco_moedas(mapa, largura, 35, 6)
+    colocar_escada(mapa, largura, 40, 4)
+    colocar_escada_descida(mapa, largura, 45, 4)
+    preencher_faixa(mapa, largura, 4, 42, 46, 5)
+    preencher_faixa(mapa, largura, 7, 54, 62, 2)
+    mapa[indice_mapa(largura, 58, 7)] = 3
+    preencher_faixa(mapa, largura, 4, 56, 60, 5)
+
+    ; Vale das esfinges com estrela, bloco multi-moedas e cano secreto.
+    colocar_arco_moedas(mapa, largura, 69, 6)
+    preencher_faixa(mapa, largura, 7, 76, 82, 2)
+    mapa[indice_mapa(largura, 79, 7)] = 12
+    preencher_faixa(mapa, largura, 4, 78, 80, 5)
+    mapa[indice_mapa(largura, 87, 7)] = 13
+    colocar_cano_tunel(mapa, largura, 94, 2)
+    mapa[indice_mapa(largura, 99, 4)] = 11
+    preencher_faixa(mapa, largura, 7, 100, 105, 8)
+
+    ; Dunas escalonadas, cano alto e corredor de tijolos.
+    colocar_arco_moedas(mapa, largura, 109, 6)
+    colocar_escada(mapa, largura, 115, 4)
+    colocar_escada_descida(mapa, largura, 120, 4)
+    colocar_cano(mapa, largura, 126, 3)
+    preencher_faixa(mapa, largura, 7, 134, 141, 2)
+    mapa[indice_mapa(largura, 137, 7)] = 9
+    mapa[indice_mapa(largura, 138, 7)] = 3
+    preencher_faixa(mapa, largura, 4, 136, 139, 5)
+    colocar_escada(mapa, largura, 145, 4)
+
+    ; Grande pirâmide final, bandeira em x=194 e sala bónus em x=210.
+    colocar_arco_moedas(mapa, largura, 151, 5)
+    preencher_faixa(mapa, largura, 7, 162, 169, 2)
+    mapa[indice_mapa(largura, 165, 7)] = 3
+    colocar_cano(mapa, largura, 176, 2)
+    colocar_escada_final(mapa, largura, 181, 6)
+    colocar_bandeira(mapa, largura, 194)
+    colocar_sala_bonus(mapa, largura, 210)
+
+    lista[Inimigo] inimigos = []
+    adicionar_planta_cano(inimigos, 28, 3)
+    adicionar_planta_cano(inimigos, 126, 3)
+    adicionar_planta_cano(inimigos, 176, 2)
+    adicionar_inimigo(inimigos, 18, 9, -1, 0)
+    adicionar_inimigo(inimigos, 21, 9, -1, 1)
+    adicionar_inimigo(inimigos, 51, 9, -1, 0)
+    adicionar_inimigo(inimigos, 58, 6, 1, 2)
+    adicionar_inimigo(inimigos, 64, 9, -1, 1)
+    adicionar_inimigo(inimigos, 74, 9, -1, 3)
+    adicionar_inimigo(inimigos, 79, 6, -1, 0)
+    adicionar_inimigo(inimigos, 84, 9, -1, 2)
+    adicionar_inimigo(inimigos, 90, 9, -1, 1)
+    adicionar_inimigo(inimigos, 102, 6, -1, 2)
+    adicionar_inimigo(inimigos, 113, 9, -1, 0)
+    adicionar_inimigo(inimigos, 130, 9, -1, 3)
+    adicionar_inimigo(inimigos, 137, 6, 1, 1)
+    adicionar_inimigo(inimigos, 143, 9, -1, 0)
+    adicionar_inimigo(inimigos, 159, 9, -1, 2)
+    adicionar_inimigo(inimigos, 165, 6, 1, 0)
+    adicionar_inimigo(inimigos, 172, 9, -1, 3)
+    adicionar_inimigo(inimigos, 179, 9, -1, 1)
+    adicionar_inimigo(inimigos, 190, 9, -1, 0)
+    adicionar_inimigo(inimigos, 198, 9, -1, 2)
+
+    devolver DefinicaoNivel(8, 8, largura, altura, 194, 400, mapa, inimigos, 210, 156)

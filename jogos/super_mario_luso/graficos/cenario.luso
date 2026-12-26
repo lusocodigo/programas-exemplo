@@ -61,6 +61,20 @@ função desenhar_fundo(ponteiro jan, Jogo j) devolve vazio:
         c4 = 0x6B0F1A
         c5 = 0x881322
         c6 = 0x991B1B
+    se_não_se j.tema igual 8:
+        c1 = 0x1E56A0
+        c2 = 0x3578C6
+        c3 = 0x60A5E6
+        c4 = 0xB8D8F2
+        c5 = 0xFCD38D
+        c6 = 0xFDE68A
+    se_não_se j.tema igual 9:
+        c1 = 0x090D1A
+        c2 = 0x111A30
+        c3 = 0x1A2744
+        c4 = 0x27395C
+        c5 = 0x364C74
+        c6 = 0x4A628C
 
     sistema_limpar_janela(jan, c1)
     desenhar_degrade_vertical(jan, 0, 0, 960, 96, c1, c2, 8)
@@ -72,20 +86,24 @@ função desenhar_fundo(ponteiro jan, Jogo j) devolve vazio:
 
     inteiro_64 cam3 = j.camara_x * 3
 
-    se j.tema igual 1 ou j.tema igual 2 ou j.tema igual 4:
+    se j.tema igual 1 ou j.tema igual 2 ou j.tema igual 4 ou j.tema igual 8:
         inteiro_64 cor_sol = 0xFCE040
         se j.tema igual 2:
             cor_sol = 0xFF8830
+        se_não_se j.tema igual 8:
+            cor_sol = 0xFEF08A
         desenhar_elipse(jan, 846, 90, 84, 84, misturar_cores(c3, cor_sol, 1, 8))
         desenhar_elipse(jan, 846, 90, 68, 68, misturar_cores(c3, cor_sol, 2, 8))
         desenhar_elipse(jan, 846, 90, 54, 54, misturar_cores(c3, cor_sol, 4, 8))
         desenhar_elipse(jan, 846, 90, 42, 42, misturar_cores(c3, cor_sol, 6, 8))
         desenhar_esfera(jan, 846, 90, 32, 32, cor_sol)
         desenhar_elipse(jan, 836, 80, 12, 12, 0xFFF6B0)
-    se_não_se j.tema igual 5 ou j.tema igual 6 ou j.tema igual 7:
+    se_não_se j.tema igual 5 ou j.tema igual 6 ou j.tema igual 7 ou j.tema igual 9:
         inteiro_64 cor_lua = 0xE6ECFA
         se j.tema igual 7:
             cor_lua = 0xFCA5A5
+        se_não_se j.tema igual 9:
+            cor_lua = 0xCBD5E1
         desenhar_elipse(jan, 846, 90, 70, 70, misturar_cores(c3, cor_lua, 1, 8))
         desenhar_elipse(jan, 846, 90, 52, 52, misturar_cores(c3, cor_lua, 3, 8))
         desenhar_esfera(jan, 846, 90, 38, 38, cor_lua)
@@ -130,6 +148,14 @@ função desenhar_fundo(ponteiro jan, Jogo j) devolve vazio:
         cor_m1 = 0x4C1D24
         cor_m2 = 0x2B0912
         cor_pico = 0x991B1B
+    se_não_se j.tema igual 8:
+        cor_m1 = 0xEAB308
+        cor_m2 = 0xB45309
+        cor_pico = 0xFEF08A
+    se_não_se j.tema igual 9:
+        cor_m1 = 0x334155
+        cor_m2 = 0x1E293B
+        cor_pico = 0x64748B
 
     se j.tema diferente 4:
         inteiro_64 desloc_mont = (cam3 / 6) resto 660
@@ -173,7 +199,7 @@ função desenhar_fundo(ponteiro jan, Jogo j) devolve vazio:
         se j.tema igual 2:
             cor_nuv = 0xFFE6C8
             cor_nuv_s = 0xE0A888
-        se_não_se j.tema igual 5:
+        se_não_se j.tema igual 5 ou j.tema igual 9:
             cor_nuv = 0x4E3E66
             cor_nuv_s = 0x2E2242
         inteiro_64 desloc_nuv = (cam3 / 5) resto 450
@@ -275,6 +301,18 @@ função desenhar_bloco(ponteiro jan, Jogo j, inteiro_64 bx, inteiro_64 by, inte
             cor_terra_sombra = 0x240E16
             cor_relva = 0x991B1B
             cor_relva_topo = 0xEF4444
+        se_não_se j.tema igual 8:
+            cor_terra_borda = 0x92400E
+            cor_terra = 0xD97706
+            cor_terra_sombra = 0xB45309
+            cor_relva = 0xF59E0B
+            cor_relva_topo = 0xFEF08A
+        se_não_se j.tema igual 9:
+            cor_terra_borda = 0x0F172A
+            cor_terra = 0x5C3A21
+            cor_terra_sombra = 0x3B2313
+            cor_relva = 0x78350F
+            cor_relva_topo = 0xB45309
         inteiro_64 nivel_terra = by - 10
         se nivel_terra menor_que 0:
             nivel_terra = 0
@@ -328,6 +366,16 @@ função desenhar_bloco(ponteiro jan, Jogo j, inteiro_64 bx, inteiro_64 by, inte
             c_tij = 0x7F1D1D
             c_tij_br = 0xB91C1C
             c_tij_sb = 0x450A0A
+        se_não_se j.tema igual 8:
+            c_tij_b = 0x78350F
+            c_tij = 0xD97706
+            c_tij_br = 0xFBBF24
+            c_tij_sb = 0xB45309
+        se_não_se j.tema igual 9:
+            c_tij_b = 0x0F172A
+            c_tij = 0x475569
+            c_tij_br = 0x94A3B8
+            c_tij_sb = 0x334155
         sistema_desenhar_retângulo(jan, sx, sy, 48, 48, c_tij_b)
         desenhar_degrade_vertical(jan, sx + 1, sy + 1, 46, 46, c_tij_br, c_tij_sb, 6)
         inteiro_64 fila = 0
@@ -441,6 +489,16 @@ função desenhar_bloco(ponteiro jan, Jogo j, inteiro_64 bx, inteiro_64 by, inte
             c_ped = 0x58202C
             c_ped_br = 0x9F1239
             c_ped_in = 0x7F1D1D
+        se_não_se j.tema igual 8:
+            c_ped_b = 0x78350F
+            c_ped = 0xD97706
+            c_ped_br = 0xFDE68A
+            c_ped_in = 0xF59E0B
+        se_não_se j.tema igual 9:
+            c_ped_b = 0x0F172A
+            c_ped = 0x475569
+            c_ped_br = 0xCBD5E1
+            c_ped_in = 0x64748B
         desenhar_retangulo_arredondado(jan, sx, sy, 48, 48, 3, c_ped_b)
         desenhar_degrade_vertical(jan, sx + 2, sy + 2, 44, 44, c_ped_br, c_ped, 6)
         desenhar_retangulo_arredondado(jan, sx + 10, sy + 10, 28, 28, 4, c_ped_b)
@@ -495,6 +553,16 @@ função desenhar_castelo(ponteiro jan, Jogo j) devolve vazio:
         c_mur = 0x581C2C
         c_mur_s = 0x2A0810
         c_torre = 0x7F1D1D
+        c_jan = 0xFACC15
+    se_não_se j.tema igual 8:
+        c_mur = 0xD97706
+        c_mur_s = 0x92400E
+        c_torre = 0xF59E0B
+        c_jan = 0x1E1618
+    se_não_se j.tema igual 9:
+        c_mur = 0x334155
+        c_mur_s = 0x0F172A
+        c_torre = 0x475569
         c_jan = 0xFACC15
 
     ; Mastro e galhardete LusoCódigo no topo da torre central.

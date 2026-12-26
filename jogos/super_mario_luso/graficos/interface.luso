@@ -177,34 +177,12 @@ função desenhar_hud(ponteiro jan, Jogo j) devolve vazio:
         desenhar_numero(jan, 456, 256, j.jogador.pontos, 5, 0xFFFFFF)
 
 função coordenada_no_mapa(inteiro_64 idx, inteiro_64 total, booleano eixo_x) devolve inteiro_64:
-    se total menor_ou_igual 7:
-        se idx igual 1:
-            se eixo_x:
-                devolver 92
-            devolver 344
-        se_não_se idx igual 2:
-            se eixo_x:
-                devolver 222
-            devolver 248
-        se_não_se idx igual 3:
-            se eixo_x:
-                devolver 352
-            devolver 348
-        se_não_se idx igual 4:
-            se eixo_x:
-                devolver 480
-            devolver 244
-        se_não_se idx igual 5:
-            se eixo_x:
-                devolver 608
-            devolver 344
-        se_não_se idx igual 6:
-            se eixo_x:
-                devolver 738
-            devolver 244
+    se total menor_ou_igual 9:
         se eixo_x:
-            devolver 868
-        devolver 326
+            devolver 72 + (idx - 1) * 102
+        se (idx resto 2) igual 1:
+            devolver 344
+        devolver 242
     inteiro_64 passo_x = 760 / (total + 1)
     se eixo_x:
         devolver 100 + idx * passo_x
@@ -272,7 +250,7 @@ função desenhar_ilha_bioma(ponteiro jan, inteiro_64 idx, inteiro_64 nx, inteir
         sistema_desenhar_retângulo(jan, nx - 40, ny - 38, 6, 20, 0x78350F)
         desenhar_montanha(jan, nx - 37, ny - 36, 18, 36, 0x0284C7, 0x0369A1, 0xFFFFFF, 10)
         desenhar_esfera(jan, nx + 38, ny - 26, 7, 14, 0x7DD3FC)
-    se_não:
+    se_não_se idx igual 7:
         ; Ilha 7: Cidadela do Dragão (lava rubi, pico vulcânico e cidadela dupla).
         inteiro_64 pulso_d = ((quadro / 6) resto 2) * 2
         desenhar_elipse(jan, nx, ny + 26, 70, 24, 0x7F1D1D)
@@ -286,6 +264,24 @@ função desenhar_ilha_bioma(ponteiro jan, inteiro_64 idx, inteiro_64 nx, inteir
         desenhar_cupula(jan, nx + 13, ny - 36, 5, 7, 0xFACC15)
         sistema_desenhar_retângulo(jan, nx - 2, ny - 82, 4, 20, 0xE2E8F0)
         desenhar_retangulo_arredondado(jan, nx + 2, ny - 80, 18, 11, 2, 0xFACC15)
+    se_não_se idx igual 8:
+        ; Ilha 8: Deserto das Pirâmides (dunas douradas, pirâmide e palmeira).
+        desenhar_elipse(jan, nx, ny + 26, 68, 22, 0x0B326B)
+        desenhar_elipse(jan, nx, ny + 18, 64, 20, 0xF59E0B)
+        desenhar_montanha(jan, nx - 6, ny + 18, 48, 60, 0xFBBF24, 0xB45309, 0xFEF08A, 10)
+        sistema_desenhar_retângulo(jan, nx + 34, ny - 32, 6, 36, 0x78350F)
+        desenhar_esfera(jan, nx + 28, ny - 36, 12, 6, 0x16A34A)
+        desenhar_esfera(jan, nx + 42, ny - 34, 12, 6, 0x22C55E)
+    se_não:
+        ; Ilha 9: Armada Aérea Final (nuvens tempestuosas, galeão e mastro dourado).
+        desenhar_elipse(jan, nx, ny + 54, 56, 10, 0x0B326B)
+        desenhar_esfera(jan, nx - 28, ny + 16, 28, 14, 0x334155)
+        desenhar_esfera(jan, nx + 28, ny + 16, 28, 14, 0x334155)
+        desenhar_retangulo_arredondado(jan, nx - 44, ny - 20, 88, 32, 10, 0x5C3A21)
+        desenhar_retangulo_arredondado(jan, nx - 38, ny - 28, 76, 12, 4, 0x92400E)
+        sistema_desenhar_retângulo(jan, nx - 2, ny - 74, 4, 48, 0xCBD5E1)
+        desenhar_retangulo_arredondado(jan, nx + 2, ny - 72, 22, 14, 2, 0xEF4444)
+        desenhar_estrela_5_pontas(jan, nx, ny - 78, 6, 0x854D0E, 0xFACC15, 0xFFFFFF)
 
 função desenhar_mapa_mundo(ponteiro jan, Jogo j) devolve vazio:
     ; Céu panorâmico e oceano com degradê contínuo.

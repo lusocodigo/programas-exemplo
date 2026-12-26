@@ -58,9 +58,9 @@ função atualizar_audio(Jogo j) devolve vazio:
         devolver
     inteiro_64 passo_ritmo = 5
     se j.ecra igual 1:
-        se j.tema igual 5:
+        se j.tema igual 5 ou j.tema igual 9:
             passo_ritmo = 3
-        se_não_se j.tema igual 2 ou j.tema igual 3 ou j.tema igual 6 ou j.tema igual 7:
+        se_não_se j.tema igual 2 ou j.tema igual 3 ou j.tema igual 6 ou j.tema igual 7 ou j.tema igual 8:
             passo_ritmo = 4
         se j.tempo_restante menor_ou_igual 100 e passo_ritmo maior_que 2:
             passo_ritmo = passo_ritmo - 1

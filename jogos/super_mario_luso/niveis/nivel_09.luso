@@ -1,0 +1,90 @@
+; ============================================================================
+; Nível 9 — Armada Aérea Final (Tema 9: Armada, inspirado no Mundo 8 Airship de SMB3)
+; ============================================================================
+
+função construir_nivel_09 devolve DefinicaoNivel:
+    inteiro_64 largura = 240
+    inteiro_64 altura = 12
+    lista[inteiro_64] mapa = criar_mapa_vazio(largura, altura)
+
+    ; Convés da armada aérea separados por abismos entre navios.
+    colocar_chao(mapa, largura, 0, 34)
+    colocar_chao(mapa, largura, 38, 70)
+    colocar_chao(mapa, largura, 74, 112)
+    colocar_chao(mapa, largura, 116, 156)
+    colocar_chao(mapa, largura, 159, 215)
+
+    ; Primeiro navio: bateria de blocos, poder e canhões-cano.
+    mapa[indice_mapa(largura, 10, 7)] = 3
+    mapa[indice_mapa(largura, 14, 7)] = 2
+    mapa[indice_mapa(largura, 15, 7)] = 9
+    mapa[indice_mapa(largura, 16, 7)] = 2
+    mapa[indice_mapa(largura, 15, 4)] = 3
+    colocar_cano(mapa, largura, 21, 2)
+    colocar_cano(mapa, largura, 26, 2)
+
+    ; Segundo navio: passadiços metálicos e torre dupla.
+    colocar_arco_moedas(mapa, largura, 35, 6)
+    preencher_faixa(mapa, largura, 7, 42, 48, 8)
+    preencher_faixa(mapa, largura, 4, 44, 46, 5)
+    colocar_escada(mapa, largura, 52, 4)
+    colocar_escada_descida(mapa, largura, 57, 4)
+    preencher_faixa(mapa, largura, 7, 62, 67, 2)
+    mapa[indice_mapa(largura, 64, 7)] = 3
+
+    ; Navio capitânia: estrela, bloco multi-moedas e escotilha secreta.
+    colocar_arco_moedas(mapa, largura, 71, 6)
+    preencher_faixa(mapa, largura, 7, 79, 85, 2)
+    mapa[indice_mapa(largura, 82, 7)] = 12
+    preencher_faixa(mapa, largura, 4, 81, 83, 5)
+    mapa[indice_mapa(largura, 90, 7)] = 13
+    colocar_cano_tunel(mapa, largura, 98, 2)
+    mapa[indice_mapa(largura, 103, 4)] = 11
+    preencher_faixa(mapa, largura, 7, 105, 110, 8)
+
+    ; Navio de escolta: cano alto e ponte armada.
+    colocar_arco_moedas(mapa, largura, 113, 6)
+    colocar_cano(mapa, largura, 128, 3)
+    preencher_faixa(mapa, largura, 7, 136, 143, 2)
+    mapa[indice_mapa(largura, 139, 7)] = 9
+    mapa[indice_mapa(largura, 140, 7)] = 3
+    preencher_faixa(mapa, largura, 4, 138, 141, 5)
+    colocar_escada(mapa, largura, 149, 4)
+
+    ; Convés final com grande escada de 6 degraus, bandeira em x=202 e sala bónus.
+    colocar_arco_moedas(mapa, largura, 157, 5)
+    preencher_faixa(mapa, largura, 7, 168, 175, 2)
+    mapa[indice_mapa(largura, 171, 7)] = 3
+    colocar_cano(mapa, largura, 184, 2)
+    colocar_escada_final(mapa, largura, 189, 6)
+    colocar_bandeira(mapa, largura, 202)
+    colocar_sala_bonus(mapa, largura, 218)
+
+    lista[Inimigo] inimigos = []
+    adicionar_planta_cano(inimigos, 26, 2)
+    adicionar_planta_cano(inimigos, 128, 3)
+    adicionar_planta_cano(inimigos, 184, 2)
+    adicionar_inimigo(inimigos, 18, 9, -1, 0)
+    adicionar_inimigo(inimigos, 24, 9, -1, 3)
+    adicionar_inimigo(inimigos, 40, 9, -1, 1)
+    adicionar_inimigo(inimigos, 45, 6, 1, 2)
+    adicionar_inimigo(inimigos, 50, 9, -1, 3)
+    adicionar_inimigo(inimigos, 64, 6, -1, 0)
+    adicionar_inimigo(inimigos, 68, 9, -1, 2)
+    adicionar_inimigo(inimigos, 76, 9, -1, 3)
+    adicionar_inimigo(inimigos, 82, 6, 1, 1)
+    adicionar_inimigo(inimigos, 88, 9, -1, 0)
+    adicionar_inimigo(inimigos, 94, 9, -1, 3)
+    adicionar_inimigo(inimigos, 107, 6, -1, 2)
+    adicionar_inimigo(inimigos, 118, 9, -1, 1)
+    adicionar_inimigo(inimigos, 123, 9, -1, 3)
+    adicionar_inimigo(inimigos, 132, 9, -1, 0)
+    adicionar_inimigo(inimigos, 139, 6, 1, 2)
+    adicionar_inimigo(inimigos, 145, 9, -1, 3)
+    adicionar_inimigo(inimigos, 166, 9, -1, 1)
+    adicionar_inimigo(inimigos, 172, 6, 1, 0)
+    adicionar_inimigo(inimigos, 179, 9, -1, 3)
+    adicionar_inimigo(inimigos, 187, 9, -1, 2)
+    adicionar_inimigo(inimigos, 198, 9, -1, 3)
+
+    devolver DefinicaoNivel(9, 9, largura, altura, 202, 400, mapa, inimigos, 218, 162)
