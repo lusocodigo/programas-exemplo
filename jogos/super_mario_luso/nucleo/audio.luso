@@ -49,7 +49,7 @@ função atualizar_audio(Jogo j) devolve vazio:
             inteiro_64 fe = j.melodia_estrela[j.indice_estrela]
             inteiro_64 fbe = j.baixo_estrela[j.indice_estrela]
             se fe maior_que 0:
-                sistema_tocar_som(fe, 115)
+                sistema_tocar_som(fe, 110)
             se fbe maior_que 0:
                 sistema_tocar_som(fbe, 120)
             j.indice_estrela = j.indice_estrela + 1
@@ -68,14 +68,16 @@ função atualizar_audio(Jogo j) devolve vazio:
         inteiro_64 n_notas = comprimento(j.melodia)
         inteiro_64 freq = j.melodia[j.indice_nota]
         inteiro_64 freq_bx = j.baixo[j.indice_nota]
-        inteiro_64 dur_mel = 138
-        inteiro_64 dur_bx = 148
+        inteiro_64 dur_base = 140
         se passo_ritmo menor_ou_igual 3:
-            dur_mel = 112
-            dur_bx = 118
+            dur_base = 110
         se_não_se passo_ritmo igual 4:
-            dur_mel = 122
-            dur_bx = 132
+            dur_base = 120
+        inteiro_64 tag_timbre = j.tema
+        se tag_timbre menor_que 1 ou tag_timbre maior_que 9:
+            tag_timbre = 1
+        inteiro_64 dur_mel = dur_base + tag_timbre
+        inteiro_64 dur_bx = dur_base + 10 + tag_timbre
         se freq maior_que 0:
             sistema_tocar_som(freq, dur_mel)
         se freq_bx maior_que 0:
