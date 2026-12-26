@@ -2,7 +2,7 @@
 ; Super Mário Luso 2D — Ponto de Entrada Modular em LusoCódigo (Nível 3)
 ; ============================================================================
 ; 100% LusoCódigo puro, sem Python e sem bibliotecas externas.
-; Arquitetura modular organizada para ensinar, manter e escalar:
+; Módulos do projeto:
 ;   - niveis/   : definição dos 5 níveis temáticos + registo para contribuições
 ;   - audio/    : partituras completas (melodia, baixo, fanfarra, derrota)
 ;   - nucleo/   : estruturas de estado, motor de áudio e física/colisões

@@ -236,7 +236,7 @@ função lancar_bola_fogo(Jogo j) devolve vazio:
 função entrar_tunel_se_cano(Jogo j, inteiro_64 h) devolve booleano:
     inteiro_64 bx_centro = (j.jogador.x + 6) / 16
     inteiro_64 by_pe = (j.jogador.y + h) / 16
-    ; Apenas canos escolhidos intencionalmente (cod == 10) permitem entrar no túnel.
+    ; Verifica se o bloco sob o jogador é um cano com entrada de túnel (código 10).
     se obter_bloco(j, bx_centro, by_pe) diferente 10:
         devolver falso
 

@@ -51,10 +51,10 @@ Abre `super_mario_luso_2d.html` diretamente em qualquer navegador moderno (Chrom
 
 - **Andar para a esquerda / direita:** `←` / `→` ou `A` / `D`
 - **Olhar para cima:** `↑` ou `W`
-- **Agachar / Olhar para baixo / Entrar em túnel (apenas em canos secretos):** `↓` ou `S`
-- **Saltar (1 clique por salto):** `Espaço`
-- **Correr / Segurar e atirar casco de tartaruga:** `1` ou `,` (tecla à escolha para troca de mãos; no telemóvel, toque em **CORRER**)
-- **Disparar Bola de Fogo (em modo Flor de Fogo):** `2` ou `.` (tecla à escolha para troca de mãos; no telemóvel, botão **FOGO**)
+- **Agachar / Olhar para baixo / Entrar em túnel:** `↓` ou `S`
+- **Saltar:** `Espaço`
+- **Correr / Segurar e atirar casco:** `1` ou `,` (no telemóvel, toque em **CORRER**)
+- **Disparar Bola de Fogo (em modo Flor de Fogo):** `2` ou `.` (no telemóvel, botão **FOGO**)
 - **Ligar/Desligar música:** `M`
 - **Reiniciar nível:** `R`
 - **Voltar ao Mapa / Sair:** `Esc`
