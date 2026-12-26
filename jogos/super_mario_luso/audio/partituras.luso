@@ -90,51 +90,63 @@ função criar_melodia_derrota devolve lista:
     devolver [523, 0, 392, 0, 330, 0, 440, 494, 440, 415, 466, 415, 392, 349, 392, 0]
 
 função criar_melodia_estrela devolve lista:
-    ; Tema oficial da Estrela (32 tempos em loop, cadência Dm7 -> Cmaj7 com notas de apoio graves D4/C4).
+    ; Tema oficial da Estrela (64 tempos em loop duplo Dm7 -> Cmaj7).
     lista mel_est = []
     lista est_a = [523, 0, 523, 0, 523, 0, 294, 523, 0, 523, 0, 294, 523, 294, 523, 0]
     lista est_b = [494, 0, 494, 0, 494, 0, 262, 494, 0, 494, 0, 262, 494, 262, 494, 0]
     anexar_trecho(mel_est, est_a)
     anexar_trecho(mel_est, est_b)
+    anexar_trecho(mel_est, est_a)
+    anexar_trecho(mel_est, est_b)
     devolver mel_est
 
 função criar_baixo_estrela devolve lista:
-    ; Linha de baixo sincronizada da Estrela (32 tempos).
+    ; Linha de baixo autêntica da Estrela (64 tempos: F-C-F-C-D-A -> E-B-E-B-C-G).
     lista bx_est = []
-    lista be_a = [147, 0, 147, 0, 147, 220, 0, 220, 147, 0, 294, 0, 220, 0, 147, 0]
-    lista be_b = [131, 0, 131, 0, 131, 196, 0, 196, 131, 0, 262, 0, 196, 0, 131, 0]
+    lista be_a = [175, 0, 131, 0, 175, 0, 131, 0, 147, 0, 220, 0, 147, 0, 220, 0]
+    lista be_b = [165, 0, 123, 0, 165, 0, 123, 0, 131, 0, 196, 0, 131, 0, 196, 0]
+    anexar_trecho(bx_est, be_a)
+    anexar_trecho(bx_est, be_b)
     anexar_trecho(bx_est, be_a)
     anexar_trecho(bx_est, be_b)
     devolver bx_est
 
 função criar_melodia_colinas devolve lista:
-    ; Tema 2 — Colinas do Sol (Coin Heaven / Sky Bonus clássico em Dó Maior, 64 tempos).
+    ; Tema 2 — Colinas do Sol (estilo Athletic clássico em Dó/Sol Maior, 256 tempos).
     lista mel = []
-    lista c_a = [523, 659, 784, 1047, 784, 659, 523, 659, 784, 1047, 784, 659, 523, 0, 784, 0]
-    lista c_b = [698, 880, 1047, 1397, 1047, 880, 698, 880, 1047, 1397, 1047, 880, 698, 0, 880, 0]
-    lista c_c = [784, 988, 1175, 1568, 1175, 988, 784, 988, 1175, 1568, 1397, 1175, 988, 784, 587, 0]
-    lista c_d = [523, 659, 784, 1047, 1319, 1047, 784, 659, 523, 0, 784, 0, 1047, 0, 0, 0]
-    anexar_trecho(mel, c_a)
-    anexar_trecho(mel, c_b)
-    anexar_trecho(mel, c_c)
-    anexar_trecho(mel, c_d)
+    lista c_a1 = [523, 659, 784, 0, 1047, 0, 880, 784, 659, 587, 523, 0, 587, 659, 698, 0, 784, 698, 659, 587, 523, 587, 659, 0, 784, 0, 880, 0, 784, 0, 0, 0]
+    lista c_a2 = [523, 659, 784, 0, 1047, 0, 1175, 1047, 880, 784, 698, 0, 659, 587, 523, 0, 587, 659, 698, 784, 880, 0, 784, 659, 587, 0, 494, 0, 523, 0, 0, 0]
+    lista c_b1 = [880, 0, 1047, 0, 1175, 0, 1047, 880, 784, 659, 523, 0, 659, 784, 880, 0, 698, 0, 880, 0, 1047, 0, 880, 698, 659, 587, 523, 0, 587, 0, 0, 0]
+    lista c_b2 = [784, 0, 988, 0, 1175, 0, 1319, 1175, 1047, 880, 784, 0, 698, 659, 587, 0, 523, 659, 784, 1047, 1319, 0, 1175, 1047, 880, 784, 587, 494, 523, 0, 0, 0]
+    anexar_trecho(mel, c_a1)
+    anexar_trecho(mel, c_a2)
+    anexar_trecho(mel, c_a1)
+    anexar_trecho(mel, c_a2)
+    anexar_trecho(mel, c_b1)
+    anexar_trecho(mel, c_b2)
+    anexar_trecho(mel, c_b1)
+    anexar_trecho(mel, c_b2)
     devolver mel
 
 função criar_baixo_colinas devolve lista:
-    ; Baixo sincronizado — Colinas do Sol (64 tempos).
+    ; Baixo sincronizado — Colinas do Sol (256 tempos).
     lista bx = []
-    lista bc_a = [131, 0, 196, 0, 262, 0, 196, 0, 131, 0, 196, 0, 262, 0, 196, 0]
-    lista bc_b = [175, 0, 262, 0, 349, 0, 262, 0, 175, 0, 262, 0, 349, 0, 220, 0]
-    lista bc_c = [196, 0, 294, 0, 392, 0, 294, 0, 196, 0, 294, 0, 247, 0, 196, 0]
-    lista bc_d = [131, 0, 196, 0, 262, 0, 196, 0, 131, 0, 196, 0, 131, 0, 0, 0]
-    anexar_trecho(bx, bc_a)
-    anexar_trecho(bx, bc_b)
-    anexar_trecho(bx, bc_c)
-    anexar_trecho(bx, bc_d)
+    lista bc_a1 = [131, 0, 196, 0, 262, 0, 196, 0, 175, 0, 262, 0, 147, 0, 196, 0, 131, 0, 196, 0, 220, 0, 165, 0, 196, 0, 247, 0, 196, 0, 0, 0]
+    lista bc_a2 = [131, 0, 196, 0, 262, 0, 196, 0, 175, 0, 220, 0, 147, 0, 196, 0, 175, 0, 262, 0, 220, 0, 165, 0, 196, 0, 147, 0, 131, 0, 0, 0]
+    lista bc_b1 = [175, 0, 262, 0, 349, 0, 262, 0, 131, 0, 196, 0, 262, 0, 196, 0, 147, 0, 220, 0, 294, 0, 220, 0, 196, 0, 247, 0, 196, 0, 0, 0]
+    lista bc_b2 = [196, 0, 294, 0, 392, 0, 294, 0, 175, 0, 262, 0, 147, 0, 196, 0, 131, 0, 196, 0, 262, 0, 196, 0, 196, 0, 147, 0, 131, 0, 0, 0]
+    anexar_trecho(bx, bc_a1)
+    anexar_trecho(bx, bc_a2)
+    anexar_trecho(bx, bc_a1)
+    anexar_trecho(bx, bc_a2)
+    anexar_trecho(bx, bc_b1)
+    anexar_trecho(bx, bc_b2)
+    anexar_trecho(bx, bc_b1)
+    anexar_trecho(bx, bc_b2)
     devolver bx
 
 função criar_melodia_caverna devolve lista:
-    ; Tema 3 — Gruta Subterrânea (Underground 1-2 clássico exato, 96 tempos = 6 compassos).
+    ; Tema 3 — Gruta Subterrânea (Underground 1-2 completo em ciclo duplo, 192 tempos).
     lista mel = []
     lista u_1 = [262, 523, 220, 440, 233, 466, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0]
     lista u_2 = [262, 523, 220, 440, 233, 466, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0]
@@ -148,10 +160,16 @@ função criar_melodia_caverna devolve lista:
     anexar_trecho(mel, u_4)
     anexar_trecho(mel, u_5)
     anexar_trecho(mel, u_6)
+    anexar_trecho(mel, u_1)
+    anexar_trecho(mel, u_2)
+    anexar_trecho(mel, u_3)
+    anexar_trecho(mel, u_4)
+    anexar_trecho(mel, u_5)
+    anexar_trecho(mel, u_6)
     devolver mel
 
 função criar_baixo_caverna devolve lista:
-    ; Baixo sincronizado — Gruta Subterrânea (96 tempos).
+    ; Baixo sincronizado — Gruta Subterrânea (192 tempos).
     lista bx = []
     lista bu_1 = [131, 262, 110, 220, 117, 233, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0]
     lista bu_2 = [131, 262, 110, 220, 117, 233, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0]
@@ -165,108 +183,160 @@ função criar_baixo_caverna devolve lista:
     anexar_trecho(bx, bu_4)
     anexar_trecho(bx, bu_5)
     anexar_trecho(bx, bu_6)
+    anexar_trecho(bx, bu_1)
+    anexar_trecho(bx, bu_2)
+    anexar_trecho(bx, bu_3)
+    anexar_trecho(bx, bu_4)
+    anexar_trecho(bx, bu_5)
+    anexar_trecho(bx, bu_6)
     devolver bx
 
 função criar_melodia_nuvens devolve lista:
-    ; Tema 4 — Ponte das Nuvens (Valsa 3/4 Underwater real em Dó Maior, 120 tempos = 20 compassos de 6 colcheias).
+    ; Tema 4 — Ponte das Nuvens (Valsa 3/4 Underwater completa com Secção B e cadência, 240 tempos).
     lista mel = []
     lista w_1 = [294, 0, 330, 0, 370, 0, 392, 0, 440, 0, 466, 0, 494, 0, 494, 0, 494, 0, 494, 0, 0, 0, 392, 0]
     lista w_2 = [659, 0, 0, 0, 622, 0, 659, 0, 0, 0, 0, 0, 0, 0, 494, 0, 523, 0, 587, 0, 0, 0, 0, 0]
     lista w_3 = [587, 0, 0, 0, 554, 0, 587, 0, 0, 0, 0, 0, 0, 0, 440, 0, 494, 0, 523, 0, 0, 0, 0, 0]
     lista w_4 = [784, 0, 0, 0, 698, 659, 587, 0, 0, 0, 523, 0, 494, 0, 0, 0, 440, 0, 392, 0, 0, 0, 0, 0]
     lista w_5 = [659, 0, 587, 0, 523, 0, 587, 0, 523, 0, 494, 0, 440, 0, 0, 0, 392, 0, 0, 0, 0, 0, 0, 0]
+    lista w_6 = [659, 0, 0, 0, 784, 0, 880, 0, 0, 0, 784, 0, 698, 0, 659, 0, 587, 0, 523, 0, 0, 0, 0, 0]
+    lista w_7 = [587, 0, 0, 0, 698, 0, 784, 0, 0, 0, 698, 0, 659, 0, 587, 0, 523, 0, 494, 0, 0, 0, 0, 0]
+    lista w_8 = [523, 0, 587, 0, 659, 0, 784, 0, 0, 0, 659, 0, 587, 0, 0, 0, 494, 0, 523, 0, 0, 0, 0, 0]
     anexar_trecho(mel, w_1)
     anexar_trecho(mel, w_2)
     anexar_trecho(mel, w_3)
     anexar_trecho(mel, w_4)
     anexar_trecho(mel, w_5)
+    anexar_trecho(mel, w_2)
+    anexar_trecho(mel, w_6)
+    anexar_trecho(mel, w_7)
+    anexar_trecho(mel, w_8)
+    anexar_trecho(mel, w_5)
     devolver mel
 
 função criar_baixo_nuvens devolve lista:
-    ; Baixo sincronizado em valsa 3/4 — Ponte das Nuvens (120 tempos = 5x24).
+    ; Baixo sincronizado em valsa 3/4 — Ponte das Nuvens (240 tempos = 10x24).
     lista bx = []
     lista bw_1 = [147, 0, 220, 0, 220, 0, 196, 0, 247, 0, 247, 0, 196, 0, 247, 0, 247, 0, 196, 0, 247, 0, 247, 0]
     lista bw_2 = [131, 0, 262, 0, 262, 0, 131, 0, 262, 0, 262, 0, 196, 0, 247, 0, 247, 0, 147, 0, 220, 0, 220, 0]
     lista bw_3 = [147, 0, 220, 0, 220, 0, 196, 0, 247, 0, 247, 0, 131, 0, 262, 0, 262, 0, 131, 0, 262, 0, 262, 0]
     lista bw_4 = [196, 0, 247, 0, 247, 0, 175, 0, 262, 0, 262, 0, 196, 0, 247, 0, 247, 0, 131, 0, 196, 0, 196, 0]
     lista bw_5 = [175, 0, 262, 0, 262, 0, 196, 0, 247, 0, 247, 0, 131, 0, 196, 0, 196, 0, 131, 0, 196, 0, 196, 0]
+    lista bw_6 = [131, 0, 262, 0, 262, 0, 175, 0, 262, 0, 262, 0, 196, 0, 247, 0, 247, 0, 131, 0, 196, 0, 196, 0]
+    lista bw_7 = [147, 0, 220, 0, 220, 0, 196, 0, 247, 0, 247, 0, 131, 0, 262, 0, 262, 0, 196, 0, 247, 0, 247, 0]
+    lista bw_8 = [131, 0, 196, 0, 196, 0, 175, 0, 262, 0, 262, 0, 196, 0, 247, 0, 247, 0, 131, 0, 196, 0, 196, 0]
     anexar_trecho(bx, bw_1)
     anexar_trecho(bx, bw_2)
     anexar_trecho(bx, bw_3)
     anexar_trecho(bx, bw_4)
     anexar_trecho(bx, bw_5)
+    anexar_trecho(bx, bw_2)
+    anexar_trecho(bx, bw_6)
+    anexar_trecho(bx, bw_7)
+    anexar_trecho(bx, bw_8)
+    anexar_trecho(bx, bw_5)
     devolver bx
 
 função criar_melodia_castelo devolve lista:
-    ; Tema 5 — Fortaleza Final (Castle clássico 1-4, arpejos cromáticos, 192 tempos).
+    ; Tema 5 — Fortaleza Final (Castle clássico 1-4 completo com 4 progressões, 256 tempos).
     lista mel = []
     lista f_a = [294, 415, 294, 392, 294, 370, 294, 392, 294, 415, 294, 392, 294, 370, 294, 392, 277, 392, 277, 370, 277, 349, 277, 370, 277, 392, 277, 370, 277, 349, 277, 370]
     lista f_b = [349, 494, 349, 466, 349, 440, 349, 466, 349, 494, 349, 466, 349, 440, 349, 466, 330, 466, 330, 440, 330, 415, 330, 440, 330, 466, 330, 440, 330, 415, 330, 440]
     lista f_c = [440, 587, 440, 554, 440, 523, 440, 554, 440, 587, 440, 554, 440, 523, 440, 554, 392, 523, 392, 494, 392, 466, 392, 494, 392, 523, 392, 494, 392, 466, 392, 440]
+    lista f_d = [330, 466, 330, 440, 330, 415, 330, 440, 311, 440, 311, 415, 311, 392, 311, 415, 294, 415, 294, 392, 294, 370, 294, 392, 277, 392, 277, 370, 277, 349, 277, 330]
     anexar_trecho(mel, f_a)
     anexar_trecho(mel, f_b)
     anexar_trecho(mel, f_a)
     anexar_trecho(mel, f_b)
     anexar_trecho(mel, f_c)
+    anexar_trecho(mel, f_d)
     anexar_trecho(mel, f_a)
+    anexar_trecho(mel, f_c)
     devolver mel
 
 função criar_baixo_castelo devolve lista:
-    ; Baixo sincronizado — Fortaleza Final (192 tempos).
+    ; Baixo sincronizado — Fortaleza Final (256 tempos).
     lista bx = []
     lista bf_a = [147, 0, 147, 0, 147, 0, 147, 0, 147, 0, 147, 0, 147, 0, 147, 0, 139, 0, 139, 0, 139, 0, 139, 0, 139, 0, 139, 0, 139, 0, 139, 0]
     lista bf_b = [175, 0, 175, 0, 175, 0, 175, 0, 175, 0, 175, 0, 175, 0, 175, 0, 165, 0, 165, 0, 165, 0, 165, 0, 165, 0, 165, 0, 165, 0, 165, 0]
     lista bf_c = [220, 0, 220, 0, 220, 0, 220, 0, 220, 0, 220, 0, 220, 0, 220, 0, 196, 0, 196, 0, 196, 0, 196, 0, 196, 0, 196, 0, 196, 0, 175, 0]
+    lista bf_d = [165, 0, 165, 0, 165, 0, 165, 0, 156, 0, 156, 0, 156, 0, 156, 0, 147, 0, 147, 0, 147, 0, 147, 0, 139, 0, 139, 0, 139, 0, 131, 0]
     anexar_trecho(bx, bf_a)
     anexar_trecho(bx, bf_b)
     anexar_trecho(bx, bf_a)
     anexar_trecho(bx, bf_b)
     anexar_trecho(bx, bf_c)
+    anexar_trecho(bx, bf_d)
     anexar_trecho(bx, bf_a)
+    anexar_trecho(bx, bf_c)
     devolver bx
 
 função criar_melodia_gelo devolve lista:
-    ; Tema 6 — Terras de Gelo (melodia ártica em Sol Maior, 128 tempos).
+    ; Tema 6 — Terras de Gelo (ciclo completo alegre em Sol Maior, 256 tempos).
     lista mel = []
     lista g_a = [392, 0, 494, 587, 784, 0, 740, 0, 659, 0, 587, 494, 523, 0, 440, 0, 392, 0, 440, 494, 587, 0, 659, 0, 587, 0, 494, 0, 440, 0, 0, 0]
     lista g_b = [784, 0, 740, 659, 587, 0, 494, 0, 523, 0, 659, 587, 523, 0, 440, 0, 392, 494, 587, 659, 740, 0, 880, 0, 784, 0, 587, 0, 784, 0, 0, 0]
+    lista g_c = [659, 0, 784, 0, 880, 0, 784, 659, 587, 0, 659, 587, 494, 0, 392, 0, 523, 0, 659, 0, 740, 0, 659, 523, 587, 0, 494, 0, 440, 0, 0, 0]
+    lista g_d = [784, 880, 988, 0, 880, 784, 740, 0, 659, 740, 784, 0, 587, 0, 494, 0, 523, 587, 659, 740, 784, 0, 880, 0, 784, 0, 587, 0, 392, 0, 0, 0]
     anexar_trecho(mel, g_a)
     anexar_trecho(mel, g_b)
     anexar_trecho(mel, g_a)
     anexar_trecho(mel, g_b)
+    anexar_trecho(mel, g_c)
+    anexar_trecho(mel, g_d)
+    anexar_trecho(mel, g_a)
+    anexar_trecho(mel, g_d)
     devolver mel
 
 função criar_baixo_gelo devolve lista:
-    ; Baixo sincronizado — Terras de Gelo (128 tempos).
+    ; Baixo sincronizado — Terras de Gelo (256 tempos).
     lista bx = []
     lista bg_a = [196, 0, 294, 0, 196, 0, 294, 0, 165, 0, 247, 0, 131, 0, 220, 0, 196, 0, 247, 0, 147, 0, 220, 0, 196, 0, 147, 0, 147, 0, 0, 0]
     lista bg_b = [196, 0, 294, 0, 165, 0, 247, 0, 131, 0, 262, 0, 175, 0, 220, 0, 196, 0, 247, 0, 147, 0, 220, 0, 196, 0, 147, 0, 196, 0, 0, 0]
+    lista bg_c = [165, 0, 247, 0, 220, 0, 165, 0, 196, 0, 247, 0, 196, 0, 147, 0, 131, 0, 196, 0, 147, 0, 220, 0, 196, 0, 147, 0, 147, 0, 0, 0]
+    lista bg_d = [196, 0, 294, 0, 247, 0, 196, 0, 165, 0, 247, 0, 196, 0, 147, 0, 131, 0, 220, 0, 196, 0, 247, 0, 196, 0, 147, 0, 196, 0, 0, 0]
     anexar_trecho(bx, bg_a)
     anexar_trecho(bx, bg_b)
     anexar_trecho(bx, bg_a)
     anexar_trecho(bx, bg_b)
+    anexar_trecho(bx, bg_c)
+    anexar_trecho(bx, bg_d)
+    anexar_trecho(bx, bg_a)
+    anexar_trecho(bx, bg_d)
     devolver bx
 
 função criar_melodia_cidadela devolve lista:
-    ; Tema 7 — Cidadela do Dragão (marcha heroica em Lá Menor, 128 tempos).
+    ; Tema 7 — Cidadela do Dragão (marcha épica completa em Lá Menor, 256 tempos).
     lista mel = []
     lista d_a = [220, 0, 220, 262, 330, 0, 294, 0, 262, 0, 247, 220, 208, 0, 165, 0, 220, 0, 262, 330, 440, 0, 392, 0, 330, 0, 294, 0, 247, 0, 0, 0]
     lista d_b = [440, 0, 392, 349, 330, 0, 262, 0, 294, 0, 330, 349, 330, 0, 247, 0, 220, 262, 330, 392, 415, 0, 494, 0, 440, 0, 330, 0, 440, 0, 0, 0]
+    lista d_c = [330, 0, 349, 330, 294, 0, 262, 0, 247, 0, 262, 294, 330, 0, 220, 0, 294, 0, 330, 349, 392, 0, 349, 330, 294, 0, 247, 0, 208, 0, 0, 0]
+    lista d_d = [440, 0, 494, 523, 587, 0, 523, 494, 440, 0, 392, 0, 330, 0, 262, 0, 294, 330, 349, 392, 415, 0, 494, 0, 440, 0, 330, 0, 220, 0, 0, 0]
     anexar_trecho(mel, d_a)
     anexar_trecho(mel, d_b)
     anexar_trecho(mel, d_a)
     anexar_trecho(mel, d_b)
+    anexar_trecho(mel, d_c)
+    anexar_trecho(mel, d_d)
+    anexar_trecho(mel, d_a)
+    anexar_trecho(mel, d_d)
     devolver mel
 
 função criar_baixo_cidadela devolve lista:
-    ; Baixo sincronizado — Cidadela do Dragão (128 tempos).
+    ; Baixo sincronizado — Cidadela do Dragão (256 tempos).
     lista bx = []
     lista bd_a = [110, 0, 110, 0, 165, 0, 165, 0, 131, 0, 147, 0, 165, 0, 104, 0, 110, 0, 131, 0, 220, 0, 196, 0, 165, 0, 147, 0, 123, 0, 0, 0]
     lista bd_b = [220, 0, 196, 0, 165, 0, 131, 0, 147, 0, 175, 0, 165, 0, 123, 0, 110, 0, 165, 0, 208, 0, 247, 0, 220, 0, 165, 0, 220, 0, 0, 0]
+    lista bd_c = [165, 0, 175, 0, 147, 0, 131, 0, 123, 0, 131, 0, 165, 0, 110, 0, 147, 0, 165, 0, 196, 0, 175, 0, 147, 0, 123, 0, 104, 0, 0, 0]
+    lista bd_d = [220, 0, 247, 0, 262, 0, 220, 0, 196, 0, 165, 0, 131, 0, 110, 0, 147, 0, 175, 0, 208, 0, 247, 0, 220, 0, 165, 0, 110, 0, 0, 0]
     anexar_trecho(bx, bd_a)
     anexar_trecho(bx, bd_b)
     anexar_trecho(bx, bd_a)
     anexar_trecho(bx, bd_b)
+    anexar_trecho(bx, bd_c)
+    anexar_trecho(bx, bd_d)
+    anexar_trecho(bx, bd_a)
+    anexar_trecho(bx, bd_d)
     devolver bx
 
 função criar_melodia_tema(inteiro_64 tema) devolve lista:

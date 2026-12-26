@@ -57,10 +57,13 @@ função atualizar_audio(Jogo j) devolve vazio:
                 j.indice_estrela = 0
         devolver
     inteiro_64 passo_ritmo = 5
-    se j.ecra igual 1 e (j.tema igual 2 ou j.tema igual 3 ou j.tema igual 5):
-        passo_ritmo = 4
-    se j.ecra igual 1 e j.tempo_restante menor_ou_igual 100:
-        passo_ritmo = passo_ritmo - 1
+    se j.ecra igual 1:
+        se j.tema igual 5:
+            passo_ritmo = 3
+        se_não_se j.tema igual 2 ou j.tema igual 3 ou j.tema igual 6 ou j.tema igual 7:
+            passo_ritmo = 4
+        se j.tempo_restante menor_ou_igual 100 e passo_ritmo maior_que 2:
+            passo_ritmo = passo_ritmo - 1
     se (j.quadro resto passo_ritmo) igual 0:
         inteiro_64 n_notas = comprimento(j.melodia)
         inteiro_64 freq = j.melodia[j.indice_nota]
