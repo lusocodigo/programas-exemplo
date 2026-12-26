@@ -320,7 +320,10 @@ função desenhar_mapa_mundo(ponteiro jan, Jogo j) devolve vazio:
     desenhar_numero(jan, 98, 14, j.jogador.vidas, 2, 0xFFFFFF)
 
     desenhar_retangulo_arredondado(jan, 144, 8, 68, 27, 7, 0x1E293B)
-    desenhar_digito(jan, 156, 14, j.nivel_desbloqueado, 0xFFD700)
+    inteiro_64 disp_desbloq = j.nivel_desbloqueado
+    se disp_desbloq maior_que j.total_niveis_disp:
+        disp_desbloq = j.total_niveis_disp
+    desenhar_digito(jan, 156, 14, disp_desbloq, 0xFFD700)
     sistema_desenhar_retângulo(jan, 172, 20, 10, 3, 0x94A3B8)
     desenhar_digito(jan, 188, 14, j.total_niveis_disp, 0x80E0FF)
 

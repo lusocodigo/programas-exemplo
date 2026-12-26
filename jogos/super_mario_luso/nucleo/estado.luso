@@ -250,13 +250,16 @@ função criar_jogo devolve Jogo:
     inteiro_64 desbloq = sistema_ler_valor(1, 1)
     se desbloq menor_que 1:
         desbloq = 1
-    se desbloq maior_que tot:
-        desbloq = tot
-    inteiro_64 sel = sistema_ler_valor(2, desbloq)
+    se desbloq maior_que tot + 1:
+        desbloq = tot + 1
+    inteiro_64 max_sel = desbloq
+    se max_sel maior_que tot:
+        max_sel = tot
+    inteiro_64 sel = sistema_ler_valor(2, max_sel)
     se sel menor_que 1:
         sel = 1
-    se sel maior_que desbloq:
-        sel = desbloq
+    se sel maior_que max_sel:
+        sel = max_sel
     inteiro_64 vidas_salvas = sistema_ler_valor(3, 3)
     se vidas_salvas menor_que 1 ou vidas_salvas maior_que 9:
         vidas_salvas = 3

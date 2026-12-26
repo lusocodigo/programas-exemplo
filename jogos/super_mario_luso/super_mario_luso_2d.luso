@@ -63,7 +63,7 @@ função principal devolve inteiro_64:
                 jogo.nivel_selecionado = jogo.nivel_selecionado - 1
                 guardar_progresso_local(jogo)
                 tocar_efeito(jogo, 587, 0, 0)
-            se dir_novo e jogo.nivel_selecionado menor_que jogo.nivel_desbloqueado:
+            se dir_novo e jogo.nivel_selecionado menor_que jogo.nivel_desbloqueado e jogo.nivel_selecionado menor_que jogo.total_niveis_disp:
                 jogo.nivel_selecionado = jogo.nivel_selecionado + 1
                 guardar_progresso_local(jogo)
                 tocar_efeito(jogo, 659, 0, 0)

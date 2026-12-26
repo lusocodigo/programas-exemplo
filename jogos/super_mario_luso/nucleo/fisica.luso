@@ -115,9 +115,12 @@ função verificar_coletaveis_e_meta(Jogo j) devolve vazio:
                 j.tempo_vitoria = 0
                 j.indice_fanfarra = 0
                 j.jogador.pontos = j.jogador.pontos + 1000 + j.jogador.vidas * 500 + j.jogador.moedas * 50 + j.tempo_restante * 5
-                se j.nivel_atual maior_ou_igual j.nivel_desbloqueado e j.nivel_desbloqueado menor_que j.total_niveis_disp:
+                se j.nivel_atual maior_ou_igual j.nivel_desbloqueado e j.nivel_desbloqueado menor_ou_igual j.total_niveis_disp:
                     j.nivel_desbloqueado = j.nivel_atual + 1
-                    j.nivel_selecionado = j.nivel_desbloqueado
+                    se j.nivel_desbloqueado menor_ou_igual j.total_niveis_disp:
+                        j.nivel_selecionado = j.nivel_desbloqueado
+                    se_não:
+                        j.nivel_selecionado = j.total_niveis_disp
                 guardar_progresso_local(j)
                 tocar_efeito(j, 784, 1047, 1319)
                 gerar_fogo_artificio(j, j.jogador.x, j.jogador.y - 16)
@@ -129,6 +132,18 @@ função ativar_bloco_por_baixo(Jogo j, inteiro_64 bx, inteiro_64 by) devolve va
     j.batida_bloco_x = bx
     j.batida_bloco_y = by
     j.batida_vida = 6
+    se bloco igual 2 ou bloco igual 3 ou bloco igual 4 ou bloco igual 9 ou bloco igual 11 ou bloco igual 12 ou bloco igual 13:
+        inteiro_64 bloco_px = bx * 16
+        inteiro_64 bloco_py = by * 16
+        para_cada Inimigo ini em j.inimigos:
+            se ini.vivo e ini.esmagado igual 0 e ini.tipo diferente 4 e ini.estado_casco diferente 3:
+                booleano em_x = ini.x + 12 maior_que bloco_px - 2 e ini.x menor_que bloco_px + 18
+                booleano em_y = ini.y + 14 maior_ou_igual bloco_py - 4 e ini.y + 14 menor_ou_igual bloco_py + 6
+                se em_x e em_y:
+                    ini.vivo = falso
+                    j.jogador.pontos = j.jogador.pontos + 100
+                    gerar_brilho(j, ini.x + 4, ini.y + 4, 0xFFD700)
+                    tocar_efeito_lista(j, [196, 392, 784, 1175], 2, 0)
     se bloco igual 3:
         alterar_bloco(j, bx, by, 4)
         j.jogador.moedas = j.jogador.moedas + 1
@@ -516,7 +531,15 @@ função atualizar_jogador(Jogo j, booleano esq, booleano dir, booleano cima, bo
                 inteiro_64 cabeca_y = (j.jogador.y - 1) / 16
                 inteiro_64 centro_x = (j.jogador.x + w / 2) / 16
                 se cabeca_y maior_ou_igual 0:
-                    ativar_bloco_por_baixo(j, centro_x, cabeca_y)
+                    se obter_bloco(j, centro_x, cabeca_y) diferente 0:
+                        ativar_bloco_por_baixo(j, centro_x, cabeca_y)
+                    se_não:
+                        inteiro_64 esq_x = (j.jogador.x + 2) / 16
+                        inteiro_64 dir_x = (j.jogador.x + w - 3) / 16
+                        se obter_bloco(j, esq_x, cabeca_y) diferente 0:
+                            ativar_bloco_por_baixo(j, esq_x, cabeca_y)
+                        se_não_se obter_bloco(j, dir_x, cabeca_y) diferente 0:
+                            ativar_bloco_por_baixo(j, dir_x, cabeca_y)
             se_não:
                 j.jogador.no_chao = verdadeiro
             j.jogador.vy = 0
@@ -712,6 +735,15 @@ função atualizar_inimigos(Jogo j, booleano correr) devolve vazio:
                 continuar
             ini.x = j.jogador.x + j.jogador.dir * 10
             ini.y = j.jogador.y + jh - 14
+            ini.tempo_reviver = ini.tempo_reviver - 1
+            se ini.tempo_reviver menor_ou_igual 0:
+                ini.estado_casco = 0
+                ini.vx = 0 - j.jogador.dir
+                ini.vy = 0
+                ini.tempo_reviver = 0
+                j.jogador.segurando_casco = falso
+                aplicar_dano(j, falso)
+                devolver
             para_cada Inimigo outro em j.inimigos:
                 se outro.vivo e outro.esmagado igual 0 e outro.estado_casco diferente 3:
                     booleano bat_x = ini.x menor_que outro.x + 12 e ini.x + 12 maior_que outro.x
@@ -813,6 +845,8 @@ função atualizar_inimigos(Jogo j, booleano correr) devolve vazio:
                         ini.estado_casco = 3
                         ini.vx = 0
                         ini.vy = 0
+                        se ini.tempo_reviver menor_que 60:
+                            ini.tempo_reviver = 60
                         j.jogador.segurando_casco = verdadeiro
                         tocar_efeito_lista(j, [262, 523, 784], 2, 0)
                     se_não:
