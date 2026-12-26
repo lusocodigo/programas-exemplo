@@ -1,0 +1,90 @@
+; ============================================================================
+; Nível 6 — Terras de Gelo (Tema 6: Neve, inspirado nos Mundos 3-1 e 5-1)
+; ============================================================================
+
+função construir_nivel_06 devolve DefinicaoNivel:
+    inteiro_64 largura = 228
+    inteiro_64 altura = 12
+    lista[inteiro_64] mapa = criar_mapa_vazio(largura, altura)
+
+    ; Troços nevados separados por fossos gelados de 3 blocos.
+    colocar_chao(mapa, largura, 0, 33)
+    colocar_chao(mapa, largura, 36, 66)
+    colocar_chao(mapa, largura, 69, 105)
+    colocar_chao(mapa, largura, 109, 147)
+    colocar_chao(mapa, largura, 150, 203)
+
+    ; Arranque nevado: blocos surpresa, poder e dois canos iniciais.
+    mapa[indice_mapa(largura, 10, 7)] = 3
+    mapa[indice_mapa(largura, 14, 7)] = 2
+    mapa[indice_mapa(largura, 15, 7)] = 9
+    mapa[indice_mapa(largura, 16, 7)] = 2
+    mapa[indice_mapa(largura, 15, 4)] = 3
+    colocar_cano(mapa, largura, 24, 2)
+    colocar_cano(mapa, largura, 30, 3)
+
+    ; Pontes geladas com arcos de moedas.
+    colocar_arco_moedas(mapa, largura, 34, 6)
+    preencher_faixa(mapa, largura, 7, 42, 48, 8)
+    preencher_faixa(mapa, largura, 4, 44, 46, 5)
+    preencher_faixa(mapa, largura, 7, 54, 60, 2)
+    mapa[indice_mapa(largura, 57, 7)] = 3
+    preencher_faixa(mapa, largura, 4, 56, 58, 5)
+
+    ; Pavilhão central com segredos e cano secreto para sala bónus.
+    colocar_arco_moedas(mapa, largura, 67, 6)
+    preencher_faixa(mapa, largura, 7, 75, 81, 2)
+    mapa[indice_mapa(largura, 78, 7)] = 12
+    preencher_faixa(mapa, largura, 4, 77, 79, 5)
+    mapa[indice_mapa(largura, 86, 7)] = 13
+    colocar_cano_tunel(mapa, largura, 92, 2)
+    mapa[indice_mapa(largura, 96, 4)] = 11
+    preencher_faixa(mapa, largura, 7, 98, 102, 8)
+
+    ; Zona de escadas duplas e canos.
+    colocar_arco_moedas(mapa, largura, 107, 6)
+    colocar_escada(mapa, largura, 112, 4)
+    colocar_escada_descida(mapa, largura, 117, 4)
+    colocar_cano(mapa, largura, 122, 3)
+    preencher_faixa(mapa, largura, 7, 130, 137, 2)
+    mapa[indice_mapa(largura, 133, 7)] = 9
+    mapa[indice_mapa(largura, 134, 7)] = 3
+    preencher_faixa(mapa, largura, 4, 132, 135, 5)
+    colocar_escada(mapa, largura, 142, 4)
+
+    ; Planalto final com grande escada de 6 degraus, bandeira e sala bónus.
+    colocar_arco_moedas(mapa, largura, 148, 5)
+    preencher_faixa(mapa, largura, 7, 158, 165, 2)
+    mapa[indice_mapa(largura, 161, 7)] = 3
+    colocar_cano(mapa, largura, 172, 2)
+    colocar_escada_final(mapa, largura, 177, 6)
+    colocar_bandeira(mapa, largura, 190)
+    colocar_sala_bonus(mapa, largura, 206)
+
+    lista[Inimigo] inimigos = []
+    adicionar_planta_cano(inimigos, 30, 3)
+    adicionar_planta_cano(inimigos, 122, 3)
+    adicionar_planta_cano(inimigos, 172, 2)
+    adicionar_inimigo(inimigos, 18, 9, -1, 0)
+    adicionar_inimigo(inimigos, 21, 9, -1, 1)
+    adicionar_inimigo(inimigos, 40, 9, -1, 0)
+    adicionar_inimigo(inimigos, 45, 6, 1, 2)
+    adicionar_inimigo(inimigos, 51, 9, -1, 1)
+    adicionar_inimigo(inimigos, 57, 6, -1, 0)
+    adicionar_inimigo(inimigos, 63, 9, -1, 2)
+    adicionar_inimigo(inimigos, 72, 9, -1, 3)
+    adicionar_inimigo(inimigos, 78, 6, 1, 1)
+    adicionar_inimigo(inimigos, 83, 9, -1, 0)
+    adicionar_inimigo(inimigos, 89, 9, -1, 3)
+    adicionar_inimigo(inimigos, 100, 6, -1, 2)
+    adicionar_inimigo(inimigos, 111, 9, -1, 0)
+    adicionar_inimigo(inimigos, 126, 9, -1, 3)
+    adicionar_inimigo(inimigos, 133, 6, 1, 1)
+    adicionar_inimigo(inimigos, 139, 9, -1, 0)
+    adicionar_inimigo(inimigos, 155, 9, -1, 2)
+    adicionar_inimigo(inimigos, 162, 6, 1, 0)
+    adicionar_inimigo(inimigos, 168, 9, -1, 3)
+    adicionar_inimigo(inimigos, 175, 9, -1, 1)
+    adicionar_inimigo(inimigos, 186, 9, -1, 0)
+
+    devolver DefinicaoNivel(6, 6, largura, altura, 190, 400, mapa, inimigos, 206, 152)

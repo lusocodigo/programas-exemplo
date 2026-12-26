@@ -134,29 +134,37 @@ função desenhar_hud(ponteiro jan, Jogo j) devolve vazio:
         desenhar_numero(jan, 456, 256, j.jogador.pontos, 5, 0xFFFFFF)
 
 função coordenada_no_mapa(inteiro_64 idx, inteiro_64 total, booleano eixo_x) devolve inteiro_64:
-    se total menor_ou_igual 5:
+    se total menor_ou_igual 7:
         se idx igual 1:
             se eixo_x:
-                devolver 128
-            devolver 342
+                devolver 92
+            devolver 344
         se_não_se idx igual 2:
             se eixo_x:
-                devolver 302
-            devolver 254
+                devolver 222
+            devolver 248
         se_não_se idx igual 3:
             se eixo_x:
-                devolver 480
-            devolver 346
+                devolver 352
+            devolver 348
         se_não_se idx igual 4:
             se eixo_x:
-                devolver 658
-            devolver 238
+                devolver 480
+            devolver 244
+        se_não_se idx igual 5:
+            se eixo_x:
+                devolver 608
+            devolver 344
+        se_não_se idx igual 6:
+            se eixo_x:
+                devolver 738
+            devolver 244
         se eixo_x:
-            devolver 832
-        devolver 314
-    inteiro_64 passo_x = 740 / (total + 1)
+            devolver 868
+        devolver 326
+    inteiro_64 passo_x = 760 / (total + 1)
     se eixo_x:
-        devolver 110 + idx * passo_x
+        devolver 100 + idx * passo_x
     devolver 268 + ((idx resto 2) * 56)
 
 função desenhar_ilha_bioma(ponteiro jan, inteiro_64 idx, inteiro_64 nx, inteiro_64 ny, inteiro_64 quadro) devolve vazio:
@@ -201,20 +209,40 @@ função desenhar_ilha_bioma(ponteiro jan, inteiro_64 idx, inteiro_64 nx, inteir
         desenhar_degrade_horizontal(jan, nx + 36, ny - 50, 10, 32, 0xFEF08A, 0xA16207, 4)
         desenhar_estrela_5_pontas(jan, nx - 41, ny - 58, 7, 0x854D0E, 0xFACC15, 0xFFFFFF)
         desenhar_estrela_5_pontas(jan, nx + 41, ny - 58, 7, 0x854D0E, 0xFACC15, 0xFFFFFF)
-    se_não:
+    se_não_se idx igual 5:
         ; Ilha 5: Fortaleza Final (anel de lava, monte vulcânico e mini castelo).
         inteiro_64 pulso_l = ((quadro / 6) resto 2) * 2
-        desenhar_elipse(jan, nx, ny + 24, 76, 26, 0x991B1B)
-        desenhar_elipse(jan, nx, ny + 20 + pulso_l, 70, 22, 0xEA580C)
-        desenhar_cupula_esfera(jan, nx, ny + 20, 58, 42, 0x312E46)
-        desenhar_degrade_horizontal(jan, nx - 32, ny - 58, 64, 42, 0x64748B, 0x334155, 6)
-        desenhar_retangulo_arredondado(jan, nx - 34, ny - 65, 12, 10, 2, 0x64748B)
-        desenhar_retangulo_arredondado(jan, nx - 6, ny - 65, 12, 10, 2, 0x64748B)
-        desenhar_retangulo_arredondado(jan, nx + 22, ny - 65, 12, 10, 2, 0x64748B)
-        desenhar_cupula(jan, nx - 14, ny - 36, 5, 7, 0xFACC15)
-        desenhar_cupula(jan, nx + 14, ny - 36, 5, 7, 0xFACC15)
+        desenhar_elipse(jan, nx, ny + 24, 68, 22, 0x991B1B)
+        desenhar_elipse(jan, nx, ny + 20 + pulso_l, 62, 18, 0xEA580C)
+        desenhar_cupula_esfera(jan, nx, ny + 20, 52, 36, 0x312E46)
+        desenhar_degrade_horizontal(jan, nx - 28, ny - 52, 56, 38, 0x64748B, 0x334155, 6)
+        desenhar_retangulo_arredondado(jan, nx - 30, ny - 59, 10, 9, 2, 0x64748B)
+        desenhar_retangulo_arredondado(jan, nx - 5, ny - 59, 10, 9, 2, 0x64748B)
+        desenhar_retangulo_arredondado(jan, nx + 20, ny - 59, 10, 9, 2, 0x64748B)
+        desenhar_cupula(jan, nx - 12, ny - 34, 4, 6, 0xFACC15)
+        desenhar_cupula(jan, nx + 12, ny - 34, 4, 6, 0xFACC15)
+    se_não_se idx igual 6:
+        ; Ilha 6: Terras de Gelo (neve branca, pinheiro nevado e cristais de gelo).
+        desenhar_elipse(jan, nx, ny + 24, 66, 20, 0x0B326B)
+        desenhar_elipse(jan, nx, ny + 16, 62, 18, 0x93C5FD)
+        desenhar_cupula_esfera(jan, nx, ny + 16, 54, 34, 0xE0F2FE)
+        sistema_desenhar_retângulo(jan, nx - 40, ny - 38, 6, 20, 0x78350F)
+        desenhar_montanha(jan, nx - 37, ny - 36, 18, 36, 0x0284C7, 0x0369A1, 0xFFFFFF, 10)
+        desenhar_esfera(jan, nx + 38, ny - 26, 7, 14, 0x7DD3FC)
+    se_não:
+        ; Ilha 7: Cidadela do Dragão (lava rubi, pico vulcânico e cidadela dupla).
+        inteiro_64 pulso_d = ((quadro / 6) resto 2) * 2
+        desenhar_elipse(jan, nx, ny + 26, 70, 24, 0x7F1D1D)
+        desenhar_elipse(jan, nx, ny + 22 + pulso_d, 64, 20, 0xEF4444)
+        desenhar_cupula_esfera(jan, nx, ny + 20, 54, 38, 0x2A0810)
+        desenhar_degrade_horizontal(jan, nx - 30, ny - 58, 60, 42, 0x991B1B, 0x450A0A, 6)
+        desenhar_retangulo_arredondado(jan, nx - 32, ny - 65, 11, 10, 2, 0x991B1B)
+        desenhar_retangulo_arredondado(jan, nx - 5, ny - 65, 11, 10, 2, 0x991B1B)
+        desenhar_retangulo_arredondado(jan, nx + 21, ny - 65, 11, 10, 2, 0x991B1B)
+        desenhar_cupula(jan, nx - 13, ny - 36, 5, 7, 0xFACC15)
+        desenhar_cupula(jan, nx + 13, ny - 36, 5, 7, 0xFACC15)
         sistema_desenhar_retângulo(jan, nx - 2, ny - 82, 4, 20, 0xE2E8F0)
-        desenhar_retangulo_arredondado(jan, nx + 2, ny - 80, 18, 11, 2, 0xEF4444)
+        desenhar_retangulo_arredondado(jan, nx + 2, ny - 80, 18, 11, 2, 0xFACC15)
 
 função desenhar_mapa_mundo(ponteiro jan, Jogo j) devolve vazio:
     ; Céu panorâmico e oceano com degradê contínuo.
@@ -356,9 +384,15 @@ função desenhar_mapa_mundo(ponteiro jan, Jogo j) devolve vazio:
     sistema_desenhar_retângulo(jan, 229, 519, 9, 3, 0x94A3B8)
     desenhar_digito(jan, 244, 513, j.nivel_selecionado, 0xFFD700)
 
+    inteiro_64 esp_pip = 44
+    inteiro_64 base_pip = 310
+    se n_tot maior_que 5:
+        esp_pip = 36
+        base_pip = 294
+
     inteiro_64 ip = 1
     enquanto ip menor_ou_igual n_tot:
-        inteiro_64 px_b = 310 + (ip - 1) * 44
+        inteiro_64 px_b = base_pip + (ip - 1) * esp_pip
         inteiro_64 c_ind = 0x334155
         se ip menor_que j.nivel_desbloqueado:
             c_ind = 0x22C55E

@@ -225,6 +225,50 @@ função criar_baixo_castelo devolve lista:
     anexar_trecho(bx, bf_a)
     devolver bx
 
+função criar_melodia_gelo devolve lista:
+    ; Tema 6 — Terras de Gelo (melodia ártica em Sol Maior, 128 tempos).
+    lista mel = []
+    lista g_a = [392, 0, 494, 587, 784, 0, 740, 0, 659, 0, 587, 494, 523, 0, 440, 0, 392, 0, 440, 494, 587, 0, 659, 0, 587, 0, 494, 0, 440, 0, 0, 0]
+    lista g_b = [784, 0, 740, 659, 587, 0, 494, 0, 523, 0, 659, 587, 523, 0, 440, 0, 392, 494, 587, 659, 740, 0, 880, 0, 784, 0, 587, 0, 784, 0, 0, 0]
+    anexar_trecho(mel, g_a)
+    anexar_trecho(mel, g_b)
+    anexar_trecho(mel, g_a)
+    anexar_trecho(mel, g_b)
+    devolver mel
+
+função criar_baixo_gelo devolve lista:
+    ; Baixo sincronizado — Terras de Gelo (128 tempos).
+    lista bx = []
+    lista bg_a = [196, 0, 294, 0, 196, 0, 294, 0, 165, 0, 247, 0, 131, 0, 220, 0, 196, 0, 247, 0, 147, 0, 220, 0, 196, 0, 147, 0, 147, 0, 0, 0]
+    lista bg_b = [196, 0, 294, 0, 165, 0, 247, 0, 131, 0, 262, 0, 175, 0, 220, 0, 196, 0, 247, 0, 147, 0, 220, 0, 196, 0, 147, 0, 196, 0, 0, 0]
+    anexar_trecho(bx, bg_a)
+    anexar_trecho(bx, bg_b)
+    anexar_trecho(bx, bg_a)
+    anexar_trecho(bx, bg_b)
+    devolver bx
+
+função criar_melodia_cidadela devolve lista:
+    ; Tema 7 — Cidadela do Dragão (marcha heroica em Lá Menor, 128 tempos).
+    lista mel = []
+    lista d_a = [220, 0, 220, 262, 330, 0, 294, 0, 262, 0, 247, 220, 208, 0, 165, 0, 220, 0, 262, 330, 440, 0, 392, 0, 330, 0, 294, 0, 247, 0, 0, 0]
+    lista d_b = [440, 0, 392, 349, 330, 0, 262, 0, 294, 0, 330, 349, 330, 0, 247, 0, 220, 262, 330, 392, 415, 0, 494, 0, 440, 0, 330, 0, 440, 0, 0, 0]
+    anexar_trecho(mel, d_a)
+    anexar_trecho(mel, d_b)
+    anexar_trecho(mel, d_a)
+    anexar_trecho(mel, d_b)
+    devolver mel
+
+função criar_baixo_cidadela devolve lista:
+    ; Baixo sincronizado — Cidadela do Dragão (128 tempos).
+    lista bx = []
+    lista bd_a = [110, 0, 110, 0, 165, 0, 165, 0, 131, 0, 147, 0, 165, 0, 104, 0, 110, 0, 131, 0, 220, 0, 196, 0, 165, 0, 147, 0, 123, 0, 0, 0]
+    lista bd_b = [220, 0, 196, 0, 165, 0, 131, 0, 147, 0, 175, 0, 165, 0, 123, 0, 110, 0, 165, 0, 208, 0, 247, 0, 220, 0, 165, 0, 220, 0, 0, 0]
+    anexar_trecho(bx, bd_a)
+    anexar_trecho(bx, bd_b)
+    anexar_trecho(bx, bd_a)
+    anexar_trecho(bx, bd_b)
+    devolver bx
+
 função criar_melodia_tema(inteiro_64 tema) devolve lista:
     se tema igual 2:
         devolver criar_melodia_colinas()
@@ -234,6 +278,10 @@ função criar_melodia_tema(inteiro_64 tema) devolve lista:
         devolver criar_melodia_nuvens()
     se_não_se tema igual 5:
         devolver criar_melodia_castelo()
+    se_não_se tema igual 6:
+        devolver criar_melodia_gelo()
+    se_não_se tema igual 7:
+        devolver criar_melodia_cidadela()
     devolver criar_melodia_completa()
 
 função criar_baixo_tema(inteiro_64 tema) devolve lista:
@@ -245,4 +293,8 @@ função criar_baixo_tema(inteiro_64 tema) devolve lista:
         devolver criar_baixo_nuvens()
     se_não_se tema igual 5:
         devolver criar_baixo_castelo()
+    se_não_se tema igual 6:
+        devolver criar_baixo_gelo()
+    se_não_se tema igual 7:
+        devolver criar_baixo_cidadela()
     devolver criar_baixo_completo()

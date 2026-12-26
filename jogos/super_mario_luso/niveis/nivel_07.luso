@@ -1,0 +1,88 @@
+; ============================================================================
+; Nível 7 — Cidadela do Dragão (Tema 7: Cidadela, inspirado nos Mundos 8-3/8-4)
+; ============================================================================
+
+função construir_nivel_07 devolve DefinicaoNivel:
+    inteiro_64 largura = 236
+    inteiro_64 altura = 12
+    lista[inteiro_64] mapa = criar_mapa_vazio(largura, altura)
+
+    ; Muralhas e bastilhas separadas por fossos de lava.
+    colocar_chao(mapa, largura, 0, 28)
+    colocar_chao(mapa, largura, 66, 106)
+    colocar_chao(mapa, largura, 158, 211)
+
+    ; Muralha exterior: arranque com poder, pilares e 1.º cano.
+    mapa[indice_mapa(largura, 8, 7)] = 3
+    mapa[indice_mapa(largura, 9, 7)] = 9
+    colocar_pilar(mapa, largura, 15, 8, 9, 8)
+    colocar_pilar(mapa, largura, 20, 7, 9, 8)
+    colocar_cano(mapa, largura, 24, 2)
+
+    ; 1.ª galeria de lava com pontes de pedra.
+    preencher_faixa(mapa, largura, 8, 31, 36, 8)
+    colocar_arco_moedas(mapa, largura, 33, 5)
+    preencher_faixa(mapa, largura, 7, 39, 45, 8)
+    mapa[indice_mapa(largura, 42, 4)] = 3
+    preencher_faixa(mapa, largura, 8, 48, 54, 8)
+    colocar_arco_moedas(mapa, largura, 51, 5)
+    preencher_faixa(mapa, largura, 7, 57, 63, 8)
+
+    ; Salão interior com teto, segredos e passagem secreta para sala bónus.
+    colocar_teto(mapa, largura, 66, 106, 8)
+    preencher_faixa(mapa, largura, 7, 72, 78, 2)
+    mapa[indice_mapa(largura, 74, 7)] = 13
+    preencher_faixa(mapa, largura, 4, 80, 86, 2)
+    mapa[indice_mapa(largura, 82, 4)] = 11
+    preencher_faixa(mapa, largura, 5, 81, 85, 5)
+    preencher_faixa(mapa, largura, 7, 89, 95, 2)
+    mapa[indice_mapa(largura, 92, 7)] = 12
+    colocar_cano_tunel(mapa, largura, 98, 2)
+    colocar_pilar(mapa, largura, 104, 8, 9, 8)
+
+    ; Galeria de canos sobre lava.
+    preencher_faixa(mapa, largura, 10, 110, 120, 8)
+    colocar_cano(mapa, largura, 114, 2)
+    preencher_faixa(mapa, largura, 10, 123, 133, 8)
+    colocar_cano(mapa, largura, 126, 3)
+    preencher_faixa(mapa, largura, 10, 136, 146, 8)
+    colocar_cano(mapa, largura, 140, 2)
+    preencher_faixa(mapa, largura, 7, 149, 155, 8)
+    colocar_arco_moedas(mapa, largura, 152, 4)
+
+    ; Bastilha final com poder, grande escada de 6 degraus e bandeira.
+    mapa[indice_mapa(largura, 166, 7)] = 9
+    mapa[indice_mapa(largura, 167, 7)] = 3
+    colocar_pilar(mapa, largura, 173, 7, 9, 8)
+    colocar_escada_final(mapa, largura, 183, 6)
+    colocar_bandeira(mapa, largura, 198)
+    colocar_sala_bonus(mapa, largura, 214)
+
+    lista[Inimigo] inimigos = []
+    adicionar_planta_cano(inimigos, 24, 2)
+    adicionar_planta_cano(inimigos, 114, 2)
+    adicionar_planta_cano(inimigos, 140, 2)
+    adicionar_inimigo(inimigos, 13, 9, -1, 3)
+    adicionar_inimigo(inimigos, 18, 9, -1, 0)
+    adicionar_inimigo(inimigos, 33, 7, -1, 2)
+    adicionar_inimigo(inimigos, 42, 6, 1, 1)
+    adicionar_inimigo(inimigos, 51, 7, -1, 2)
+    adicionar_inimigo(inimigos, 60, 6, 1, 3)
+    adicionar_inimigo(inimigos, 70, 9, -1, 3)
+    adicionar_inimigo(inimigos, 75, 6, 1, 1)
+    adicionar_inimigo(inimigos, 82, 9, -1, 0)
+    adicionar_inimigo(inimigos, 84, 3, 1, 0)
+    adicionar_inimigo(inimigos, 91, 6, -1, 1)
+    adicionar_inimigo(inimigos, 95, 9, -1, 3)
+    adicionar_inimigo(inimigos, 112, 9, -1, 0)
+    adicionar_inimigo(inimigos, 118, 9, -1, 3)
+    adicionar_inimigo(inimigos, 129, 9, 1, 1)
+    adicionar_inimigo(inimigos, 138, 9, -1, 3)
+    adicionar_inimigo(inimigos, 144, 9, -1, 0)
+    adicionar_inimigo(inimigos, 152, 6, -1, 2)
+    adicionar_inimigo(inimigos, 164, 9, -1, 1)
+    adicionar_inimigo(inimigos, 170, 9, -1, 3)
+    adicionar_inimigo(inimigos, 178, 9, -1, 2)
+    adicionar_inimigo(inimigos, 193, 9, -1, 1)
+
+    devolver DefinicaoNivel(7, 7, largura, altura, 198, 400, mapa, inimigos, 214, 160)

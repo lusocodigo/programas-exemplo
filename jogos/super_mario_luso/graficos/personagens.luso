@@ -140,6 +140,10 @@ função desenhar_goomba_tema(ponteiro jan, inteiro_64 sx, inteiro_64 sy, inteir
         c_corpo = 0x2E7FAE
     se_não_se tema igual 5:
         c_corpo = 0x9E2838
+    se_não_se tema igual 6:
+        c_corpo = 0x3B82F6
+    se_não_se tema igual 7:
+        c_corpo = 0x881337
 
     ; Pés com sola, tronco creme, chapéu em cúpula, sobrancelhas, olhos e presas.
     desenhar_esfera(jan, sx + 9 + dp, sy + 38, 8, 4, 0x3B1D0C)
