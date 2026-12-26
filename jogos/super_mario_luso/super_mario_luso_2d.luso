@@ -61,9 +61,11 @@ função principal devolve inteiro_64:
 
             se esq_novo e jogo.nivel_selecionado maior_que 1:
                 jogo.nivel_selecionado = jogo.nivel_selecionado - 1
+                guardar_progresso_local(jogo)
                 tocar_efeito(jogo, 587, 0, 0)
             se dir_novo e jogo.nivel_selecionado menor_que jogo.nivel_desbloqueado:
                 jogo.nivel_selecionado = jogo.nivel_selecionado + 1
+                guardar_progresso_local(jogo)
                 tocar_efeito(jogo, 659, 0, 0)
             se conf_novo:
                 iniciar_nivel(jogo, jogo.nivel_selecionado, verdadeiro)

@@ -68,7 +68,6 @@ função desenhar_x_pequeno(ponteiro jan, inteiro_64 x, inteiro_64 y, inteiro_64
 
 função desenhar_icone_vida(ponteiro jan, inteiro_64 cx, inteiro_64 cy) devolve vazio:
     desenhar_coracao_suave(jan, cx, cy, 8, 0xEF4444)
-    desenhar_elipse(jan, cx - 3, cy - 3, 2, 1, 0xFCA5A5)
 
 função desenhar_icone_musica(ponteiro jan, inteiro_64 x, inteiro_64 y, inteiro_64 cor) devolve vazio:
     sistema_desenhar_retângulo(jan, x + 4, y + 2, 3, 12, cor)

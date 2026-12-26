@@ -220,6 +220,14 @@ função iniciar_nivel(Jogo j, inteiro_64 num_nivel, booleano manter_poder) devo
     j.jogador = Jogador(32, y_ini, 0, 0, 1, grande_act, poder_act, 0, falso, falso, falso, falso, falso, 0, 0, falso, 0, verdadeiro, salto_ant, 4, 0, 0, vidas_act, j.jogador.moedas, j.jogador.pontos, falso, falso, falso)
     se manter_poder:
         tocar_efeito_lista(j, [523, 659, 784], 2, 0)
+    guardar_progresso_local(j)
+
+função guardar_progresso_local(Jogo j) devolve vazio:
+    sistema_guardar_valor(1, j.nivel_desbloqueado)
+    sistema_guardar_valor(2, j.nivel_selecionado)
+    sistema_guardar_valor(3, j.jogador.vidas)
+    sistema_guardar_valor(4, j.jogador.moedas)
+    sistema_guardar_valor(5, j.jogador.pontos)
 
 função reiniciar_jogo_completo(Jogo j) devolve vazio:
     j.nivel_desbloqueado = 1
@@ -238,7 +246,28 @@ função reiniciar_jogo_completo(Jogo j) devolve vazio:
 
 função criar_jogo devolve Jogo:
     DefinicaoNivel def1 = carregar_nivel(1)
-    Jogador jog = Jogador(32, 9 * 16 + 2, 0, 0, 1, falso, 0, 0, falso, falso, falso, falso, falso, 0, 0, falso, 0, verdadeiro, falso, 4, 0, 0, 3, 0, 0, falso, falso, falso)
+    inteiro_64 tot = total_niveis()
+    inteiro_64 desbloq = sistema_ler_valor(1, 1)
+    se desbloq menor_que 1:
+        desbloq = 1
+    se desbloq maior_que tot:
+        desbloq = tot
+    inteiro_64 sel = sistema_ler_valor(2, desbloq)
+    se sel menor_que 1:
+        sel = 1
+    se sel maior_que desbloq:
+        sel = desbloq
+    inteiro_64 vidas_salvas = sistema_ler_valor(3, 3)
+    se vidas_salvas menor_que 1 ou vidas_salvas maior_que 9:
+        vidas_salvas = 3
+    inteiro_64 moedas_salvas = sistema_ler_valor(4, 0)
+    se moedas_salvas menor_que 0 ou moedas_salvas maior_que 99:
+        moedas_salvas = 0
+    inteiro_64 pontos_salvos = sistema_ler_valor(5, 0)
+    se pontos_salvos menor_que 0:
+        pontos_salvos = 0
+
+    Jogador jog = Jogador(32, 9 * 16 + 2, 0, 0, 1, falso, 0, 0, falso, falso, falso, falso, falso, 0, 0, falso, 0, verdadeiro, falso, 4, 0, 0, vidas_salvas, moedas_salvas, pontos_salvos, falso, falso, falso)
     Cogumelo cog = Cogumelo(falso, 0, 0, 0, 0, 0)
     lista[BolaFogo] bs_fogo = criar_bolas_fogo()
     EfeitoMoeda ef_m = EfeitoMoeda(falso, 0, 0, 0)
@@ -249,8 +278,7 @@ função criar_jogo devolve Jogo:
     lista bx_e = criar_baixo_estrela()
     lista fan_v = criar_fanfarra_vitoria()
     lista mel_d = criar_melodia_derrota()
-    inteiro_64 tot = total_niveis()
-    devolver Jogo(0, 1, 1, 1, tot, def1.tema, def1.largura, def1.altura, def1.meta_x, def1.mapa, jog, cog, bs_fogo, def1.inimigos, ef_m, parts, mel, bx_mus, mel_e, bx_e, fan_v, mel_d, 0, 0, 0, verdadeiro, falso, falso, falso, falso, falso, [], 0, 2, 0, -1, -1, 0, 0, def1.tempo_limite, 0, 0, 4 * 16 + 3, def1.bonus_x, def1.retorno_x, falso, def1.tema, -1, -1, 0)
+    devolver Jogo(0, 1, desbloq, sel, tot, def1.tema, def1.largura, def1.altura, def1.meta_x, def1.mapa, jog, cog, bs_fogo, def1.inimigos, ef_m, parts, mel, bx_mus, mel_e, bx_e, fan_v, mel_d, 0, 0, 0, verdadeiro, falso, falso, falso, falso, falso, [], 0, 2, 0, -1, -1, 0, 0, def1.tempo_limite, 0, 0, 4 * 16 + 3, def1.bonus_x, def1.retorno_x, falso, def1.tema, -1, -1, 0)
 
 função altura_jogador(Jogador jog) devolve inteiro_64:
     se jog.grande e não jog.agachado:

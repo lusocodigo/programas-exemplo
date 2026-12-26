@@ -169,20 +169,35 @@ função desenhar_escudo_suave(ponteiro jan, inteiro_64 cx, inteiro_64 topo_y, i
         dy = dy + passo
 
 função desenhar_coracao_suave(ponteiro jan, inteiro_64 cx, inteiro_64 cy, inteiro_64 raio, inteiro_64 cor) devolve vazio:
-    inteiro_64 r_lob = (raio * 55) / 100
-    se r_lob menor_que 2:
-        r_lob = 2
-    desenhar_esfera(jan, cx - r_lob + 1, cy - r_lob / 2, r_lob, r_lob, cor)
-    desenhar_esfera(jan, cx + r_lob - 1, cy - r_lob / 2, r_lob, r_lob, cor)
+    ; Coração clássico cheio, com contorno escuro contínuo, preenchimento uniforme e brilho.
+    inteiro_64 c_borda = escurecer_cor(cor, 55)
+    inteiro_64 c_sombra = escurecer_cor(cor, 28)
+
+    desenhar_elipse(jan, cx - 4, cy - 3, 6, 6, c_borda)
+    desenhar_elipse(jan, cx + 4, cy - 3, 6, 6, c_borda)
     inteiro_64 dy = 0
-    inteiro_64 h_ponta = raio + 2
-    enquanto dy menor_que h_ponta:
-        inteiro_64 mw = ((raio + 1) * (h_ponta - dy)) / h_ponta
+    enquanto dy menor_que 10:
+        inteiro_64 mw_b = 10 - dy
+        se mw_b menor_que 1:
+            mw_b = 1
+        sistema_desenhar_retângulo(jan, cx - mw_b, cy + dy, mw_b * 2, 1, c_borda)
+        dy = dy + 1
+
+    desenhar_elipse(jan, cx - 4, cy - 3, 5, 5, cor)
+    desenhar_elipse(jan, cx + 4, cy - 3, 5, 5, cor)
+    dy = 0
+    enquanto dy menor_que 9:
+        inteiro_64 mw = 9 - dy
         se mw menor_que 1:
             mw = 1
-        inteiro_64 c_p = misturar_cores(cor, escurecer_cor(cor, 35), dy, h_ponta)
-        sistema_desenhar_retângulo(jan, cx - mw, cy + dy, mw * 2, 1, c_p)
+        inteiro_64 c_l = cor
+        se dy maior_que 4:
+            c_l = misturar_cores(cor, c_sombra, dy - 4, 5)
+        sistema_desenhar_retângulo(jan, cx - mw, cy + dy, mw * 2, 1, c_l)
         dy = dy + 1
+
+    sistema_desenhar_retângulo(jan, cx - 6, cy - 5, 3, 2, clarear_cor(cor, 55))
+    sistema_desenhar_retângulo(jan, cx - 6, cy - 5, 1, 1, 0xFFFFFF)
 
 função desenhar_estrela_5_pontas(ponteiro jan, inteiro_64 cx, inteiro_64 cy, inteiro_64 raio, inteiro_64 cor_borda, inteiro_64 cor_corpo, inteiro_64 cor_brilho) devolve vazio:
     ; Ponta superior e corpo central com contorno.

@@ -118,6 +118,7 @@ função verificar_coletaveis_e_meta(Jogo j) devolve vazio:
                 se j.nivel_atual maior_ou_igual j.nivel_desbloqueado e j.nivel_desbloqueado menor_que j.total_niveis_disp:
                     j.nivel_desbloqueado = j.nivel_atual + 1
                     j.nivel_selecionado = j.nivel_desbloqueado
+                guardar_progresso_local(j)
                 tocar_efeito(j, 784, 1047, 1319)
                 gerar_fogo_artificio(j, j.jogador.x, j.jogador.y - 16)
             bx = bx + 1
@@ -234,6 +235,7 @@ função aplicar_dano(Jogo j, booleano queda_abismo) devolve vazio:
         j.jogador.fim_jogo = verdadeiro
         j.indice_fanfarra = 0
         j.tempo_vitoria = 0
+        guardar_progresso_local(j)
 
 função gerar_poeira(Jogo j, inteiro_64 px, inteiro_64 py) devolve vazio:
     para_cada Particula p em j.particulas:
