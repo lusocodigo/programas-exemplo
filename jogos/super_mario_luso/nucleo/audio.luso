@@ -13,7 +13,10 @@ função atualizar_audio(Jogo j) devolve vazio:
             se j.efeito_passo menor_ou_igual total_ef:
                 inteiro_64 freq_sfx = j.efeito_notas[j.efeito_passo - 1]
                 se freq_sfx maior_que 0:
-                    sistema_tocar_som(freq_sfx, 85)
+                    inteiro_64 dur_sfx = 80
+                    se cad igual 1:
+                        dur_sfx = 55
+                    sistema_tocar_som(freq_sfx, dur_sfx)
                 j.efeito_passo = j.efeito_passo + 1
                 se j.efeito_passo maior_que total_ef:
                     j.efeito_passo = 0

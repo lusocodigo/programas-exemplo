@@ -333,8 +333,6 @@ função atualizar_jogador(Jogo j, booleano esq, booleano dir, booleano cima, bo
             j.jogador.travar = verdadeiro
             se (j.quadro resto 3) igual 0:
                 gerar_poeira(j, j.jogador.x + 6, j.jogador.y + h_antes - 3)
-            se (j.quadro resto 4) igual 0:
-                sistema_tocar_som(290, 35)
         j.jogador.dir = -1
         se j.jogador.vx maior_que 0 - vel_max:
             j.jogador.vx = j.jogador.vx - 1
@@ -345,8 +343,6 @@ função atualizar_jogador(Jogo j, booleano esq, booleano dir, booleano cima, bo
             j.jogador.travar = verdadeiro
             se (j.quadro resto 3) igual 0:
                 gerar_poeira(j, j.jogador.x + 2, j.jogador.y + h_antes - 3)
-            se (j.quadro resto 4) igual 0:
-                sistema_tocar_som(290, 35)
         j.jogador.dir = 1
         se j.jogador.vx menor_que vel_max:
             j.jogador.vx = j.jogador.vx + 1
@@ -380,9 +376,9 @@ função atualizar_jogador(Jogo j, booleano esq, booleano dir, booleano cima, bo
         j.jogador.margem_salto = 0
         j.jogador.reserva_salto = 0
         se j.jogador.grande:
-            tocar_efeito_lista(j, [247, 370, 523], 2, 0)
+            tocar_efeito_lista(j, [262, 349, 466], 1, 0)
         se_não:
-            tocar_efeito_lista(j, [330, 494, 659], 2, 0)
+            tocar_efeito_lista(j, [330, 440, 587], 1, 0)
 
     se não saltar e j.jogador.vy menor_que -4:
         j.jogador.vy = -4
