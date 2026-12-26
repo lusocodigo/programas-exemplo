@@ -159,21 +159,21 @@ função criar_bolas_fogo devolve lista[BolaFogo]:
     devolver bs
 
 função iniciar_nivel(Jogo j, inteiro_64 num_nivel, booleano manter_poder) devolve vazio:
-    DefinicaoNivel def = carregar_nivel(num_nivel)
+    DefinicaoNivel definicao = carregar_nivel(num_nivel)
     inteiro_64 tema_anterior = j.tema
     j.ecra = 1
-    j.nivel_atual = def.numero
-    j.tema = def.tema
-    se def.tema diferente tema_anterior:
-        j.melodia = criar_melodia_tema(def.tema)
-        j.baixo = criar_baixo_tema(def.tema)
+    j.nivel_atual = definicao.numero
+    j.tema = definicao.tema
+    se definicao.tema diferente tema_anterior:
+        j.melodia = criar_melodia_tema(definicao.tema)
+        j.baixo = criar_baixo_tema(definicao.tema)
         j.indice_nota = 0
-    j.largura = def.largura
-    j.altura = def.altura
-    j.meta_x = def.meta_x
-    j.mapa = def.mapa
-    j.inimigos = def.inimigos
-    j.tempo_restante = def.tempo_limite
+    j.largura = definicao.largura
+    j.altura = definicao.altura
+    j.meta_x = definicao.meta_x
+    j.mapa = definicao.mapa
+    j.inimigos = definicao.inimigos
+    j.tempo_restante = definicao.tempo_limite
     j.tempo_vitoria = 0
     j.camara_x = 0
     j.altura_bandeira = 4 * 16 + 3
