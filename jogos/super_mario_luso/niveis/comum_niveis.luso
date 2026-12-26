@@ -26,6 +26,8 @@
 ; Tipos de inimigos:
 ;   0 = Patrulheiro (Goomba)
 ;   1 = Tartaruga (Koopa)
+;   2 = Tartaruga Alada (Paratroopa saltitante)
+;   3 = Besouro Blindado (Buzzy Beetle, imune a bolas de fogo)
 ; ============================================================================
 
 estrutura Inimigo:
@@ -39,6 +41,7 @@ estrutura Inimigo:
     inteiro_64 estado_casco
     inteiro_64 tempo_reviver
     inteiro_64 espera_chute
+    booleano ativo
 
 estrutura DefinicaoNivel:
     inteiro_64 numero
@@ -96,6 +99,39 @@ função colocar_escada(lista[inteiro_64] mapa, inteiro_64 largura, inteiro_64 b
             by = by + 1
         d = d + 1
 
+função colocar_escada_descida(lista[inteiro_64] mapa, inteiro_64 largura, inteiro_64 bx_ini, inteiro_64 degraus) devolve vazio:
+    inteiro_64 d = 0
+    enquanto d menor_que degraus:
+        inteiro_64 alt_degrau = degraus - d
+        inteiro_64 by = 10 - alt_degrau
+        enquanto by menor_ou_igual 9:
+            mapa[indice_mapa(largura, bx_ini + d, by)] = 8
+            by = by + 1
+        d = d + 1
+
+função colocar_escada_final(lista[inteiro_64] mapa, inteiro_64 largura, inteiro_64 bx_ini, inteiro_64 degraus) devolve vazio:
+    colocar_escada(mapa, largura, bx_ini, degraus)
+    inteiro_64 by = 10 - degraus
+    enquanto by menor_ou_igual 9:
+        mapa[indice_mapa(largura, bx_ini + degraus, by)] = 8
+        by = by + 1
+
+função colocar_pilar(lista[inteiro_64] mapa, inteiro_64 largura, inteiro_64 bx, inteiro_64 y_topo, inteiro_64 y_base, inteiro_64 codigo) devolve vazio:
+    inteiro_64 by = y_topo
+    enquanto by menor_ou_igual y_base:
+        mapa[indice_mapa(largura, bx, by)] = codigo
+        by = by + 1
+
+função colocar_teto(lista[inteiro_64] mapa, inteiro_64 largura, inteiro_64 x_ini, inteiro_64 x_fim, inteiro_64 codigo) devolve vazio:
+    preencher_faixa(mapa, largura, 1, x_ini, x_fim, codigo)
+
+função colocar_arco_moedas(lista[inteiro_64] mapa, inteiro_64 largura, inteiro_64 bx_centro, inteiro_64 by_topo) devolve vazio:
+    mapa[indice_mapa(largura, bx_centro - 2, by_topo + 1)] = 5
+    mapa[indice_mapa(largura, bx_centro - 1, by_topo)] = 5
+    mapa[indice_mapa(largura, bx_centro, by_topo)] = 5
+    mapa[indice_mapa(largura, bx_centro + 1, by_topo)] = 5
+    mapa[indice_mapa(largura, bx_centro + 2, by_topo + 1)] = 5
+
 função colocar_bandeira(lista[inteiro_64] mapa, inteiro_64 largura, inteiro_64 bx) devolve vazio:
     inteiro_64 by = 4
     enquanto by menor_ou_igual 9:
@@ -103,4 +139,4 @@ função colocar_bandeira(lista[inteiro_64] mapa, inteiro_64 largura, inteiro_64
         by = by + 1
 
 função adicionar_inimigo(lista[Inimigo] lista_ini, inteiro_64 bx, inteiro_64 by, inteiro_64 vx, inteiro_64 tipo) devolve vazio:
-    adicionar(lista_ini, Inimigo(verdadeiro, bx * 16, by * 16 + 2, vx, 0, tipo, 0, 0, 0, 0))
+    adicionar(lista_ini, Inimigo(verdadeiro, bx * 16, by * 16 + 2, vx, 0, tipo, 0, 0, 0, 0, falso))

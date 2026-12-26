@@ -73,8 +73,10 @@ função desenhar_fundo(ponteiro jan, Jogo j) devolve vazio:
         inteiro_64 ic = 0
         enquanto ic menor_que 10:
             inteiro_64 cx_g = (ic * 110 + 40 - (cam3 / 4) resto 110)
-            sistema_desenhar_retângulo(jan, cx_g, 48, 12, 27, 0x264B7A)
-            sistema_desenhar_retângulo(jan, cx_g + 3, 51, 6, 21, 0x4898E8)
+            sistema_desenhar_retângulo(jan, cx_g, 48, 18, 34, 0x1D3557)
+            sistema_desenhar_retângulo(jan, cx_g + 4, 82, 10, 18, 0x1D3557)
+            sistema_desenhar_retângulo(jan, cx_g + 5, 52, 8, 24, 0x38BDF8)
+            sistema_desenhar_retângulo(jan, cx_g + 7, 56, 4, 14, 0xBAE6FD)
             ic = ic + 1
 
     inteiro_64 cor_m1 = 0x4672C2
@@ -103,6 +105,30 @@ função desenhar_fundo(ponteiro jan, Jogo j) devolve vazio:
             sistema_desenhar_retângulo(jan, mx + 150, 294, 102, 48, cor_m2)
             sistema_desenhar_retângulo(jan, mx + 171, 294, 60, 21, cor_pico)
             im = im + 1
+
+    se j.tema igual 4:
+        inteiro_64 desloc_nb = (cam3 / 3) resto 360
+        inteiro_64 inb = -1
+        enquanto inb menor_que 4:
+            inteiro_64 nbx = inb * 360 - desloc_nb
+            sistema_desenhar_retângulo(jan, nbx + 24, 444, 198, 48, 0xDBEAFE)
+            sistema_desenhar_retângulo(jan, nbx + 60, 420, 126, 42, 0xFFFFFF)
+            sistema_desenhar_retângulo(jan, nbx, 474, 246, 102, 0xEFF6FF)
+            inb = inb + 1
+
+    se j.tema igual 5:
+        inteiro_64 desloc_ar = (cam3 / 2) resto 240
+        inteiro_64 iar = -1
+        enquanto iar menor_que 5:
+            inteiro_64 ax_c = iar * 240 - desloc_ar
+            sistema_desenhar_retângulo(jan, ax_c + 24, 240, 24, 240, 0x2E1A36)
+            sistema_desenhar_retângulo(jan, ax_c + 192, 240, 24, 240, 0x2E1A36)
+            sistema_desenhar_retângulo(jan, ax_c + 48, 240, 144, 21, 0x2E1A36)
+            sistema_desenhar_retângulo(jan, ax_c + 108, 300, 18, 42, 0x4A2618)
+            inteiro_64 chama_y = 286 - ((j.quadro / 4) resto 2) * 4
+            sistema_desenhar_retângulo(jan, ax_c + 106, chama_y, 22, 18, 0xEA580C)
+            sistema_desenhar_retângulo(jan, ax_c + 111, chama_y + 4, 12, 12, 0xFACC15)
+            iar = iar + 1
 
     se j.tema igual 1 ou j.tema igual 2:
         inteiro_64 cor_col1 = 0x1A623B
@@ -150,6 +176,30 @@ função desenhar_fundo(ponteiro jan, Jogo j) devolve vazio:
         sistema_desenhar_retângulo(jan, px_p + 9, 135, 6, 3, 0x203050)
         sistema_desenhar_retângulo(jan, px_p + 15, 132 + asa, 9, 3, 0x203050)
 
+    se j.tema igual 4:
+        inteiro_64 desloc_nb = (cam3 / 3) resto 360
+        inteiro_64 inb = -1
+        enquanto inb menor_que 4:
+            inteiro_64 nbx = inb * 360 - desloc_nb
+            sistema_desenhar_retângulo(jan, nbx + 24, 444, 198, 48, 0xDBEAFE)
+            sistema_desenhar_retângulo(jan, nbx + 60, 420, 126, 42, 0xFFFFFF)
+            sistema_desenhar_retângulo(jan, nbx, 474, 246, 102, 0xEFF6FF)
+            inb = inb + 1
+
+    se j.tema igual 5:
+        inteiro_64 desloc_ar = (cam3 / 2) resto 240
+        inteiro_64 iar = -1
+        enquanto iar menor_que 5:
+            inteiro_64 ax_c = iar * 240 - desloc_ar
+            sistema_desenhar_retângulo(jan, ax_c + 24, 240, 24, 240, 0x2E1A36)
+            sistema_desenhar_retângulo(jan, ax_c + 192, 240, 24, 240, 0x2E1A36)
+            sistema_desenhar_retângulo(jan, ax_c + 48, 240, 144, 21, 0x2E1A36)
+            sistema_desenhar_retângulo(jan, ax_c + 108, 300, 18, 42, 0x4A2618)
+            inteiro_64 chama_y = 286 - ((j.quadro / 4) resto 2) * 4
+            sistema_desenhar_retângulo(jan, ax_c + 106, chama_y, 22, 18, 0xEA580C)
+            sistema_desenhar_retângulo(jan, ax_c + 111, chama_y + 4, 12, 12, 0xFACC15)
+            iar = iar + 1
+
     se j.tema igual 1 ou j.tema igual 2:
         inteiro_64 desloc_arb = (cam3 / 2) resto 510
         inteiro_64 iarb = -1
@@ -182,6 +232,12 @@ função desenhar_bloco(ponteiro jan, Jogo j, inteiro_64 bx, inteiro_64 by, inte
             cor_terra_sombra = 0x1E2E52
             cor_relva = 0x2C6098
             cor_relva_topo = 0x5098DC
+        se_não_se j.tema igual 4:
+            cor_terra_borda = 0x93C5FD
+            cor_terra = 0xDBEAFE
+            cor_terra_sombra = 0xBFDBFE
+            cor_relva = 0xEFF6FF
+            cor_relva_topo = 0xFFFFFF
         se_não_se j.tema igual 5:
             cor_terra_borda = 0x241E2C
             cor_terra = 0x463E54
@@ -203,16 +259,35 @@ função desenhar_bloco(ponteiro jan, Jogo j, inteiro_64 bx, inteiro_64 by, inte
                 sistema_desenhar_retângulo(jan, sx + 18, sy - 14, 12, 6, 0xFFE040)
                 sistema_desenhar_retângulo(jan, sx + 21, sy - 12, 6, 3, 0xFF5050)
     se_não_se cod igual 2:
-        sistema_desenhar_retângulo(jan, sx, sy, 48, 48, 0x481400)
-        sistema_desenhar_retângulo(jan, sx + 2, sy + 2, 44, 44, 0xC44A18)
-        sistema_desenhar_retângulo(jan, sx + 2, sy + 2, 43, 4, 0xE88248)
-        sistema_desenhar_retângulo(jan, sx + 3, sy + 42, 42, 3, 0x8E2E0C)
-        sistema_desenhar_retângulo(jan, sx, sy + 15, 48, 3, 0x481400)
-        sistema_desenhar_retângulo(jan, sx, sy + 32, 48, 3, 0x481400)
-        sistema_desenhar_retângulo(jan, sx + 22, sy, 3, 15, 0x481400)
-        sistema_desenhar_retângulo(jan, sx + 10, sy + 18, 3, 14, 0x481400)
-        sistema_desenhar_retângulo(jan, sx + 35, sy + 18, 3, 14, 0x481400)
-        sistema_desenhar_retângulo(jan, sx + 22, sy + 35, 3, 13, 0x481400)
+        inteiro_64 c_tij_b = 0x481400
+        inteiro_64 c_tij = 0xC44A18
+        inteiro_64 c_tij_br = 0xE88248
+        inteiro_64 c_tij_sb = 0x8E2E0C
+        se j.tema igual 3:
+            c_tij_b = 0x0F1C36
+            c_tij = 0x264B7A
+            c_tij_br = 0x4A80B8
+            c_tij_sb = 0x1A3458
+        se_não_se j.tema igual 4:
+            c_tij_b = 0x78350F
+            c_tij = 0xD97706
+            c_tij_br = 0xFCD34D
+            c_tij_sb = 0xB45309
+        se_não_se j.tema igual 5:
+            c_tij_b = 0x1C1424
+            c_tij = 0x4C3D58
+            c_tij_br = 0x725E82
+            c_tij_sb = 0x32263C
+        sistema_desenhar_retângulo(jan, sx, sy, 48, 48, c_tij_b)
+        sistema_desenhar_retângulo(jan, sx + 2, sy + 2, 44, 44, c_tij)
+        sistema_desenhar_retângulo(jan, sx + 2, sy + 2, 43, 4, c_tij_br)
+        sistema_desenhar_retângulo(jan, sx + 3, sy + 42, 42, 3, c_tij_sb)
+        sistema_desenhar_retângulo(jan, sx, sy + 15, 48, 3, c_tij_b)
+        sistema_desenhar_retângulo(jan, sx, sy + 32, 48, 3, c_tij_b)
+        sistema_desenhar_retângulo(jan, sx + 22, sy, 3, 15, c_tij_b)
+        sistema_desenhar_retângulo(jan, sx + 10, sy + 18, 3, 14, c_tij_b)
+        sistema_desenhar_retângulo(jan, sx + 35, sy + 18, 3, 14, c_tij_b)
+        sistema_desenhar_retângulo(jan, sx + 22, sy + 35, 3, 13, c_tij_b)
     se_não_se cod igual 3 ou cod igual 9:
         inteiro_64 cor_q = 0xF8B800
         se ((j.quadro / 6) resto 2) igual 1:
@@ -273,10 +348,44 @@ função desenhar_bloco(ponteiro jan, Jogo j, inteiro_64 bx, inteiro_64 by, inte
             sistema_desenhar_retângulo(jan, sx + 27, fy, 48, 4, 0x22C55E)
             desenhar_brasao_lusocodigo(jan, sx + 37, fy + 2)
     se_não_se cod igual 8:
-        sistema_desenhar_retângulo(jan, sx, sy, 48, 48, 0x383840)
-        sistema_desenhar_retângulo(jan, sx + 3, sy + 3, 42, 42, 0x909098)
-        sistema_desenhar_retângulo(jan, sx + 3, sy + 3, 39, 3, 0xD8D8E0)
-        sistema_desenhar_retângulo(jan, sx + 12, sy + 12, 24, 24, 0xB0B0B8)
+        inteiro_64 c_ped_b = 0x383840
+        inteiro_64 c_ped = 0x909098
+        inteiro_64 c_ped_br = 0xD8D8E0
+        inteiro_64 c_ped_in = 0xB0B0B8
+        se j.tema igual 3:
+            c_ped_b = 0x0F1C36
+            c_ped = 0x345A8A
+            c_ped_br = 0x70A8E0
+            c_ped_in = 0x4B78B0
+        se_não_se j.tema igual 4:
+            c_ped_b = 0x854D0E
+            c_ped = 0xEAB308
+            c_ped_br = 0xFEF08A
+            c_ped_in = 0xFACC15
+        se_não_se j.tema igual 5:
+            c_ped_b = 0x181420
+            c_ped = 0x4A4458
+            c_ped_br = 0x7A728E
+            c_ped_in = 0x5E5670
+        sistema_desenhar_retângulo(jan, sx, sy, 48, 48, c_ped_b)
+        sistema_desenhar_retângulo(jan, sx + 3, sy + 3, 42, 42, c_ped)
+        sistema_desenhar_retângulo(jan, sx + 3, sy + 3, 39, 3, c_ped_br)
+        sistema_desenhar_retângulo(jan, sx + 12, sy + 12, 24, 24, c_ped_in)
+
+função desenhar_lava_fortaleza(ponteiro jan, Jogo j, inteiro_64 bx_ini, inteiro_64 bx_fim) devolve vazio:
+    se j.tema diferente 5:
+        devolver
+    inteiro_64 onda = ((j.quadro / 6) resto 2) * 3
+    inteiro_64 bx = bx_ini
+    enquanto bx menor_ou_igual bx_fim:
+        se obter_bloco(j, bx, 11) igual 0:
+            inteiro_64 sx = bx * 48 - j.camara_x * 3
+            se sx + 48 maior_ou_igual 0 e sx menor_ou_igual 960:
+                sistema_desenhar_retângulo(jan, sx, 510, 48, 66, 0x991B1B)
+                sistema_desenhar_retângulo(jan, sx, 498 + onda, 48, 18, 0xEA580C)
+                sistema_desenhar_retângulo(jan, sx + 4, 495 + onda, 16, 6, 0xFACC15)
+                sistema_desenhar_retângulo(jan, sx + 28, 498 - onda, 14, 6, 0xFACC15)
+        bx = bx + 1
 
 função desenhar_castelo(ponteiro jan, Jogo j) devolve vazio:
     inteiro_64 sx = (j.meta_x + 3) * 48 - j.camara_x * 3
@@ -333,12 +442,18 @@ função desenhar_inimigos(ponteiro jan, Jogo j) devolve vazio:
 
         se ini.esmagado maior_que 0:
             desenhar_goomba_esmagado(jan, sx, sy)
+        se_não_se ini.tipo igual 3 e ini.estado_casco maior_que 0:
+            desenhar_casco_besouro(jan, sx, sy, ini.estado_casco, ini.tempo_reviver, j.quadro)
+        se_não_se ini.tipo igual 3:
+            desenhar_besouro(jan, sx, sy, ini.vx, dp)
         se_não_se ini.tipo igual 1 e ini.estado_casco maior_que 0:
             desenhar_casco_koopa(jan, sx, sy, ini.estado_casco, ini.tempo_reviver, j.quadro)
+        se_não_se ini.tipo igual 2:
+            desenhar_paratroopa(jan, sx, sy, ini.vx, dp, j.quadro)
         se_não_se ini.tipo igual 1:
             desenhar_koopa(jan, sx, sy, ini.vx, dp)
         se_não:
-            desenhar_goomba(jan, sx, sy, dp)
+            desenhar_goomba_tema(jan, sx, sy, dp, j.tema)
 
 função desenhar_jogador(ponteiro jan, Jogo j) devolve vazio:
     se j.jogador.invencivel maior_que 0 e ((j.jogador.invencivel / 3) resto 2) igual 1:

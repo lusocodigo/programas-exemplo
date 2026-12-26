@@ -527,11 +527,15 @@ função atualizar_bolas_fogo(Jogo j) devolve vazio:
                 booleano ac_x = b.x menor_que ini.x + 12 e b.x + 6 maior_que ini.x
                 booleano ac_y = b.y menor_que ini.y + 14 e b.y + 6 maior_que ini.y
                 se ac_x e ac_y:
-                    ini.vivo = falso
                     b.ativa = falso
-                    j.jogador.pontos = j.jogador.pontos + 250
-                    gerar_brilho(j, ini.x + 4, ini.y + 4, 0xFB923C)
-                    tocar_efeito_lista(j, [196, 392, 784, 1175], 2, 0)
+                    se ini.tipo igual 3 e ini.estado_casco diferente 3:
+                        gerar_brilho(j, b.x, b.y, 0xCBD5E1)
+                        tocar_efeito(j, 880, 1175, 0)
+                    se_não:
+                        ini.vivo = falso
+                        j.jogador.pontos = j.jogador.pontos + 250
+                        gerar_brilho(j, ini.x + 4, ini.y + 4, 0xFB923C)
+                        tocar_efeito_lista(j, [196, 392, 784, 1175], 2, 0)
                     quebrar
 
 função atualizar_inimigos(Jogo j, booleano correr) devolve vazio:
@@ -543,6 +547,16 @@ função atualizar_inimigos(Jogo j, booleano correr) devolve vazio:
                 ini.vivo = falso
             continuar
         se não ini.vivo:
+            continuar
+
+        se não ini.ativo:
+            se ini.x menor_ou_igual j.camara_x + 344 e ini.x + 16 maior_ou_igual j.camara_x - 32:
+                ini.ativo = verdadeiro
+            se_não:
+                continuar
+
+        se ini.estado_casco diferente 3 e ini.x + 32 menor_que j.camara_x - 160:
+            ini.vivo = falso
             continuar
 
         se ini.espera_chute maior_que 0:
@@ -600,14 +614,25 @@ função atualizar_inimigos(Jogo j, booleano correr) devolve vazio:
                 ix = ix + 1
 
         inteiro_64 passos_y = valor_absoluto(ini.vy)
+        inteiro_64 dir_y = 1
+        se ini.vy menor_que 0:
+            dir_y = -1
         inteiro_64 iy = 0
         enquanto iy menor_que passos_y:
-            se não caixa_colide_mapa(j, ini.x, ini.y + 1, 12, 14):
-                ini.y = ini.y + 1
+            se não caixa_colide_mapa(j, ini.x, ini.y + dir_y, 12, 14):
+                ini.y = ini.y + dir_y
             se_não:
                 ini.vy = 0
                 quebrar
             iy = iy + 1
+
+        se ini.tipo igual 2 e ini.estado_casco igual 0 e caixa_colide_mapa(j, ini.x, ini.y + 1, 12, 14):
+            se ini.tempo_reviver menor_ou_igual 0:
+                ini.vy = -7
+                ini.tempo_reviver = 10
+            se_não:
+                ini.tempo_reviver = ini.tempo_reviver - 1
+                ini.vy = 0
 
         se ini.y maior_ou_igual j.altura * 16:
             ini.vivo = falso
@@ -674,6 +699,11 @@ função atualizar_inimigos(Jogo j, booleano correr) devolve vazio:
                 se pisou:
                     se ini.tipo igual 0:
                         ini.esmagado = 14
+                        j.jogador.pontos = j.jogador.pontos + 200
+                    se_não_se ini.tipo igual 2:
+                        ini.tipo = 1
+                        ini.vy = 0
+                        ini.tempo_reviver = 0
                         j.jogador.pontos = j.jogador.pontos + 200
                     se_não:
                         ini.estado_casco = 1

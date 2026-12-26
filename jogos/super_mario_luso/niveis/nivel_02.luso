@@ -1,65 +1,90 @@
 ; ============================================================================
-; Nível 2 — Colinas do Sol (Tema 2: Pôr-do-sol)
+; Nível 2 — Colinas do Sol (Tema 2: Pôr-do-sol, inspirado no Mundo 1-3 clássico)
 ; ============================================================================
 
 função construir_nivel_02 devolve DefinicaoNivel:
-    inteiro_64 largura = 105
+    inteiro_64 largura = 196
     inteiro_64 altura = 12
     lista[inteiro_64] mapa = criar_mapa_vazio(largura, altura)
 
-    colocar_chao(mapa, largura, 0, 19)
-    colocar_chao(mapa, largura, 22, 36)
-    colocar_chao(mapa, largura, 40, 56)
-    colocar_chao(mapa, largura, 60, 76)
-    colocar_chao(mapa, largura, 80, 104)
+    ; Arranque em terra firme e chegada final.
+    colocar_chao(mapa, largura, 0, 18)
+    colocar_chao(mapa, largura, 164, 195)
 
-    ; Introdução com cogumelo e moedas em arco.
-    mapa[indice_mapa(largura, 7, 7)] = 3
-    mapa[indice_mapa(largura, 8, 7)] = 9
-    mapa[indice_mapa(largura, 9, 7)] = 3
-    colocar_cano(mapa, largura, 13, 2)
+    mapa[indice_mapa(largura, 8, 7)] = 3
+    mapa[indice_mapa(largura, 11, 7)] = 9
+    mapa[indice_mapa(largura, 12, 7)] = 3
 
-    mapa[indice_mapa(largura, 20, 6)] = 5
-    mapa[indice_mapa(largura, 21, 6)] = 5
+    ; Sequência rítmica de plataformas suspensas sobre abismos.
+    preencher_faixa(mapa, largura, 8, 21, 27, 8)
+    colocar_arco_moedas(mapa, largura, 24, 5)
 
-    ; Plataformas escalonadas e canos altos.
-    preencher_faixa(mapa, largura, 7, 25, 30, 2)
-    mapa[indice_mapa(largura, 27, 7)] = 3
-    preencher_faixa(mapa, largura, 4, 29, 34, 8)
-    preencher_faixa(mapa, largura, 2, 30, 33, 5)
-    colocar_cano(mapa, largura, 33, 3)
+    preencher_faixa(mapa, largura, 6, 30, 38, 8)
+    mapa[indice_mapa(largura, 34, 3)] = 3
 
-    ; Salto sobre abismo com ponte de blocos.
-    preencher_faixa(mapa, largura, 7, 37, 39, 8)
-    preencher_faixa(mapa, largura, 5, 37, 39, 5)
+    preencher_faixa(mapa, largura, 9, 41, 49, 8)
+    preencher_faixa(mapa, largura, 5, 43, 47, 2)
+    preencher_faixa(mapa, largura, 3, 44, 46, 5)
 
-    ; Zona central com tijolos e 2.º cogumelo.
-    preencher_faixa(mapa, largura, 7, 43, 50, 2)
-    mapa[indice_mapa(largura, 45, 7)] = 3
-    mapa[indice_mapa(largura, 47, 7)] = 9
-    mapa[indice_mapa(largura, 49, 7)] = 3
-    colocar_cano(mapa, largura, 53, 3)
+    preencher_faixa(mapa, largura, 7, 52, 61, 8)
+    mapa[indice_mapa(largura, 56, 4)] = 9
+    mapa[indice_mapa(largura, 57, 4)] = 3
 
-    preencher_faixa(mapa, largura, 6, 57, 59, 5)
+    preencher_faixa(mapa, largura, 9, 64, 72, 8)
+    colocar_arco_moedas(mapa, largura, 68, 6)
 
-    ; Zona final com escada dupla e tartarugas.
-    preencher_faixa(mapa, largura, 7, 64, 69, 2)
-    mapa[indice_mapa(largura, 66, 4)] = 3
-    mapa[indice_mapa(largura, 67, 4)] = 3
-    colocar_cano(mapa, largura, 72, 2)
+    preencher_faixa(mapa, largura, 6, 75, 84, 8)
+    preencher_faixa(mapa, largura, 3, 78, 81, 5)
 
-    mapa[indice_mapa(largura, 78, 6)] = 5
-    colocar_escada(mapa, largura, 86, 5)
-    colocar_bandeira(mapa, largura, 96)
+    preencher_faixa(mapa, largura, 8, 87, 97, 8)
+    mapa[indice_mapa(largura, 91, 5)] = 2
+    mapa[indice_mapa(largura, 92, 5)] = 3
+    mapa[indice_mapa(largura, 93, 5)] = 2
+
+    preencher_faixa(mapa, largura, 5, 100, 108, 8)
+    colocar_arco_moedas(mapa, largura, 104, 2)
+
+    preencher_faixa(mapa, largura, 8, 111, 121, 8)
+    mapa[indice_mapa(largura, 116, 5)] = 9
+
+    preencher_faixa(mapa, largura, 6, 124, 132, 8)
+    preencher_faixa(mapa, largura, 4, 126, 130, 5)
+
+    preencher_faixa(mapa, largura, 9, 135, 145, 8)
+    mapa[indice_mapa(largura, 140, 6)] = 3
+    mapa[indice_mapa(largura, 141, 6)] = 3
+
+    preencher_faixa(mapa, largura, 7, 148, 155, 8)
+    preencher_faixa(mapa, largura, 5, 158, 162, 8)
+    colocar_arco_moedas(mapa, largura, 160, 2)
+
+    ; Zona final com escada de 6 degraus e bandeira.
+    colocar_escada_final(mapa, largura, 168, 6)
+    colocar_bandeira(mapa, largura, 182)
 
     lista[Inimigo] inimigos = []
-    adicionar_inimigo(inimigos, 10, 9, -1, 0)
-    adicionar_inimigo(inimigos, 24, 9, 1, 1)
-    adicionar_inimigo(inimigos, 28, 6, -1, 0)
-    adicionar_inimigo(inimigos, 44, 9, -1, 1)
-    adicionar_inimigo(inimigos, 48, 6, 1, 0)
-    adicionar_inimigo(inimigos, 63, 9, -1, 1)
-    adicionar_inimigo(inimigos, 68, 9, 1, 0)
-    adicionar_inimigo(inimigos, 83, 9, -1, 1)
+    adicionar_inimigo(inimigos, 15, 9, -1, 0)
+    adicionar_inimigo(inimigos, 24, 7, -1, 0)
+    adicionar_inimigo(inimigos, 33, 5, 1, 1)
+    adicionar_inimigo(inimigos, 36, 5, -1, 0)
+    adicionar_inimigo(inimigos, 45, 8, -1, 1)
+    adicionar_inimigo(inimigos, 46, 4, 1, 0)
+    adicionar_inimigo(inimigos, 55, 6, 1, 2)
+    adicionar_inimigo(inimigos, 59, 6, -1, 0)
+    adicionar_inimigo(inimigos, 67, 8, 1, 0)
+    adicionar_inimigo(inimigos, 70, 8, -1, 1)
+    adicionar_inimigo(inimigos, 79, 5, -1, 2)
+    adicionar_inimigo(inimigos, 82, 5, 1, 0)
+    adicionar_inimigo(inimigos, 90, 7, 1, 1)
+    adicionar_inimigo(inimigos, 95, 7, -1, 0)
+    adicionar_inimigo(inimigos, 103, 4, 1, 1)
+    adicionar_inimigo(inimigos, 114, 7, -1, 2)
+    adicionar_inimigo(inimigos, 119, 7, 1, 0)
+    adicionar_inimigo(inimigos, 128, 5, -1, 1)
+    adicionar_inimigo(inimigos, 138, 8, 1, 0)
+    adicionar_inimigo(inimigos, 143, 8, -1, 2)
+    adicionar_inimigo(inimigos, 151, 6, -1, 1)
+    adicionar_inimigo(inimigos, 160, 4, 1, 0)
+    adicionar_inimigo(inimigos, 166, 9, -1, 0)
 
-    devolver DefinicaoNivel(2, 2, largura, altura, 96, 360, mapa, inimigos)
+    devolver DefinicaoNivel(2, 2, largura, altura, 182, 400, mapa, inimigos)

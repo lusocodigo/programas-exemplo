@@ -1,67 +1,107 @@
 ; ============================================================================
-; Nível 3 — Gruta Subterrânea (Tema 3: Caverna)
+; Nível 3 — Gruta Subterrânea (Tema 3: Caverna, inspirado no Mundo 1-2 clássico)
 ; ============================================================================
 
 função construir_nivel_03 devolve DefinicaoNivel:
-    inteiro_64 largura = 105
+    inteiro_64 largura = 204
     inteiro_64 altura = 12
     lista[inteiro_64] mapa = criar_mapa_vazio(largura, altura)
 
-    colocar_chao(mapa, largura, 0, 24)
-    colocar_chao(mapa, largura, 27, 46)
-    colocar_chao(mapa, largura, 49, 68)
-    colocar_chao(mapa, largura, 71, 104)
+    ; Chão subterrâneo com fossos seguros e saída a céu aberto.
+    colocar_chao(mapa, largura, 0, 58)
+    colocar_chao(mapa, largura, 62, 120)
+    colocar_chao(mapa, largura, 124, 137)
+    colocar_chao(mapa, largura, 141, 149)
+    colocar_chao(mapa, largura, 153, 203)
 
-    ; Teto de pedra da gruta em alguns troços (deixando aberturas para cima).
-    preencher_faixa(mapa, largura, 1, 8, 22, 8)
-    preencher_faixa(mapa, largura, 1, 30, 44, 8)
-    preencher_faixa(mapa, largura, 1, 52, 66, 8)
+    ; Teto contínuo de tijolos na caverna.
+    colocar_teto(mapa, largura, 6, 174, 2)
 
-    ; Galeria inicial.
-    mapa[indice_mapa(largura, 6, 7)] = 3
-    mapa[indice_mapa(largura, 7, 7)] = 9
-    preencher_faixa(mapa, largura, 7, 10, 15, 2)
+    ; Fila clássica de 5 blocos surpresa na entrada.
+    mapa[indice_mapa(largura, 10, 7)] = 9
+    mapa[indice_mapa(largura, 11, 7)] = 3
     mapa[indice_mapa(largura, 12, 7)] = 3
-    preencher_faixa(mapa, largura, 5, 11, 14, 5)
-    colocar_cano(mapa, largura, 18, 2)
+    mapa[indice_mapa(largura, 13, 7)] = 3
+    mapa[indice_mapa(largura, 14, 7)] = 3
 
-    ; Abismo subterrâneo 1.
-    mapa[indice_mapa(largura, 25, 7)] = 5
-    mapa[indice_mapa(largura, 26, 7)] = 5
+    ; Sequência rítmica de pilares de pedra.
+    colocar_pilar(mapa, largura, 17, 9, 9, 8)
+    colocar_pilar(mapa, largura, 19, 8, 9, 8)
+    colocar_pilar(mapa, largura, 21, 7, 9, 8)
+    colocar_pilar(mapa, largura, 23, 6, 9, 8)
+    colocar_pilar(mapa, largura, 25, 6, 9, 8)
+    colocar_pilar(mapa, largura, 27, 7, 9, 8)
+    colocar_pilar(mapa, largura, 29, 8, 9, 8)
+    colocar_pilar(mapa, largura, 31, 9, 9, 8)
 
-    ; Câmara central de tijolos e plataformas elevadas.
-    preencher_faixa(mapa, largura, 7, 30, 38, 2)
-    mapa[indice_mapa(largura, 33, 7)] = 3
-    mapa[indice_mapa(largura, 35, 7)] = 9
-    preencher_faixa(mapa, largura, 4, 33, 39, 8)
-    preencher_faixa(mapa, largura, 3, 34, 38, 5)
-    colocar_cano(mapa, largura, 42, 3)
+    ; Câmara de moedas subterrânea e blocos com poder.
+    preencher_faixa(mapa, largura, 6, 36, 42, 2)
+    preencher_faixa(mapa, largura, 4, 37, 41, 5)
+    preencher_faixa(mapa, largura, 7, 45, 53, 2)
+    mapa[indice_mapa(largura, 47, 7)] = 9
+    mapa[indice_mapa(largura, 50, 7)] = 3
+    preencher_faixa(mapa, largura, 4, 46, 52, 5)
 
-    ; Abismo subterrâneo 2.
-    mapa[indice_mapa(largura, 47, 6)] = 5
-    mapa[indice_mapa(largura, 48, 6)] = 5
+    ; Corredor de dois níveis sobre o 1.º fosso.
+    preencher_faixa(mapa, largura, 7, 58, 63, 2)
+    preencher_faixa(mapa, largura, 5, 59, 61, 5)
 
-    ; Corredor de pedra e tijolos.
-    preencher_faixa(mapa, largura, 7, 52, 59, 8)
-    preencher_faixa(mapa, largura, 6, 54, 57, 5)
-    mapa[indice_mapa(largura, 62, 7)] = 3
-    mapa[indice_mapa(largura, 64, 7)] = 3
+    preencher_faixa(mapa, largura, 7, 68, 78, 2)
+    preencher_faixa(mapa, largura, 4, 70, 76, 2)
+    mapa[indice_mapa(largura, 73, 4)] = 3
+    preencher_faixa(mapa, largura, 2, 71, 75, 5)
 
-    ; Saída da gruta para a bandeira.
-    mapa[indice_mapa(largura, 69, 6)] = 5
-    mapa[indice_mapa(largura, 70, 6)] = 5
-    colocar_cano(mapa, largura, 75, 2)
-    colocar_escada(mapa, largura, 85, 5)
-    colocar_bandeira(mapa, largura, 96)
+    preencher_faixa(mapa, largura, 7, 83, 94, 2)
+    mapa[indice_mapa(largura, 88, 7)] = 9
+    preencher_faixa(mapa, largura, 5, 85, 91, 5)
+
+    ; Trio clássico de canos subterrâneos.
+    colocar_cano(mapa, largura, 102, 3)
+    colocar_cano(mapa, largura, 108, 3)
+    colocar_cano(mapa, largura, 114, 2)
+
+    ; Galeria de abismos com plataformas suspensas.
+    colocar_arco_moedas(mapa, largura, 122, 6)
+    preencher_faixa(mapa, largura, 7, 128, 134, 8)
+    mapa[indice_mapa(largura, 131, 4)] = 3
+    colocar_arco_moedas(mapa, largura, 139, 6)
+    preencher_faixa(mapa, largura, 6, 144, 148, 8)
+    colocar_arco_moedas(mapa, largura, 151, 6)
+
+    ; Câmara final antes da saída.
+    preencher_faixa(mapa, largura, 7, 157, 166, 2)
+    mapa[indice_mapa(largura, 160, 7)] = 9
+    mapa[indice_mapa(largura, 163, 7)] = 3
+    colocar_cano(mapa, largura, 170, 3)
+
+    ; Saída a céu aberto, escada final e bandeira.
+    colocar_escada_final(mapa, largura, 177, 5)
+    colocar_bandeira(mapa, largura, 190)
 
     lista[Inimigo] inimigos = []
-    adicionar_inimigo(inimigos, 12, 9, -1, 0)
-    adicionar_inimigo(inimigos, 21, 9, -1, 1)
-    adicionar_inimigo(inimigos, 32, 6, 1, 0)
-    adicionar_inimigo(inimigos, 36, 9, -1, 1)
-    adicionar_inimigo(inimigos, 54, 6, -1, 0)
-    adicionar_inimigo(inimigos, 60, 9, 1, 1)
-    adicionar_inimigo(inimigos, 79, 9, -1, 0)
-    adicionar_inimigo(inimigos, 82, 9, -1, 1)
+    adicionar_inimigo(inimigos, 14, 9, -1, 0)
+    adicionar_inimigo(inimigos, 18, 9, -1, 0)
+    adicionar_inimigo(inimigos, 28, 9, 1, 3)
+    adicionar_inimigo(inimigos, 34, 9, -1, 0)
+    adicionar_inimigo(inimigos, 39, 5, 1, 0)
+    adicionar_inimigo(inimigos, 48, 9, -1, 3)
+    adicionar_inimigo(inimigos, 51, 6, -1, 0)
+    adicionar_inimigo(inimigos, 65, 9, -1, 1)
+    adicionar_inimigo(inimigos, 72, 6, 1, 3)
+    adicionar_inimigo(inimigos, 74, 3, -1, 0)
+    adicionar_inimigo(inimigos, 80, 9, -1, 0)
+    adicionar_inimigo(inimigos, 86, 9, 1, 3)
+    adicionar_inimigo(inimigos, 90, 6, -1, 1)
+    adicionar_inimigo(inimigos, 98, 9, -1, 0)
+    adicionar_inimigo(inimigos, 106, 9, -1, 0)
+    adicionar_inimigo(inimigos, 112, 9, 1, 3)
+    adicionar_inimigo(inimigos, 118, 9, -1, 1)
+    adicionar_inimigo(inimigos, 131, 6, -1, 2)
+    adicionar_inimigo(inimigos, 135, 9, -1, 0)
+    adicionar_inimigo(inimigos, 146, 5, 1, 2)
+    adicionar_inimigo(inimigos, 159, 9, -1, 3)
+    adicionar_inimigo(inimigos, 162, 6, 1, 0)
+    adicionar_inimigo(inimigos, 167, 9, -1, 1)
+    adicionar_inimigo(inimigos, 174, 9, -1, 0)
 
-    devolver DefinicaoNivel(3, 3, largura, altura, 96, 360, mapa, inimigos)
+    devolver DefinicaoNivel(3, 3, largura, altura, 190, 400, mapa, inimigos)
