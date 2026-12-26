@@ -79,7 +79,7 @@ função construir_nivel_02 devolve DefinicaoNivel:
     adicionar_inimigo(inimigos, 46, 4, 1, 0)
     adicionar_inimigo(inimigos, 55, 6, 1, 2)
     adicionar_inimigo(inimigos, 59, 6, -1, 0)
-    adicionar_inimigo(inimigos, 67, 8, 1, 0)
+    adicionar_inimigo(inimigos, 65, 9, -1, 0)
     adicionar_inimigo(inimigos, 70, 9, -1, 1)
     adicionar_inimigo(inimigos, 79, 5, -1, 2)
     adicionar_inimigo(inimigos, 82, 5, 1, 0)
@@ -95,4 +95,4 @@ função construir_nivel_02 devolve DefinicaoNivel:
     adicionar_inimigo(inimigos, 160, 4, 1, 0)
     adicionar_inimigo(inimigos, 165, 9, -1, 0)
 
-    devolver DefinicaoNivel(2, 2, largura, altura, 182, 400, mapa, inimigos, 198, 138)
+    devolver DefinicaoNivel(2, 2, largura, altura, 182, 400, mapa, inimigos, 198, 136)

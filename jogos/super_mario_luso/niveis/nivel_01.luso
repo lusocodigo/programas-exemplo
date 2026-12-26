@@ -104,7 +104,7 @@ função construir_nivel_01 devolve DefinicaoNivel:
     adicionar_inimigo(inimigos, 166, 9, -1, 0)
     adicionar_inimigo(inimigos, 174, 9, -1, 0)
     adicionar_inimigo(inimigos, 176, 9, -1, 0)
-    adicionar_inimigo(inimigos, 180, 9, -1, 1)
+    adicionar_inimigo(inimigos, 177, 9, -1, 1)
     adicionar_inimigo(inimigos, 192, 9, -1, 0)
     adicionar_inimigo(inimigos, 194, 9, 1, 0)
 

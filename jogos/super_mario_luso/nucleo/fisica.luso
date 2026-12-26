@@ -277,8 +277,13 @@ função lancar_bola_fogo(Jogo j) devolve vazio:
 função sair_sala_bonus(Jogo j) devolve vazio:
     j.em_bonus = falso
     j.tema = j.tema_principal
-    j.jogador.x = j.retorno_x * 16 + 2
-    j.jogador.y = 6 * 16
+    inteiro_64 rx = j.retorno_x * 16 + 2
+    inteiro_64 h_jog = altura_jogador(j.jogador)
+    inteiro_64 ry = 6 * 16
+    enquanto ry maior_que 32 e caixa_colide_mapa(j, rx, ry, 12, h_jog):
+        ry = ry - 8
+    j.jogador.x = rx
+    j.jogador.y = ry
     j.jogador.vx = 0
     j.jogador.vy = -5
     j.jogador.no_chao = falso
@@ -338,6 +343,10 @@ função entrar_tunel_se_cano(Jogo j, inteiro_64 h) devolve booleano:
         se achou:
             quebrar
         bx_busca = bx_busca + 1
+
+    inteiro_64 h_jog = altura_jogador(j.jogador)
+    enquanto destino_y maior_que 32 e caixa_colide_mapa(j, destino_x, destino_y, 12, h_jog):
+        destino_y = destino_y - 8
 
     j.jogador.x = destino_x
     j.jogador.y = destino_y

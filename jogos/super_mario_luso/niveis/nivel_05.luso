@@ -80,7 +80,7 @@ função construir_nivel_05 devolve DefinicaoNivel:
     adicionar_planta_cano(inimigos, 128, 2)
     adicionar_inimigo(inimigos, 11, 9, -1, 3)
     adicionar_inimigo(inimigos, 16, 9, -1, 0)
-    adicionar_inimigo(inimigos, 21, 9, -1, 1)
+    adicionar_inimigo(inimigos, 15, 9, -1, 1)
     adicionar_inimigo(inimigos, 27, 7, -1, 2)
     adicionar_inimigo(inimigos, 40, 9, -1, 3)
     adicionar_inimigo(inimigos, 44, 6, 1, 1)

@@ -350,8 +350,6 @@ função desenhar_bloco(ponteiro jan, Jogo j, inteiro_64 bx, inteiro_64 by, inte
             se_não:
                 sistema_desenhar_retângulo(jan, fx, sy, 4, 48, cor_t)
             faixa = faixa + 1
-        se eh_topo e (cod igual 10 ou cod igual 14):
-            sistema_desenhar_retângulo(jan, sx, sy + 3, 48, 2, 0xFACC15)
     se_não_se cod igual 7:
         sistema_desenhar_retângulo(jan, sx + 21, sy, 2, 48, 0xA0A8B0)
         sistema_desenhar_retângulo(jan, sx + 23, sy, 2, 48, 0xFFFFFF)
