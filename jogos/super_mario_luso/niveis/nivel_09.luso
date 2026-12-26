@@ -71,7 +71,7 @@ função construir_nivel_09 devolve DefinicaoNivel:
     adicionar_inimigo(inimigos, 18, 9, -1, 0)
     adicionar_inimigo(inimigos, 24, 9, -1, 3)
     adicionar_inimigo(inimigos, 40, 9, -1, 1)
-    adicionar_inimigo(inimigos, 45, 6, 1, 2)
+    adicionar_inimigo(inimigos, 47, 6, -1, 2)
     adicionar_inimigo(inimigos, 50, 9, -1, 3)
     adicionar_inimigo(inimigos, 64, 6, -1, 0)
     adicionar_inimigo(inimigos, 68, 9, -1, 2)

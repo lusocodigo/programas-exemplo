@@ -81,7 +81,7 @@ função construir_nivel_04 devolve DefinicaoNivel:
     adicionar_inimigo(inimigos, 72, 9, -1, 0)
     adicionar_inimigo(inimigos, 84, 6, 1, 2)
     adicionar_inimigo(inimigos, 88, 6, -1, 1)
-    adicionar_inimigo(inimigos, 96, 4, 1, 0)
+    adicionar_inimigo(inimigos, 94, 4, -1, 0)
     adicionar_inimigo(inimigos, 100, 4, -1, 2)
     adicionar_inimigo(inimigos, 109, 7, 1, 1)
     adicionar_inimigo(inimigos, 113, 7, -1, 0)

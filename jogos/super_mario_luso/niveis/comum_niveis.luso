@@ -254,15 +254,15 @@ função colocar_sala_bonus(lista[inteiro_64] mapa, lista[Inimigo] inimigos, int
     se_não_se variante igual 9:
         ; Variante 9: Paiol da Armada com convés duplo e patrulha.
         colocar_teto(mapa, largura, bx_ini + 1, bx_ini + 18, 8)
-        preencher_faixa(mapa, largura, 5, bx_ini + 4, bx_ini + 8, 8)
-        preencher_faixa(mapa, largura, 5, bx_ini + 10, bx_ini + 14, 8)
+        preencher_faixa(mapa, largura, 6, bx_ini + 4, bx_ini + 8, 8)
+        preencher_faixa(mapa, largura, 6, bx_ini + 10, bx_ini + 14, 8)
         preencher_faixa(mapa, largura, 8, bx_ini + 5, bx_ini + 13, 5)
         preencher_faixa(mapa, largura, 9, bx_ini + 6, bx_ini + 12, 5)
-        mapa[indice_mapa(largura, bx_ini + 6, 2)] = 9
-        mapa[indice_mapa(largura, bx_ini + 9, 2)] = 11
-        mapa[indice_mapa(largura, bx_ini + 12, 2)] = 12
+        mapa[indice_mapa(largura, bx_ini + 6, 3)] = 9
+        mapa[indice_mapa(largura, bx_ini + 9, 3)] = 11
+        mapa[indice_mapa(largura, bx_ini + 12, 3)] = 12
         adicionar_inimigo(inimigos, bx_ini + 11, 9, -1, 1)
-        adicionar_inimigo(inimigos, bx_ini + 6, 4, 1, 0)
+        adicionar_inimigo(inimigos, bx_ini + 6, 5, 1, 0)
     se_não:
         ; Variante 1: Câmara Clássica de moedas e poder.
         colocar_teto(mapa, largura, bx_ini + 1, bx_ini + 18, 2)

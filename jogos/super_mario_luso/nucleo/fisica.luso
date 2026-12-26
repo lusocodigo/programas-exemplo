@@ -525,8 +525,10 @@ função atualizar_jogador(Jogo j, booleano esq, booleano dir, booleano cima, bo
         se dir_y menor_que 0:
             inteiro_64 cab_inv_y = (j.jogador.y - 1) / 16
             inteiro_64 cen_inv_x = (j.jogador.x + w / 2) / 16
-            se cab_inv_y maior_ou_igual 0 e obter_bloco(j, cen_inv_x, cab_inv_y) igual 11:
+            se cab_inv_y maior_ou_igual 0 e j.jogador.y maior_ou_igual (cab_inv_y + 1) * 16 e obter_bloco(j, cen_inv_x, cab_inv_y) igual 11:
                 ativar_bloco_por_baixo(j, cen_inv_x, cab_inv_y)
+                se caixa_colide_mapa(j, j.jogador.x, j.jogador.y, w, h):
+                    j.jogador.y = (cab_inv_y + 1) * 16
                 j.jogador.vy = 0
                 quebrar
         se não caixa_colide_mapa(j, j.jogador.x, j.jogador.y + dir_y, w, h):
