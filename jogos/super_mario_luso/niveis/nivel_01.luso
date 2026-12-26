@@ -25,8 +25,8 @@ função construir_nivel_01 devolve DefinicaoNivel:
     colocar_cano(mapa, largura, 28, 2)
     colocar_cano(mapa, largura, 38, 3)
     colocar_arco_moedas(mapa, largura, 42, 4)
-    colocar_cano(mapa, largura, 46, 3)
-    colocar_cano_tunel(mapa, largura, 57, 3)
+    colocar_cano_tunel(mapa, largura, 46, 3)
+    colocar_cano(mapa, largura, 57, 3)
 
     ; Secção 2: 1.º fosso, bloco invisível 1-UP, passadiço aéreo e blocos secretos.
     mapa[indice_mapa(largura, 64, 7)] = 11
@@ -74,12 +74,12 @@ função construir_nivel_01 devolve DefinicaoNivel:
     mapa[indice_mapa(largura, 171, 7)] = 2
     colocar_cano(mapa, largura, 179, 2)
 
-    ; Secção 5: grande escada final de 6 degraus, bandeira de meta e sala bónus.
+    ; Secção 5: grande escada final de 6 degraus e bandeira de meta.
     colocar_escada_final(mapa, largura, 182, 6)
     colocar_bandeira(mapa, largura, 198)
-    colocar_sala_bonus(mapa, largura, 214)
 
     lista[Inimigo] inimigos = []
+    colocar_sala_bonus(mapa, inimigos, largura, 214, 1)
     adicionar_planta_cano(inimigos, 38, 3)
     adicionar_planta_cano(inimigos, 46, 3)
     adicionar_planta_cano(inimigos, 179, 2)

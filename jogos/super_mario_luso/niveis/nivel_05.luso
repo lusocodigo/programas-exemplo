@@ -41,7 +41,7 @@ função construir_nivel_05 devolve DefinicaoNivel:
     mapa[indice_mapa(largura, 60, 7)] = 12
     mapa[indice_mapa(largura, 62, 7)] = 3
     mapa[indice_mapa(largura, 63, 7)] = 3
-    colocar_cano_tunel(mapa, largura, 69, 2)
+    colocar_cano(mapa, largura, 69, 2)
     colocar_pilar(mapa, largura, 72, 8, 9, 8)
 
     ; Grande galeria de lava com ilhas de pedra.
@@ -58,7 +58,7 @@ função construir_nivel_05 devolve DefinicaoNivel:
     preencher_faixa(mapa, largura, 7, 118, 127, 8)
     mapa[indice_mapa(largura, 122, 4)] = 9
     mapa[indice_mapa(largura, 123, 4)] = 3
-    colocar_cano(mapa, largura, 128, 2)
+    colocar_cano_tunel(mapa, largura, 128, 2)
     colocar_pilar(mapa, largura, 132, 7, 9, 8)
     preencher_faixa(mapa, largura, 7, 136, 146, 2)
     mapa[indice_mapa(largura, 140, 7)] = 13
@@ -70,12 +70,12 @@ função construir_nivel_05 devolve DefinicaoNivel:
     colocar_arco_moedas(mapa, largura, 159, 5)
     preencher_faixa(mapa, largura, 7, 165, 172, 8)
 
-    ; Pátio final com escada de 6 degraus, bandeira e sala bónus.
+    ; Pátio final com escada de 6 degraus e bandeira.
     colocar_escada_final(mapa, largura, 177, 6)
     colocar_bandeira(mapa, largura, 190)
-    colocar_sala_bonus(mapa, largura, 206)
 
     lista[Inimigo] inimigos = []
+    colocar_sala_bonus(mapa, inimigos, largura, 206, 5)
     adicionar_planta_cano(inimigos, 20, 2)
     adicionar_planta_cano(inimigos, 128, 2)
     adicionar_inimigo(inimigos, 11, 9, -1, 3)
@@ -106,4 +106,4 @@ função construir_nivel_05 devolve DefinicaoNivel:
     adicionar_inimigo(inimigos, 168, 6, -1, 1)
     adicionar_inimigo(inimigos, 176, 9, -1, 3)
 
-    devolver DefinicaoNivel(5, 5, largura, altura, 190, 400, mapa, inimigos, 206, 148)
+    devolver DefinicaoNivel(5, 5, largura, altura, 190, 400, mapa, inimigos, 206, 152)

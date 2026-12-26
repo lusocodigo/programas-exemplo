@@ -21,7 +21,7 @@ função construir_nivel_06 devolve DefinicaoNivel:
     mapa[indice_mapa(largura, 16, 7)] = 2
     mapa[indice_mapa(largura, 15, 4)] = 3
     colocar_cano(mapa, largura, 24, 2)
-    colocar_cano(mapa, largura, 30, 3)
+    colocar_cano_tunel(mapa, largura, 30, 3)
 
     ; Pontes geladas com arcos de moedas.
     colocar_arco_moedas(mapa, largura, 34, 6)
@@ -37,7 +37,7 @@ função construir_nivel_06 devolve DefinicaoNivel:
     mapa[indice_mapa(largura, 78, 7)] = 12
     preencher_faixa(mapa, largura, 4, 77, 79, 5)
     mapa[indice_mapa(largura, 86, 7)] = 13
-    colocar_cano_tunel(mapa, largura, 92, 2)
+    colocar_cano(mapa, largura, 92, 2)
     mapa[indice_mapa(largura, 96, 4)] = 11
     preencher_faixa(mapa, largura, 7, 98, 102, 8)
 
@@ -59,9 +59,9 @@ função construir_nivel_06 devolve DefinicaoNivel:
     colocar_cano(mapa, largura, 172, 2)
     colocar_escada_final(mapa, largura, 177, 6)
     colocar_bandeira(mapa, largura, 190)
-    colocar_sala_bonus(mapa, largura, 206)
 
     lista[Inimigo] inimigos = []
+    colocar_sala_bonus(mapa, inimigos, largura, 206, 6)
     adicionar_planta_cano(inimigos, 30, 3)
     adicionar_planta_cano(inimigos, 122, 3)
     adicionar_planta_cano(inimigos, 172, 2)

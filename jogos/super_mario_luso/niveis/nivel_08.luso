@@ -38,7 +38,7 @@ função construir_nivel_08 devolve DefinicaoNivel:
     mapa[indice_mapa(largura, 79, 7)] = 12
     preencher_faixa(mapa, largura, 4, 78, 80, 5)
     mapa[indice_mapa(largura, 87, 7)] = 13
-    colocar_cano_tunel(mapa, largura, 94, 2)
+    colocar_cano(mapa, largura, 94, 2)
     mapa[indice_mapa(largura, 99, 4)] = 11
     preencher_faixa(mapa, largura, 7, 100, 105, 8)
 
@@ -46,7 +46,7 @@ função construir_nivel_08 devolve DefinicaoNivel:
     colocar_arco_moedas(mapa, largura, 109, 6)
     colocar_escada(mapa, largura, 115, 4)
     colocar_escada_descida(mapa, largura, 120, 4)
-    colocar_cano(mapa, largura, 126, 3)
+    colocar_cano_tunel(mapa, largura, 126, 3)
     preencher_faixa(mapa, largura, 7, 134, 141, 2)
     mapa[indice_mapa(largura, 137, 7)] = 9
     mapa[indice_mapa(largura, 138, 7)] = 3
@@ -60,9 +60,9 @@ função construir_nivel_08 devolve DefinicaoNivel:
     colocar_cano(mapa, largura, 176, 2)
     colocar_escada_final(mapa, largura, 181, 6)
     colocar_bandeira(mapa, largura, 194)
-    colocar_sala_bonus(mapa, largura, 210)
 
     lista[Inimigo] inimigos = []
+    colocar_sala_bonus(mapa, inimigos, largura, 210, 8)
     adicionar_planta_cano(inimigos, 28, 3)
     adicionar_planta_cano(inimigos, 126, 3)
     adicionar_planta_cano(inimigos, 176, 2)

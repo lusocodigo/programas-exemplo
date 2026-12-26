@@ -58,9 +58,9 @@ função construir_nivel_03 devolve DefinicaoNivel:
     mapa[indice_mapa(largura, 88, 7)] = 9
     preencher_faixa(mapa, largura, 5, 85, 91, 5)
 
-    ; Trio clássico de canos subterrâneos com passagem secreta no do meio.
-    colocar_cano(mapa, largura, 102, 3)
-    colocar_cano_tunel(mapa, largura, 108, 3)
+    ; Trio clássico de canos subterrâneos com passagem secreta no primeiro.
+    colocar_cano_tunel(mapa, largura, 102, 3)
+    colocar_cano(mapa, largura, 108, 3)
     colocar_cano(mapa, largura, 114, 2)
 
     ; Galeria de abismos com plataformas suspensas.
@@ -77,14 +77,13 @@ função construir_nivel_03 devolve DefinicaoNivel:
     mapa[indice_mapa(largura, 163, 7)] = 3
     colocar_cano(mapa, largura, 170, 3)
 
-    ; Saída a céu aberto, escada final, bandeira e sala bónus.
+    ; Saída a céu aberto, escada final e bandeira.
     colocar_escada_final(mapa, largura, 177, 5)
     colocar_bandeira(mapa, largura, 190)
-    colocar_sala_bonus(mapa, largura, 206)
 
     lista[Inimigo] inimigos = []
+    colocar_sala_bonus(mapa, inimigos, largura, 206, 3)
     adicionar_planta_cano(inimigos, 102, 3)
-    adicionar_planta_cano(inimigos, 114, 2)
     adicionar_planta_cano(inimigos, 170, 3)
     adicionar_inimigo(inimigos, 14, 9, -1, 0)
     adicionar_inimigo(inimigos, 18, 9, -1, 0)

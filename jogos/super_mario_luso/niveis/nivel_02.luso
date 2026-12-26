@@ -34,7 +34,7 @@ função construir_nivel_02 devolve DefinicaoNivel:
     mapa[indice_mapa(largura, 57, 4)] = 3
 
     colocar_chao(mapa, largura, 64, 72)
-    colocar_cano_tunel(mapa, largura, 67, 2)
+    colocar_cano(mapa, largura, 67, 2)
     colocar_arco_moedas(mapa, largura, 68, 5)
 
     preencher_faixa(mapa, largura, 6, 75, 84, 8)
@@ -46,7 +46,8 @@ função construir_nivel_02 devolve DefinicaoNivel:
     mapa[indice_mapa(largura, 93, 5)] = 2
 
     preencher_faixa(mapa, largura, 5, 100, 108, 8)
-    colocar_arco_moedas(mapa, largura, 104, 2)
+    colocar_cano_tunel_base(mapa, largura, 104, 4, 2)
+    colocar_arco_moedas(mapa, largura, 104, 1)
 
     preencher_faixa(mapa, largura, 8, 111, 121, 8)
     mapa[indice_mapa(largura, 116, 5)] = 9
@@ -62,13 +63,13 @@ função construir_nivel_02 devolve DefinicaoNivel:
     preencher_faixa(mapa, largura, 5, 158, 162, 8)
     colocar_arco_moedas(mapa, largura, 160, 2)
 
-    ; Zona final com escada de 6 degraus, bandeira e sala bónus.
+    ; Zona final com escada de 6 degraus e bandeira.
     colocar_cano(mapa, largura, 166, 2)
     colocar_escada_final(mapa, largura, 168, 6)
     colocar_bandeira(mapa, largura, 182)
-    colocar_sala_bonus(mapa, largura, 198)
 
     lista[Inimigo] inimigos = []
+    colocar_sala_bonus(mapa, inimigos, largura, 198, 2)
     adicionar_planta_cano(inimigos, 15, 2)
     adicionar_planta_cano(inimigos, 166, 2)
     adicionar_inimigo(inimigos, 13, 9, -1, 0)

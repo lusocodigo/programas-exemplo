@@ -35,14 +35,15 @@ função construir_nivel_04 devolve DefinicaoNivel:
     mapa[indice_mapa(largura, 69, 5)] = 13
     mapa[indice_mapa(largura, 71, 2)] = 11
     preencher_faixa(mapa, largura, 3, 70, 73, 5)
-    colocar_cano_tunel(mapa, largura, 74, 2)
+    colocar_cano(mapa, largura, 74, 2)
 
     preencher_faixa(mapa, largura, 7, 80, 90, 8)
     colocar_arco_moedas(mapa, largura, 85, 4)
 
     preencher_faixa(mapa, largura, 5, 93, 102, 8)
-    mapa[indice_mapa(largura, 97, 2)] = 3
-    mapa[indice_mapa(largura, 98, 2)] = 3
+    mapa[indice_mapa(largura, 94, 2)] = 3
+    mapa[indice_mapa(largura, 100, 2)] = 3
+    colocar_cano_tunel_base(mapa, largura, 96, 4, 2)
 
     preencher_faixa(mapa, largura, 8, 105, 115, 8)
     mapa[indice_mapa(largura, 110, 5)] = 9
@@ -58,13 +59,13 @@ função construir_nivel_04 devolve DefinicaoNivel:
 
     preencher_faixa(mapa, largura, 8, 156, 161, 8)
 
-    ; Ilha final com grande escada de 6 degraus, bandeira e sala bónus.
+    ; Ilha final com grande escada de 6 degraus e bandeira.
     colocar_cano(mapa, largura, 166, 2)
     colocar_escada_final(mapa, largura, 168, 6)
     colocar_bandeira(mapa, largura, 182)
-    colocar_sala_bonus(mapa, largura, 198)
 
     lista[Inimigo] inimigos = []
+    colocar_sala_bonus(mapa, inimigos, largura, 198, 4)
     adicionar_planta_cano(inimigos, 13, 2)
     adicionar_planta_cano(inimigos, 166, 2)
     adicionar_inimigo(inimigos, 11, 9, -1, 0)

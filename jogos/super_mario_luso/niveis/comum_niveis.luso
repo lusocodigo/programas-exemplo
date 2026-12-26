@@ -97,6 +97,13 @@ função colocar_cano_tunel(lista[inteiro_64] mapa, inteiro_64 largura, inteiro_
         preencher_faixa(mapa, largura, by, bx, bx + 1, 10)
         by = by + 1
 
+função colocar_cano_tunel_base(lista[inteiro_64] mapa, inteiro_64 largura, inteiro_64 bx, inteiro_64 y_base, inteiro_64 altura_cano) devolve vazio:
+    inteiro_64 y_topo = y_base - altura_cano + 1
+    inteiro_64 by = y_topo
+    enquanto by menor_ou_igual y_base:
+        preencher_faixa(mapa, largura, by, bx, bx + 1, 10)
+        by = by + 1
+
 função colocar_escada(lista[inteiro_64] mapa, inteiro_64 largura, inteiro_64 bx_ini, inteiro_64 degraus) devolve vazio:
     inteiro_64 d = 0
     enquanto d menor_que degraus:
@@ -160,17 +167,108 @@ função colocar_cano_saida(lista[inteiro_64] mapa, inteiro_64 largura, inteiro_
         preencher_faixa(mapa, largura, by, bx, bx + 1, 14)
         by = by + 1
 
-função colocar_sala_bonus(lista[inteiro_64] mapa, inteiro_64 largura, inteiro_64 bx_ini) devolve vazio:
-    ; Câmara subterrânea bónus de 20 blocos isolada por parede sólida.
+função colocar_sala_bonus(lista[inteiro_64] mapa, lista[Inimigo] inimigos, inteiro_64 largura, inteiro_64 bx_ini, inteiro_64 variante) devolve vazio:
+    ; Câmara bónus de 20 blocos isolada por parede sólida com 9 variantes temáticas.
     colocar_pilar(mapa, largura, bx_ini - 1, 0, 11, 8)
     colocar_pilar(mapa, largura, bx_ini, 0, 11, 8)
     colocar_pilar(mapa, largura, bx_ini + 19, 0, 11, 8)
     colocar_chao(mapa, largura, bx_ini, bx_ini + 19)
-    colocar_teto(mapa, largura, bx_ini + 1, bx_ini + 18, 2)
-    preencher_faixa(mapa, largura, 7, bx_ini + 3, bx_ini + 13, 2)
-    preencher_faixa(mapa, largura, 6, bx_ini + 4, bx_ini + 12, 5)
-    preencher_faixa(mapa, largura, 5, bx_ini + 5, bx_ini + 11, 5)
-    preencher_faixa(mapa, largura, 4, bx_ini + 6, bx_ini + 10, 5)
-    mapa[indice_mapa(largura, bx_ini + 5, 4)] = 11
-    mapa[indice_mapa(largura, bx_ini + 11, 7)] = 9
     colocar_cano_saida(mapa, largura, bx_ini + 16, 2)
+
+    se variante igual 2:
+        ; Variante 2: Jardim das Nuvens com plataformas suspensas.
+        preencher_faixa(mapa, largura, 8, bx_ini + 4, bx_ini + 6, 8)
+        preencher_faixa(mapa, largura, 6, bx_ini + 8, bx_ini + 11, 8)
+        preencher_faixa(mapa, largura, 4, bx_ini + 12, bx_ini + 14, 8)
+        colocar_arco_moedas(mapa, largura, bx_ini + 6, 4)
+        colocar_arco_moedas(mapa, largura, bx_ini + 12, 2)
+        mapa[indice_mapa(largura, bx_ini + 9, 3)] = 11
+        mapa[indice_mapa(largura, bx_ini + 10, 6)] = 12
+    se_não_se variante igual 3:
+        ; Variante 3: Cofre Multi-Moeda subterrâneo com patrulheiro.
+        colocar_teto(mapa, largura, bx_ini + 1, bx_ini + 18, 2)
+        preencher_faixa(mapa, largura, 7, bx_ini + 4, bx_ini + 14, 2)
+        mapa[indice_mapa(largura, bx_ini + 6, 7)] = 13
+        mapa[indice_mapa(largura, bx_ini + 11, 7)] = 13
+        preencher_faixa(mapa, largura, 4, bx_ini + 5, bx_ini + 13, 5)
+        mapa[indice_mapa(largura, bx_ini + 8, 4)] = 9
+        mapa[indice_mapa(largura, bx_ini + 14, 4)] = 11
+        adicionar_inimigo(inimigos, bx_ini + 10, 9, -1, 0)
+    se_não_se variante igual 4:
+        ; Variante 4: Escadaria Celeste com tartaruga alada.
+        colocar_escada(mapa, largura, bx_ini + 5, 4)
+        colocar_escada_descida(mapa, largura, bx_ini + 9, 4)
+        preencher_faixa(mapa, largura, 5, bx_ini + 5, bx_ini + 6, 5)
+        preencher_faixa(mapa, largura, 4, bx_ini + 7, bx_ini + 10, 5)
+        preencher_faixa(mapa, largura, 5, bx_ini + 11, bx_ini + 12, 5)
+        mapa[indice_mapa(largura, bx_ini + 8, 3)] = 9
+        mapa[indice_mapa(largura, bx_ini + 6, 5)] = 12
+        mapa[indice_mapa(largura, bx_ini + 12, 3)] = 11
+        adicionar_inimigo(inimigos, bx_ini + 9, 5, -1, 2)
+    se_não_se variante igual 5:
+        ; Variante 5: Tesouro da Fortaleza com nichos de pedra e besouro blindado.
+        colocar_teto(mapa, largura, bx_ini + 1, bx_ini + 18, 8)
+        colocar_pilar(mapa, largura, bx_ini + 5, 7, 9, 8)
+        colocar_pilar(mapa, largura, bx_ini + 12, 7, 9, 8)
+        preencher_faixa(mapa, largura, 6, bx_ini + 6, bx_ini + 11, 5)
+        preencher_faixa(mapa, largura, 5, bx_ini + 7, bx_ini + 10, 5)
+        mapa[indice_mapa(largura, bx_ini + 8, 7)] = 13
+        mapa[indice_mapa(largura, bx_ini + 9, 4)] = 12
+        mapa[indice_mapa(largura, bx_ini + 14, 7)] = 9
+        adicionar_inimigo(inimigos, bx_ini + 8, 9, 1, 3)
+    se_não_se variante igual 6:
+        ; Variante 6: Gruta de Cristal Gelado com losango de moedas e tartaruga.
+        colocar_teto(mapa, largura, bx_ini + 1, bx_ini + 18, 2)
+        preencher_faixa(mapa, largura, 8, bx_ini + 4, bx_ini + 6, 8)
+        preencher_faixa(mapa, largura, 6, bx_ini + 8, bx_ini + 12, 8)
+        preencher_faixa(mapa, largura, 4, bx_ini + 8, bx_ini + 12, 5)
+        mapa[indice_mapa(largura, bx_ini + 10, 3)] = 5
+        mapa[indice_mapa(largura, bx_ini + 10, 5)] = 5
+        mapa[indice_mapa(largura, bx_ini + 10, 3)] = 11
+        mapa[indice_mapa(largura, bx_ini + 5, 5)] = 9
+        adicionar_inimigo(inimigos, bx_ini + 10, 5, -1, 1)
+    se_não_se variante igual 7:
+        ; Variante 7: Câmara do Dragão com ponte central e guarda dupla.
+        colocar_teto(mapa, largura, bx_ini + 1, bx_ini + 18, 8)
+        preencher_faixa(mapa, largura, 6, bx_ini + 5, bx_ini + 13, 8)
+        preencher_faixa(mapa, largura, 9, bx_ini + 5, bx_ini + 13, 5)
+        preencher_faixa(mapa, largura, 4, bx_ini + 6, bx_ini + 12, 5)
+        preencher_faixa(mapa, largura, 5, bx_ini + 8, bx_ini + 10, 5)
+        mapa[indice_mapa(largura, bx_ini + 9, 3)] = 9
+        mapa[indice_mapa(largura, bx_ini + 7, 6)] = 12
+        mapa[indice_mapa(largura, bx_ini + 11, 6)] = 13
+        adicionar_inimigo(inimigos, bx_ini + 7, 9, 1, 1)
+        adicionar_inimigo(inimigos, bx_ini + 12, 9, -1, 3)
+    se_não_se variante igual 8:
+        ; Variante 8: Tumba da Pirâmide com degraus em pedra e cascata de moedas.
+        colocar_teto(mapa, largura, bx_ini + 1, bx_ini + 18, 2)
+        preencher_faixa(mapa, largura, 9, bx_ini + 5, bx_ini + 13, 8)
+        preencher_faixa(mapa, largura, 8, bx_ini + 6, bx_ini + 12, 8)
+        preencher_faixa(mapa, largura, 7, bx_ini + 7, bx_ini + 11, 8)
+        preencher_faixa(mapa, largura, 6, bx_ini + 8, bx_ini + 10, 8)
+        preencher_faixa(mapa, largura, 5, bx_ini + 6, bx_ini + 12, 5)
+        preencher_faixa(mapa, largura, 4, bx_ini + 7, bx_ini + 11, 5)
+        mapa[indice_mapa(largura, bx_ini + 9, 3)] = 11
+        mapa[indice_mapa(largura, bx_ini + 4, 6)] = 9
+        mapa[indice_mapa(largura, bx_ini + 14, 6)] = 12
+    se_não_se variante igual 9:
+        ; Variante 9: Paiol da Armada com convés duplo e patrulha.
+        colocar_teto(mapa, largura, bx_ini + 1, bx_ini + 18, 8)
+        preencher_faixa(mapa, largura, 5, bx_ini + 4, bx_ini + 8, 8)
+        preencher_faixa(mapa, largura, 5, bx_ini + 10, bx_ini + 14, 8)
+        preencher_faixa(mapa, largura, 8, bx_ini + 5, bx_ini + 13, 5)
+        preencher_faixa(mapa, largura, 9, bx_ini + 6, bx_ini + 12, 5)
+        mapa[indice_mapa(largura, bx_ini + 6, 2)] = 9
+        mapa[indice_mapa(largura, bx_ini + 9, 2)] = 11
+        mapa[indice_mapa(largura, bx_ini + 12, 2)] = 12
+        adicionar_inimigo(inimigos, bx_ini + 11, 9, -1, 1)
+        adicionar_inimigo(inimigos, bx_ini + 6, 4, 1, 0)
+    se_não:
+        ; Variante 1: Câmara Clássica de moedas e poder.
+        colocar_teto(mapa, largura, bx_ini + 1, bx_ini + 18, 2)
+        preencher_faixa(mapa, largura, 7, bx_ini + 3, bx_ini + 13, 2)
+        preencher_faixa(mapa, largura, 6, bx_ini + 4, bx_ini + 12, 5)
+        preencher_faixa(mapa, largura, 5, bx_ini + 5, bx_ini + 11, 5)
+        preencher_faixa(mapa, largura, 4, bx_ini + 6, bx_ini + 10, 5)
+        mapa[indice_mapa(largura, bx_ini + 5, 4)] = 11
+        mapa[indice_mapa(largura, bx_ini + 11, 7)] = 9

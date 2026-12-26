@@ -329,7 +329,12 @@ função entrar_tunel_se_cano(Jogo j, inteiro_64 h) devolve booleano:
     se j.bonus_x maior_que 0 e não j.em_bonus:
         j.em_bonus = verdadeiro
         j.tema_principal = j.tema
-        j.tema = 3
+        se j.nivel_atual igual 2 ou j.nivel_atual igual 4:
+            j.tema = 4
+        se_não_se j.nivel_atual maior_ou_igual 5:
+            j.tema = j.nivel_atual
+        se_não:
+            j.tema = 3
         j.jogador.x = (j.bonus_x + 2) * 16
         j.jogador.y = 3 * 16
         j.camara_x = j.bonus_x * 16

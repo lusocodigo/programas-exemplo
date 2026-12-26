@@ -37,14 +37,14 @@ função construir_nivel_07 devolve DefinicaoNivel:
     preencher_faixa(mapa, largura, 5, 81, 85, 5)
     preencher_faixa(mapa, largura, 7, 89, 95, 2)
     mapa[indice_mapa(largura, 92, 7)] = 12
-    colocar_cano_tunel(mapa, largura, 98, 2)
+    colocar_cano(mapa, largura, 98, 2)
     colocar_pilar(mapa, largura, 104, 8, 9, 8)
 
     ; Galeria de canos sobre lava.
     preencher_faixa(mapa, largura, 10, 110, 120, 8)
     colocar_cano(mapa, largura, 114, 2)
     preencher_faixa(mapa, largura, 10, 123, 133, 8)
-    colocar_cano(mapa, largura, 126, 3)
+    colocar_cano_tunel(mapa, largura, 126, 3)
     preencher_faixa(mapa, largura, 10, 136, 146, 8)
     colocar_cano(mapa, largura, 140, 2)
     preencher_faixa(mapa, largura, 7, 149, 155, 8)
@@ -56,11 +56,12 @@ função construir_nivel_07 devolve DefinicaoNivel:
     colocar_pilar(mapa, largura, 173, 7, 9, 8)
     colocar_escada_final(mapa, largura, 183, 6)
     colocar_bandeira(mapa, largura, 198)
-    colocar_sala_bonus(mapa, largura, 214)
 
     lista[Inimigo] inimigos = []
+    colocar_sala_bonus(mapa, inimigos, largura, 214, 7)
     adicionar_planta_cano(inimigos, 24, 2)
     adicionar_planta_cano(inimigos, 114, 2)
+    adicionar_planta_cano(inimigos, 126, 3)
     adicionar_planta_cano(inimigos, 140, 2)
     adicionar_inimigo(inimigos, 13, 9, -1, 3)
     adicionar_inimigo(inimigos, 18, 9, -1, 0)
