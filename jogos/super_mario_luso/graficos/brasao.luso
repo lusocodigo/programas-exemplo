@@ -1,65 +1,55 @@
 ; ============================================================================
 ; Módulo Gráfico: Brasão Oficial e Moedas — Super Mário Luso 2D (Nível 3)
 ; ============================================================================
+; Símbolos oficiais da LusoCódigo desenhados com escudos suaves, degradês
+; metálicos, pistas de circuito e as 5 quinas em forma de microchip.
 
 função desenhar_quina_chip(ponteiro jan, inteiro_64 x, inteiro_64 y) devolve vazio:
-    ; Quina em forma de microchip (10x10 px) com pinos dourados e 5 besantes em cruz.
-    sistema_desenhar_retângulo(jan, x + 2, y, 6, 10, 0xC89E38)
-    sistema_desenhar_retângulo(jan, x, y + 2, 10, 6, 0xC89E38)
-    sistema_desenhar_retângulo(jan, x + 1, y + 1, 8, 8, 0x1A2028)
-    sistema_desenhar_retângulo(jan, x + 2, y + 2, 6, 6, 0x262E38)
-    sistema_desenhar_retângulo(jan, x + 2, y + 2, 2, 2, 0xF7D57A)
-    sistema_desenhar_retângulo(jan, x + 6, y + 2, 2, 2, 0xF7D57A)
-    sistema_desenhar_retângulo(jan, x + 4, y + 4, 2, 2, 0xF7D57A)
-    sistema_desenhar_retângulo(jan, x + 2, y + 6, 2, 2, 0xF7D57A)
-    sistema_desenhar_retângulo(jan, x + 6, y + 6, 2, 2, 0xF7D57A)
+    ; Quina em forma de microchip (10x10 px) com pinos dourados e 5 besantes.
+    sistema_desenhar_retângulo(jan, x + 2, y, 6, 10, 0xD4AF37)
+    sistema_desenhar_retângulo(jan, x, y + 2, 10, 6, 0xD4AF37)
+    sistema_desenhar_retângulo(jan, x + 1, y + 1, 8, 8, 0x111827)
+    sistema_desenhar_retângulo(jan, x + 2, y + 2, 6, 6, 0x263242)
+    sistema_desenhar_retângulo(jan, x + 2, y + 2, 6, 1, 0x475569)
+    sistema_desenhar_retângulo(jan, x + 2, y + 2, 2, 2, 0xFDE047)
+    sistema_desenhar_retângulo(jan, x + 6, y + 2, 2, 2, 0xFDE047)
+    sistema_desenhar_retângulo(jan, x + 4, y + 4, 2, 2, 0xFDE047)
+    sistema_desenhar_retângulo(jan, x + 2, y + 6, 2, 2, 0xFDE047)
+    sistema_desenhar_retângulo(jan, x + 6, y + 6, 2, 2, 0xFDE047)
+    sistema_desenhar_retângulo(jan, x + 4, y + 4, 1, 1, 0xFFFFFF)
 
 função desenhar_brasao_lusocodigo_grande(ponteiro jan, inteiro_64 x, inteiro_64 y) devolve vazio:
-    ; Brasão oficial LusoCódigo (64x70 px): escudo dourado, PCB verde com pistas e 5 quinas.
-    sistema_desenhar_retângulo(jan, x, y, 64, 40, 0x7A5408)
-    sistema_desenhar_retângulo(jan, x + 3, y + 40, 58, 12, 0x7A5408)
-    sistema_desenhar_retângulo(jan, x + 9, y + 52, 46, 8, 0x7A5408)
-    sistema_desenhar_retângulo(jan, x + 18, y + 60, 28, 6, 0x7A5408)
-    sistema_desenhar_retângulo(jan, x + 26, y + 66, 12, 4, 0x7A5408)
+    ; Brasão oficial LusoCódigo (64x70 px) com escudo curvo suave, PCB verde e 5 quinas.
+    inteiro_64 cx = x + 32
+    desenhar_escudo_suave(jan, cx, y, 32, 34, 36, 0x5C3D06, 0x3E2804)
+    desenhar_escudo_suave(jan, cx, y + 2, 30, 33, 33, 0xFDE68A, 0xCA8A04)
+    sistema_desenhar_retângulo(jan, x + 5, y + 3, 54, 2, 0xFEF9C3)
 
-    sistema_desenhar_retângulo(jan, x + 2, y + 2, 60, 38, 0xE5B94E)
-    sistema_desenhar_retângulo(jan, x + 5, y + 40, 54, 11, 0xE5B94E)
-    sistema_desenhar_retângulo(jan, x + 11, y + 51, 42, 8, 0xE5B94E)
-    sistema_desenhar_retângulo(jan, x + 19, y + 59, 26, 6, 0xE5B94E)
-    sistema_desenhar_retângulo(jan, x + 27, y + 65, 10, 3, 0xE5B94E)
-    sistema_desenhar_retângulo(jan, x + 3, y + 2, 58, 3, 0xF7D57A)
+    desenhar_escudo_suave(jan, cx, y + 6, 26, 30, 28, 0x0F766E, 0x064E3B)
 
-    sistema_desenhar_retângulo(jan, x + 6, y + 6, 52, 34, 0x0B4B3C)
-    sistema_desenhar_retângulo(jan, x + 9, y + 40, 46, 10, 0x0B4B3C)
-    sistema_desenhar_retângulo(jan, x + 14, y + 50, 36, 7, 0x0B4B3C)
-    sistema_desenhar_retângulo(jan, x + 22, y + 57, 20, 5, 0x0B4B3C)
-    sistema_desenhar_retângulo(jan, x + 8, y + 8, 48, 30, 0x0F5E4B)
-
-    sistema_desenhar_retângulo(jan, x + 8, y + 12, 10, 1, 0xC89E38)
-    sistema_desenhar_retângulo(jan, x + 8, y + 18, 10, 1, 0xE5B94E)
-    sistema_desenhar_retângulo(jan, x + 8, y + 24, 10, 1, 0xC89E38)
-    sistema_desenhar_retângulo(jan, x + 8, y + 30, 10, 1, 0xE5B94E)
-    sistema_desenhar_retângulo(jan, x + 46, y + 12, 10, 1, 0xC89E38)
-    sistema_desenhar_retângulo(jan, x + 46, y + 18, 10, 1, 0xE5B94E)
-    sistema_desenhar_retângulo(jan, x + 46, y + 24, 10, 1, 0xC89E38)
-    sistema_desenhar_retângulo(jan, x + 46, y + 30, 10, 1, 0xE5B94E)
+    ; Pistas de circuito impresso com nós dourados.
+    sistema_desenhar_retângulo(jan, x + 8, y + 12, 11, 1, 0xC89E38)
+    sistema_desenhar_retângulo(jan, x + 8, y + 18, 11, 1, 0xFDE047)
+    sistema_desenhar_retângulo(jan, x + 8, y + 24, 11, 1, 0xC89E38)
+    sistema_desenhar_retângulo(jan, x + 8, y + 30, 11, 1, 0xFDE047)
+    sistema_desenhar_retângulo(jan, x + 45, y + 12, 11, 1, 0xC89E38)
+    sistema_desenhar_retângulo(jan, x + 45, y + 18, 11, 1, 0xFDE047)
+    sistema_desenhar_retângulo(jan, x + 45, y + 24, 11, 1, 0xC89E38)
+    sistema_desenhar_retângulo(jan, x + 45, y + 30, 11, 1, 0xFDE047)
     sistema_desenhar_retângulo(jan, x + 24, y + 8, 1, 8, 0xC89E38)
-    sistema_desenhar_retângulo(jan, x + 32, y + 8, 1, 8, 0xE5B94E)
+    sistema_desenhar_retângulo(jan, x + 32, y + 8, 1, 8, 0xFDE047)
     sistema_desenhar_retângulo(jan, x + 40, y + 8, 1, 8, 0xC89E38)
-    sistema_desenhar_retângulo(jan, x + 24, y + 50, 1, 9, 0xC89E38)
-    sistema_desenhar_retângulo(jan, x + 32, y + 50, 1, 12, 0xE5B94E)
-    sistema_desenhar_retângulo(jan, x + 40, y + 50, 1, 9, 0xC89E38)
-    sistema_desenhar_retângulo(jan, x + 10, y + 9, 3, 3, 0xF7D57A)
-    sistema_desenhar_retângulo(jan, x + 51, y + 9, 3, 3, 0xF7D57A)
-    sistema_desenhar_retângulo(jan, x + 14, y + 48, 4, 4, 0xE5B94E)
-    sistema_desenhar_retângulo(jan, x + 46, y + 48, 4, 4, 0xE5B94E)
+    sistema_desenhar_retângulo(jan, x + 24, y + 50, 1, 8, 0xC89E38)
+    sistema_desenhar_retângulo(jan, x + 32, y + 50, 1, 11, 0xFDE047)
+    sistema_desenhar_retângulo(jan, x + 40, y + 50, 1, 8, 0xC89E38)
+    desenhar_elipse(jan, x + 11, y + 11, 2, 2, 0xFDE68A)
+    desenhar_elipse(jan, x + 53, y + 11, 2, 2, 0xFDE68A)
+    desenhar_elipse(jan, x + 15, y + 48, 2, 2, 0xE5B94E)
+    desenhar_elipse(jan, x + 49, y + 48, 2, 2, 0xE5B94E)
 
-    sistema_desenhar_retângulo(jan, x + 15, y + 14, 34, 24, 0xE5B94E)
-    sistema_desenhar_retângulo(jan, x + 18, y + 38, 28, 7, 0xE5B94E)
-    sistema_desenhar_retângulo(jan, x + 23, y + 45, 18, 5, 0xE5B94E)
-    sistema_desenhar_retângulo(jan, x + 17, y + 16, 30, 21, 0x1E242C)
-    sistema_desenhar_retângulo(jan, x + 20, y + 37, 24, 6, 0x1E242C)
-    sistema_desenhar_retângulo(jan, x + 25, y + 43, 14, 4, 0x1E242C)
+    ; Escudete central e as 5 quinas.
+    desenhar_escudo_suave(jan, cx, y + 14, 17, 19, 17, 0xFDE047, 0xB45309)
+    desenhar_escudo_suave(jan, cx, y + 16, 15, 17, 15, 0x1E293B, 0x0F172A)
 
     desenhar_quina_chip(jan, x + 27, y + 17)
     desenhar_quina_chip(jan, x + 18, y + 26)
@@ -69,86 +59,91 @@ função desenhar_brasao_lusocodigo_grande(ponteiro jan, inteiro_64 x, inteiro_6
 
 função desenhar_brasao_lusocodigo(ponteiro jan, inteiro_64 x, inteiro_64 y) devolve vazio:
     ; Versão compacta (28x32 px) fiel ao brasão oficial com as 5 quinas.
-    sistema_desenhar_retângulo(jan, x, y, 28, 18, 0x7A5408)
-    sistema_desenhar_retângulo(jan, x + 2, y + 18, 24, 6, 0x7A5408)
-    sistema_desenhar_retângulo(jan, x + 6, y + 24, 16, 5, 0x7A5408)
-    sistema_desenhar_retângulo(jan, x + 11, y + 29, 6, 3, 0x7A5408)
+    inteiro_64 cx = x + 14
+    desenhar_escudo_suave(jan, cx, y, 14, 16, 16, 0x5C3D06, 0x3E2804)
+    desenhar_escudo_suave(jan, cx, y + 1, 13, 15, 15, 0xFDE68A, 0xCA8A04)
+    desenhar_escudo_suave(jan, cx, y + 3, 11, 13, 13, 0x0F766E, 0x064E3B)
 
-    sistema_desenhar_retângulo(jan, x + 1, y + 1, 26, 17, 0xE5B94E)
-    sistema_desenhar_retângulo(jan, x + 3, y + 18, 22, 5, 0xE5B94E)
-    sistema_desenhar_retângulo(jan, x + 7, y + 23, 14, 5, 0xE5B94E)
-    sistema_desenhar_retângulo(jan, x + 12, y + 28, 4, 3, 0xE5B94E)
+    sistema_desenhar_retângulo(jan, x + 4, y + 8, 3, 1, 0xE5B94E)
+    sistema_desenhar_retângulo(jan, x + 4, y + 12, 3, 1, 0xE5B94E)
+    sistema_desenhar_retângulo(jan, x + 21, y + 8, 3, 1, 0xE5B94E)
+    sistema_desenhar_retângulo(jan, x + 21, y + 12, 3, 1, 0xE5B94E)
 
-    sistema_desenhar_retângulo(jan, x + 3, y + 3, 22, 14, 0x0B4B3C)
-    sistema_desenhar_retângulo(jan, x + 5, y + 17, 18, 5, 0x0B4B3C)
-    sistema_desenhar_retângulo(jan, x + 9, y + 22, 10, 4, 0x0B4B3C)
+    desenhar_escudo_suave(jan, cx, y + 6, 7, 9, 8, 0xFDE047, 0xB45309)
+    desenhar_escudo_suave(jan, cx, y + 7, 6, 8, 7, 0x1E293B, 0x0F172A)
 
-    sistema_desenhar_retângulo(jan, x + 4, y + 8, 3, 1, 0xC89E38)
-    sistema_desenhar_retângulo(jan, x + 4, y + 12, 3, 1, 0xC89E38)
-    sistema_desenhar_retângulo(jan, x + 21, y + 8, 3, 1, 0xC89E38)
-    sistema_desenhar_retângulo(jan, x + 21, y + 12, 3, 1, 0xC89E38)
+    sistema_desenhar_retângulo(jan, x + 13, y + 8, 2, 2, 0xFDE047)
+    sistema_desenhar_retângulo(jan, x + 9, y + 12, 2, 2, 0xFDE047)
+    sistema_desenhar_retângulo(jan, x + 13, y + 12, 2, 2, 0xFDE047)
+    sistema_desenhar_retângulo(jan, x + 17, y + 12, 2, 2, 0xFDE047)
+    sistema_desenhar_retângulo(jan, x + 13, y + 16, 2, 2, 0xFDE047)
 
-    sistema_desenhar_retângulo(jan, x + 7, y + 6, 14, 13, 0xE5B94E)
-    sistema_desenhar_retângulo(jan, x + 9, y + 19, 10, 4, 0xE5B94E)
-    sistema_desenhar_retângulo(jan, x + 8, y + 7, 12, 11, 0x1E242C)
-    sistema_desenhar_retângulo(jan, x + 10, y + 18, 8, 4, 0x1E242C)
-
-    sistema_desenhar_retângulo(jan, x + 13, y + 8, 2, 2, 0xF7D57A)
-    sistema_desenhar_retângulo(jan, x + 9, y + 12, 2, 2, 0xF7D57A)
-    sistema_desenhar_retângulo(jan, x + 13, y + 12, 2, 2, 0xF7D57A)
-    sistema_desenhar_retângulo(jan, x + 17, y + 12, 2, 2, 0xF7D57A)
-    sistema_desenhar_retângulo(jan, x + 13, y + 16, 2, 2, 0xF7D57A)
+função desenhar_brasao_mini(ponteiro jan, inteiro_64 cx, inteiro_64 cy) devolve vazio:
+    ; Micro-brasão suave (16x18 px) para o HUD e detalhes arquitetónicos.
+    desenhar_escudo_suave(jan, cx, cy - 9, 8, 9, 9, 0xFDE68A, 0xB45309)
+    desenhar_escudo_suave(jan, cx, cy - 7, 6, 7, 7, 0x0D9488, 0x064E3B)
+    desenhar_escudo_suave(jan, cx, cy - 5, 4, 4, 5, 0x1E293B, 0x0F172A)
+    sistema_desenhar_retângulo(jan, cx - 1, cy - 4, 2, 2, 0xFDE047)
+    sistema_desenhar_retângulo(jan, cx - 3, cy - 1, 2, 2, 0xFDE047)
+    sistema_desenhar_retângulo(jan, cx + 1, cy - 1, 2, 2, 0xFDE047)
+    sistema_desenhar_retângulo(jan, cx - 1, cy + 2, 2, 2, 0xFDE047)
 
 função desenhar_moeda_brasao_luso(ponteiro jan, inteiro_64 sx, inteiro_64 sy, inteiro_64 quadro) devolve vazio:
-    ; Moeda colecionável em formato real de Brasão LusoCódigo (22x26 px) com flutuação e brilho.
+    ; Moeda colecionável em formato de brasão LusoCódigo suave com brilho animado.
     inteiro_64 flut = 0
     inteiro_64 fase = (quadro / 6) resto 4
     se fase igual 1:
         flut = -2
     se_não_se fase igual 3:
         flut = 2
-    inteiro_64 x = sx + 13
-    inteiro_64 y = sy + 11 + flut
+    inteiro_64 cx = sx + 24
+    inteiro_64 y = sy + 10 + flut
 
-    sistema_desenhar_retângulo(jan, x, y, 22, 14, 0x7A5408)
-    sistema_desenhar_retângulo(jan, x + 2, y + 14, 18, 5, 0x7A5408)
-    sistema_desenhar_retângulo(jan, x + 5, y + 19, 12, 4, 0x7A5408)
-    sistema_desenhar_retângulo(jan, x + 9, y + 23, 4, 3, 0x7A5408)
-
-    inteiro_64 cor_ouro = 0xE5B94E
+    inteiro_64 c_ouro_t = 0xFDE68A
+    inteiro_64 c_ouro_b = 0xCA8A04
     se ((quadro / 5) resto 2) igual 1:
-        cor_ouro = 0xFFE270
-    sistema_desenhar_retângulo(jan, x + 1, y + 1, 20, 13, cor_ouro)
-    sistema_desenhar_retângulo(jan, x + 3, y + 14, 16, 4, cor_ouro)
-    sistema_desenhar_retângulo(jan, x + 6, y + 18, 10, 4, cor_ouro)
-    sistema_desenhar_retângulo(jan, x + 10, y + 22, 2, 3, cor_ouro)
-    sistema_desenhar_retângulo(jan, x + 2, y + 1, 18, 2, 0xFFF8C8)
+        c_ouro_t = 0xFEF9C3
+        c_ouro_b = 0xEAB308
 
-    sistema_desenhar_retângulo(jan, x + 3, y + 3, 16, 11, 0x0B4B3C)
-    sistema_desenhar_retângulo(jan, x + 5, y + 14, 12, 3, 0x0B4B3C)
-    sistema_desenhar_retângulo(jan, x + 8, y + 17, 6, 3, 0x0B4B3C)
+    desenhar_escudo_suave(jan, cx, y, 12, 13, 14, 0x5C3D06, 0x3E2804)
+    desenhar_escudo_suave(jan, cx, y + 1, 11, 12, 13, c_ouro_t, c_ouro_b)
+    desenhar_escudo_suave(jan, cx, y + 3, 8, 9, 9, 0x14B8A6, 0x064E3B)
+    desenhar_escudo_suave(jan, cx, y + 5, 5, 6, 6, 0x1E293B, 0x0F172A)
 
-    sistema_desenhar_retângulo(jan, x + 6, y + 5, 10, 9, 0x1E242C)
-    sistema_desenhar_retângulo(jan, x + 8, y + 14, 6, 3, 0x1E242C)
-    sistema_desenhar_retângulo(jan, x + 10, y + 6, 2, 2, 0xF7D57A)
-    sistema_desenhar_retângulo(jan, x + 7, y + 9, 2, 2, 0xF7D57A)
-    sistema_desenhar_retângulo(jan, x + 10, y + 9, 2, 2, 0xF7D57A)
-    sistema_desenhar_retângulo(jan, x + 13, y + 9, 2, 2, 0xF7D57A)
-    sistema_desenhar_retângulo(jan, x + 10, y + 12, 2, 2, 0xF7D57A)
+    sistema_desenhar_retângulo(jan, cx - 1, y + 6, 2, 2, 0xFDE047)
+    sistema_desenhar_retângulo(jan, cx - 4, y + 9, 2, 2, 0xFDE047)
+    sistema_desenhar_retângulo(jan, cx - 1, y + 9, 2, 2, 0xFDE047)
+    sistema_desenhar_retângulo(jan, cx + 2, y + 9, 2, 2, 0xFDE047)
+    sistema_desenhar_retângulo(jan, cx - 1, y + 12, 2, 2, 0xFDE047)
+
+    se ((quadro / 6) resto 3) igual 0:
+        desenhar_elipse(jan, cx + 8, y + 4, 2, 2, 0xFFFFFF)
 
 função desenhar_bandeira_inicial_luso(ponteiro jan, inteiro_64 sx, inteiro_64 sy) devolve vazio:
-    ; Bandeira inicial grande (no chão em sy = 10*48) com o brasão completo 64x70.
-    se sx + 92 menor_que 0 ou sx maior_que 960:
+    ; Bandeira inicial detalhada com pedestal, mastro cilíndrico e brasão completo.
+    se sx + 96 menor_que 0 ou sx maior_que 960:
         devolver
-    sistema_desenhar_retângulo(jan, sx, sy - 10, 18, 10, 0x475569)
-    sistema_desenhar_retângulo(jan, sx + 2, sy - 8, 14, 6, 0x64748B)
-    sistema_desenhar_retângulo(jan, sx + 6, sy - 120, 5, 110, 0xCBD5E1)
-    sistema_desenhar_retângulo(jan, sx + 8, sy - 120, 2, 110, 0x94A3B8)
-    sistema_desenhar_retângulo(jan, sx + 4, sy - 128, 9, 9, 0xE5B94E)
-    sistema_desenhar_retângulo(jan, sx + 5, sy - 127, 4, 4, 0xFFF4B8)
-    sistema_desenhar_retângulo(jan, sx + 11, sy - 116, 76, 80, 0x064E3B)
-    sistema_desenhar_retângulo(jan, sx + 11, sy - 114, 74, 76, 0x0D9488)
-    sistema_desenhar_retângulo(jan, sx + 11, sy - 114, 74, 4, 0xE5B94E)
-    sistema_desenhar_retângulo(jan, sx + 11, sy - 42, 74, 4, 0xE5B94E)
-    desenhar_brasao_lusocodigo_grande(jan, sx + 16, sy - 110)
+    desenhar_retangulo_arredondado(jan, sx - 2, sy - 12, 22, 12, 3, 0x334155)
+    desenhar_degrade_horizontal(jan, sx, sy - 10, 18, 9, 0x94A3B8, 0x475569, 4)
+    desenhar_degrade_horizontal(jan, sx + 5, sy - 122, 7, 112, 0xF8FAFC, 0x64748B, 4)
+    desenhar_esfera(jan, sx + 8, sy - 126, 6, 6, 0xFACC15)
 
+    desenhar_retangulo_arredondado(jan, sx + 11, sy - 117, 78, 82, 4, 0x064E3B)
+    desenhar_degrade_vertical(jan, sx + 12, sy - 115, 74, 78, 0x14B8A6, 0x0F766E, 6)
+    sistema_desenhar_retângulo(jan, sx + 12, sy - 115, 74, 4, 0xFDE047)
+    sistema_desenhar_retângulo(jan, sx + 12, sy - 41, 74, 4, 0xE5B94E)
+    desenhar_brasao_lusocodigo_grande(jan, sx + 17, sy - 111)
+
+função desenhar_marco_lusocodigo(ponteiro jan, inteiro_64 sx, inteiro_64 sy, inteiro_64 quadro) devolve vazio:
+    ; Estandarte decorativo LusoCódigo ao longo dos níveis.
+    se sx + 56 menor_que 0 ou sx maior_que 960:
+        devolver
+    inteiro_64 onda = ((quadro / 8) resto 2) * 1
+    desenhar_retangulo_arredondado(jan, sx, sy - 8, 14, 8, 2, 0x475569)
+    desenhar_degrade_horizontal(jan, sx + 5, sy - 64, 4, 56, 0xE2E8F0, 0x64748B, 3)
+    desenhar_esfera(jan, sx + 7, sy - 67, 4, 4, 0xFACC15)
+    desenhar_retangulo_arredondado(jan, sx + 9, sy - 61 + onda, 36, 40, 3, 0x064E3B)
+    desenhar_degrade_vertical(jan, sx + 10, sy - 59 + onda, 34, 36, 0x14B8A6, 0x0B5E54, 4)
+    sistema_desenhar_retângulo(jan, sx + 10, sy - 59 + onda, 34, 2, 0xFDE047)
+    sistema_desenhar_retângulo(jan, sx + 10, sy - 25 + onda, 34, 2, 0xE5B94E)
+    desenhar_brasao_lusocodigo(jan, sx + 13, sy - 57 + onda)

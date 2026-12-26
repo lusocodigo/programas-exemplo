@@ -68,77 +68,69 @@ função desenhar_numero(ponteiro jan, inteiro_64 x, inteiro_64 y, inteiro_64 va
 
 
 função desenhar_hud(ponteiro jan, Jogo j) devolve vazio:
-    sistema_desenhar_retângulo(jan, 0, 0, 960, 42, 0x101424)
-    sistema_desenhar_retângulo(jan, 0, 39, 960, 3, 0x384468)
+    desenhar_degrade_vertical(jan, 0, 0, 960, 40, 0x161E34, 0x0B0F1C, 5)
+    sistema_desenhar_retângulo(jan, 0, 39, 960, 3, 0xE5B94E)
 
     inteiro_64 v = 0
     enquanto v menor_que j.jogador.vidas:
-        inteiro_64 cx = 14 + v * 28
-        sistema_desenhar_retângulo(jan, cx + 2, 12, 6, 6, 0xE02020)
-        sistema_desenhar_retângulo(jan, cx + 10, 12, 6, 6, 0xE02020)
-        sistema_desenhar_retângulo(jan, cx, 15, 18, 5, 0xE02020)
-        sistema_desenhar_retângulo(jan, cx + 2, 20, 14, 3, 0xE02020)
-        sistema_desenhar_retângulo(jan, cx + 5, 23, 8, 3, 0xE02020)
-        sistema_desenhar_retângulo(jan, cx + 7, 26, 4, 3, 0xE02020)
+        desenhar_coracao_suave(jan, 24 + v * 28, 19, 8, 0xEF4444)
         v = v + 1
 
     ; Indicador de poder ativo junto às vidas.
     se j.jogador.tempo_estrela maior_que 0:
-        inteiro_64 cor_est = 0xFFD700
+        inteiro_64 cor_est = 0xFACC15
         se ((j.quadro / 3) resto 2) igual 1:
             cor_est = 0x38BDF8
-        sistema_desenhar_retângulo(jan, 104, 11, 16, 16, cor_est)
-        sistema_desenhar_retângulo(jan, 109, 15, 6, 8, 0xFFFFFF)
+        desenhar_estrela_5_pontas(jan, 112, 20, 10, 0x92400E, cor_est, 0xFFFFFF)
     se_não_se j.jogador.poder igual 2:
-        sistema_desenhar_retângulo(jan, 104, 11, 16, 12, 0xFF6B1A)
-        sistema_desenhar_retângulo(jan, 108, 14, 8, 6, 0xFFF3B0)
-        sistema_desenhar_retângulo(jan, 110, 23, 4, 7, 0x22C55E)
+        desenhar_esfera(jan, 112, 17, 8, 6, 0xFF6B1A)
+        desenhar_esfera(jan, 112, 17, 4, 3, 0xFFF3B0)
+        sistema_desenhar_retângulo(jan, 110, 23, 4, 6, 0x22C55E)
     se_não_se j.jogador.poder igual 1:
-        sistema_desenhar_retângulo(jan, 104, 11, 16, 10, 0xDC2626)
-        sistema_desenhar_retângulo(jan, 107, 13, 4, 4, 0xFFFFFF)
-        sistema_desenhar_retângulo(jan, 113, 13, 4, 4, 0xFFFFFF)
-        sistema_desenhar_retângulo(jan, 107, 21, 10, 7, 0xFDE68A)
+        desenhar_esfera(jan, 112, 16, 8, 5, 0xDC2626)
+        desenhar_elipse(jan, 109, 15, 2, 2, 0xFFFFFF)
+        desenhar_elipse(jan, 115, 15, 2, 2, 0xFFFFFF)
+        desenhar_esfera(jan, 112, 23, 5, 4, 0xFDE68A)
 
     ; Mundo e nível no formato 1 - N.
     desenhar_digito(jan, 134, 13, 1, 0x80E0FF)
     sistema_desenhar_retângulo(jan, 147, 19, 8, 3, 0x94A3B8)
     desenhar_digito(jan, 159, 13, j.nivel_atual, 0x80E0FF)
 
-    sistema_desenhar_retângulo(jan, 186, 11, 16, 12, 0xE5B94E)
-    sistema_desenhar_retângulo(jan, 188, 23, 12, 5, 0xE5B94E)
-    sistema_desenhar_retângulo(jan, 191, 28, 6, 3, 0xE5B94E)
-    sistema_desenhar_retângulo(jan, 188, 13, 12, 10, 0x0D9488)
+    desenhar_brasao_mini(jan, 194, 20)
     desenhar_numero(jan, 209, 13, j.jogador.moedas, 2, 0xFFD700)
     desenhar_numero(jan, 266, 13, j.jogador.pontos, 5, 0xFFFFFF)
 
-    sistema_desenhar_retângulo(jan, 372, 15, 432, 12, 0x262C44)
+    desenhar_retangulo_arredondado(jan, 370, 13, 436, 16, 5, 0x1E293B)
+    desenhar_retangulo_arredondado(jan, 372, 15, 432, 12, 4, 0x262C44)
     inteiro_64 prog = (j.jogador.x * 432) / (j.meta_x * 16)
     se prog maior_que 432:
         prog = 432
-    sistema_desenhar_retângulo(jan, 372, 15, prog, 12, 0x22C55E)
-    sistema_desenhar_retângulo(jan, 372 + prog - 4, 12, 8, 18, 0xEF4444)
+    se prog maior_que 6:
+        desenhar_degrade_vertical(jan, 372, 15, prog, 12, 0x4ADE80, 0x16A34A, 3)
+    desenhar_esfera(jan, 372 + prog, 21, 6, 6, 0xEF4444)
     sistema_desenhar_retângulo(jan, 804, 8, 4, 24, 0xFFD700)
-    sistema_desenhar_retângulo(jan, 808, 9, 12, 9, 0x10B981)
+    desenhar_retangulo_arredondado(jan, 808, 9, 12, 9, 2, 0x10B981)
 
     inteiro_64 cor_mus = 0x505068
     se j.musica_ativa:
         cor_mus = 0x40E080
     sistema_desenhar_retângulo(jan, 846, 12, 6, 18, cor_mus)
-    sistema_desenhar_retângulo(jan, 840, 24, 9, 6, cor_mus)
-    sistema_desenhar_retângulo(jan, 846, 12, 15, 6, cor_mus)
+    desenhar_elipse(jan, 845, 27, 5, 4, cor_mus)
+    sistema_desenhar_retângulo(jan, 846, 12, 15, 5, cor_mus)
     desenhar_numero(jan, 888, 13, j.tempo_restante, 3, 0x80E0FF)
 
     se j.jogador.vitoria:
-        sistema_desenhar_retângulo(jan, 260, 206, 440, 116, 0xE5B94E)
-        sistema_desenhar_retângulo(jan, 266, 212, 428, 104, 0x065F46)
-        sistema_desenhar_retângulo(jan, 272, 218, 416, 92, 0x0F172A)
-        desenhar_brasao_lusocodigo(jan, 304, 248)
+        desenhar_retangulo_arredondado(jan, 256, 198, 448, 128, 10, 0xE5B94E)
+        desenhar_retangulo_arredondado(jan, 262, 204, 436, 116, 8, 0x065F46)
+        desenhar_retangulo_arredondado(jan, 268, 210, 424, 104, 6, 0x0F172A)
+        desenhar_brasao_lusocodigo_grande(jan, 294, 227)
         desenhar_numero(jan, 456, 256, j.jogador.pontos, 5, 0xFFD700)
     se_não_se j.jogador.fim_jogo:
-        sistema_desenhar_retângulo(jan, 260, 206, 440, 116, 0xE02020)
-        sistema_desenhar_retângulo(jan, 266, 212, 428, 104, 0x7F1D1D)
-        sistema_desenhar_retângulo(jan, 272, 218, 416, 92, 0x1E1014)
-        desenhar_brasao_lusocodigo(jan, 304, 248)
+        desenhar_retangulo_arredondado(jan, 256, 198, 448, 128, 10, 0xEF4444)
+        desenhar_retangulo_arredondado(jan, 262, 204, 436, 116, 8, 0x7F1D1D)
+        desenhar_retangulo_arredondado(jan, 268, 210, 424, 104, 6, 0x1E1014)
+        desenhar_brasao_lusocodigo_grande(jan, 294, 227)
         desenhar_numero(jan, 456, 256, j.jogador.pontos, 5, 0xFFFFFF)
 
 função coordenada_no_mapa(inteiro_64 idx, inteiro_64 total, booleano eixo_x) devolve inteiro_64:
@@ -168,123 +160,98 @@ função coordenada_no_mapa(inteiro_64 idx, inteiro_64 total, booleano eixo_x) d
     devolver 268 + ((idx resto 2) * 56)
 
 função desenhar_ilha_bioma(ponteiro jan, inteiro_64 idx, inteiro_64 nx, inteiro_64 ny, inteiro_64 quadro) devolve vazio:
-    ; Desenha a ilha e os elementos temáticos de cada um dos 5 mundos.
+    ; Desenha a ilha orgânica e os elementos temáticos de cada um dos 5 mundos.
     se idx igual 1:
-        ; Ilha 1: Planície Lusitana (areia, relva, colina, árvores e cano).
-        sistema_desenhar_retângulo(jan, nx - 64, ny - 6, 128, 46, 0x0B326B)
-        sistema_desenhar_retângulo(jan, nx - 58, ny - 10, 116, 44, 0xEAB676)
-        sistema_desenhar_retângulo(jan, nx - 50, ny - 16, 100, 36, 0x16803C)
-        sistema_desenhar_retângulo(jan, nx - 44, ny - 22, 88, 22, 0x22C55E)
-        sistema_desenhar_retângulo(jan, nx - 38, ny - 24, 76, 6, 0x4ADE80)
-        ; Árvore esquerda.
-        sistema_desenhar_retângulo(jan, nx - 44, ny - 46, 8, 24, 0x78350F)
-        sistema_desenhar_retângulo(jan, nx - 54, ny - 66, 28, 22, 0x15803D)
-        sistema_desenhar_retângulo(jan, nx - 50, ny - 74, 20, 14, 0x4ADE80)
-        ; Mini cano verde à direita.
-        sistema_desenhar_retângulo(jan, nx + 26, ny - 42, 22, 22, 0x16A34A)
-        sistema_desenhar_retângulo(jan, nx + 23, ny - 46, 28, 8, 0x22C55E)
-        sistema_desenhar_retângulo(jan, nx + 28, ny - 44, 6, 22, 0x86EFAC)
+        ; Ilha 1: Planície Lusitana (praia elíptica, colina verde, árvore em esfera e cano).
+        desenhar_elipse(jan, nx, ny + 26, 68, 22, 0x0B326B)
+        desenhar_elipse(jan, nx, ny + 18, 64, 20, 0xEAB676)
+        desenhar_cupula_esfera(jan, nx, ny + 18, 56, 38, 0x22C55E)
+        sistema_desenhar_retângulo(jan, nx - 44, ny - 46, 7, 28, 0x78350F)
+        desenhar_esfera(jan, nx - 41, ny - 54, 15, 13, 0x16A34A)
+        desenhar_esfera(jan, nx - 48, ny - 58, 10, 9, 0x4ADE80)
+        desenhar_degrade_horizontal(jan, nx + 26, ny - 42, 22, 24, 0x86EFAC, 0x14532D, 5)
+        desenhar_retangulo_arredondado(jan, nx + 23, ny - 46, 28, 8, 2, 0x22C55E)
     se_não_se idx igual 2:
-        ; Ilha 2: Colinas do Sol (planalto ocre, mesetas alaranjadas e árvores).
-        sistema_desenhar_retângulo(jan, nx - 64, ny - 6, 128, 46, 0x0B326B)
-        sistema_desenhar_retângulo(jan, nx - 58, ny - 12, 116, 44, 0xB45309)
-        sistema_desenhar_retângulo(jan, nx - 50, ny - 20, 100, 34, 0xD97706)
-        sistema_desenhar_retângulo(jan, nx - 42, ny - 26, 84, 16, 0xF59E0B)
-        sistema_desenhar_retângulo(jan, nx - 46, ny - 54, 10, 30, 0x78350F)
-        sistema_desenhar_retângulo(jan, nx - 58, ny - 66, 34, 14, 0xEA580C)
-        sistema_desenhar_retângulo(jan, nx + 34, ny - 50, 8, 26, 0x78350F)
-        sistema_desenhar_retângulo(jan, nx + 24, ny - 62, 28, 14, 0xF97316)
+        ; Ilha 2: Colinas do Sol (mesetas suaves ocre/laranja e copas quentes).
+        desenhar_elipse(jan, nx, ny + 26, 68, 22, 0x0B326B)
+        desenhar_elipse(jan, nx, ny + 18, 64, 20, 0xB45309)
+        desenhar_cupula_esfera(jan, nx, ny + 16, 56, 40, 0xEA580C)
+        sistema_desenhar_retângulo(jan, nx - 44, ny - 54, 8, 34, 0x78350F)
+        desenhar_esfera(jan, nx - 40, ny - 58, 16, 9, 0xF97316)
+        sistema_desenhar_retângulo(jan, nx + 34, ny - 50, 7, 30, 0x78350F)
+        desenhar_esfera(jan, nx + 38, ny - 54, 13, 8, 0xFB923C)
     se_não_se idx igual 3:
-        ; Ilha 3: Gruta Subterrânea (rochedos azuis, arco da caverna e cristais).
-        sistema_desenhar_retângulo(jan, nx - 66, ny - 6, 132, 48, 0x0B326B)
-        sistema_desenhar_retângulo(jan, nx - 60, ny - 14, 120, 46, 0x1E293B)
-        sistema_desenhar_retângulo(jan, nx - 48, ny - 32, 96, 34, 0x334155)
-        sistema_desenhar_retângulo(jan, nx - 32, ny - 52, 64, 24, 0x475569)
-        ; Entrada escura da gruta.
-        sistema_desenhar_retângulo(jan, nx - 18, ny - 44, 36, 28, 0x070B18)
-        sistema_desenhar_retângulo(jan, nx - 14, ny - 48, 28, 8, 0x070B18)
-        ; Cristais luminosos.
+        ; Ilha 3: Gruta Subterrânea (montanha rochosa, arco da caverna e cristais).
+        desenhar_elipse(jan, nx, ny + 28, 70, 22, 0x0B326B)
+        desenhar_montanha(jan, nx, ny + 22, 66, 76, 0x475569, 0x1E293B, 0x64748B, 14)
+        desenhar_cupula(jan, nx, ny + 2, 22, 24, 0x070B18)
+        sistema_desenhar_retângulo(jan, nx - 22, ny + 2, 44, 18, 0x070B18)
         inteiro_64 cor_cr = 0x38BDF8
         se ((quadro / 8) resto 2) igual 1:
             cor_cr = 0x7DD3FC
-        sistema_desenhar_retângulo(jan, nx - 46, ny - 36, 8, 16, cor_cr)
-        sistema_desenhar_retângulo(jan, nx + 38, ny - 34, 8, 14, cor_cr)
+        desenhar_esfera(jan, nx - 42, ny - 22, 6, 12, cor_cr)
+        desenhar_esfera(jan, nx + 42, ny - 20, 6, 10, cor_cr)
     se_não_se idx igual 4:
-        ; Ilha 4: Ponte das Nuvens (sombra no mar, nuvens douradas/brancas e estrelas).
-        sistema_desenhar_retângulo(jan, nx - 52, ny + 56, 104, 14, 0x0B326B)
-        sistema_desenhar_retângulo(jan, nx - 62, ny - 8, 124, 32, 0x93C5FD)
-        sistema_desenhar_retângulo(jan, nx - 66, ny - 16, 132, 26, 0xDBEAFE)
-        sistema_desenhar_retângulo(jan, nx - 56, ny - 24, 112, 24, 0xFFFFFF)
-        sistema_desenhar_retângulo(jan, nx - 38, ny - 32, 76, 14, 0xFFFFFF)
-        ; Pilares celestes dourados.
-        sistema_desenhar_retângulo(jan, nx - 46, ny - 48, 10, 26, 0xEAB308)
-        sistema_desenhar_retângulo(jan, nx + 36, ny - 48, 10, 26, 0xEAB308)
-        sistema_desenhar_retângulo(jan, nx - 48, ny - 52, 14, 6, 0xFEF08A)
-        sistema_desenhar_retângulo(jan, nx + 34, ny - 52, 14, 6, 0xFEF08A)
+        ; Ilha 4: Ponte das Nuvens (sombra no oceano, nuvens fofas e pilares dourados).
+        desenhar_elipse(jan, nx, ny + 62, 56, 10, 0x0B326B)
+        desenhar_esfera(jan, nx - 32, ny + 2, 34, 22, 0xDBEAFE)
+        desenhar_esfera(jan, nx + 32, ny + 2, 34, 22, 0xDBEAFE)
+        desenhar_esfera(jan, nx, ny - 6, 46, 26, 0xFFFFFF)
+        desenhar_degrade_horizontal(jan, nx - 46, ny - 50, 10, 32, 0xFEF08A, 0xA16207, 4)
+        desenhar_degrade_horizontal(jan, nx + 36, ny - 50, 10, 32, 0xFEF08A, 0xA16207, 4)
+        desenhar_estrela_5_pontas(jan, nx - 41, ny - 58, 7, 0x854D0E, 0xFACC15, 0xFFFFFF)
+        desenhar_estrela_5_pontas(jan, nx + 41, ny - 58, 7, 0x854D0E, 0xFACC15, 0xFFFFFF)
     se_não:
-        ; Ilha 5: Fortaleza Final (rocha vulcânica, lava pulsante e mini castelo).
+        ; Ilha 5: Fortaleza Final (anel de lava, monte vulcânico e mini castelo).
         inteiro_64 pulso_l = ((quadro / 6) resto 2) * 2
-        sistema_desenhar_retângulo(jan, nx - 72, ny - 4, 144, 50, 0x991B1B)
-        sistema_desenhar_retângulo(jan, nx - 68, ny - 8 + pulso_l, 136, 40, 0xEA580C)
-        sistema_desenhar_retângulo(jan, nx - 60, ny - 14, 120, 42, 0x1E1B2E)
-        sistema_desenhar_retângulo(jan, nx - 50, ny - 24, 100, 32, 0x312E46)
-        ; Mini castelo no topo da ilha.
-        sistema_desenhar_retângulo(jan, nx - 32, ny - 58, 64, 38, 0x475569)
-        sistema_desenhar_retângulo(jan, nx - 34, ny - 64, 12, 10, 0x64748B)
-        sistema_desenhar_retângulo(jan, nx - 6, ny - 64, 12, 10, 0x64748B)
-        sistema_desenhar_retângulo(jan, nx + 22, ny - 64, 12, 10, 0x64748B)
-        sistema_desenhar_retângulo(jan, nx - 18, ny - 48, 8, 12, 0xFACC15)
-        sistema_desenhar_retângulo(jan, nx + 10, ny - 48, 8, 12, 0xFACC15)
+        desenhar_elipse(jan, nx, ny + 24, 76, 26, 0x991B1B)
+        desenhar_elipse(jan, nx, ny + 20 + pulso_l, 70, 22, 0xEA580C)
+        desenhar_cupula_esfera(jan, nx, ny + 20, 58, 42, 0x312E46)
+        desenhar_degrade_horizontal(jan, nx - 32, ny - 58, 64, 42, 0x64748B, 0x334155, 6)
+        desenhar_retangulo_arredondado(jan, nx - 34, ny - 65, 12, 10, 2, 0x64748B)
+        desenhar_retangulo_arredondado(jan, nx - 6, ny - 65, 12, 10, 2, 0x64748B)
+        desenhar_retangulo_arredondado(jan, nx + 22, ny - 65, 12, 10, 2, 0x64748B)
+        desenhar_cupula(jan, nx - 14, ny - 36, 5, 7, 0xFACC15)
+        desenhar_cupula(jan, nx + 14, ny - 36, 5, 7, 0xFACC15)
         sistema_desenhar_retângulo(jan, nx - 2, ny - 82, 4, 20, 0xE2E8F0)
-        sistema_desenhar_retângulo(jan, nx + 2, ny - 80, 18, 11, 0xEF4444)
+        desenhar_retangulo_arredondado(jan, nx + 2, ny - 80, 18, 11, 2, 0xEF4444)
 
 função desenhar_mapa_mundo(ponteiro jan, Jogo j) devolve vazio:
-    ; Céu panorâmico e oceano animado em camadas.
+    ; Céu panorâmico e oceano com degradê contínuo.
     sistema_limpar_janela(jan, 0x2563EB)
-    sistema_desenhar_retângulo(jan, 0, 46, 960, 56, 0x3B82F6)
-    sistema_desenhar_retângulo(jan, 0, 102, 960, 36, 0x60A5FA)
-    sistema_desenhar_retângulo(jan, 0, 138, 960, 108, 0x1D65C1)
-    sistema_desenhar_retângulo(jan, 0, 246, 960, 144, 0x1653A6)
-    sistema_desenhar_retângulo(jan, 0, 390, 960, 186, 0x0F3D82)
-    sistema_desenhar_retângulo(jan, 0, 138, 960, 5, 0x93C5FD)
+    desenhar_degrade_vertical(jan, 0, 46, 960, 92, 0x1D4ED8, 0x7DD3FC, 10)
+    desenhar_degrade_vertical(jan, 0, 138, 960, 438, 0x1D65C1, 0x0B2B5C, 12)
+    sistema_desenhar_retângulo(jan, 0, 138, 960, 4, 0xBAE6FD)
 
-    ; Nuvens em movimento suave no horizonte.
+    ; Nuvens em volume no horizonte.
     inteiro_64 d_nuv = (j.quadro / 3) resto 960
     inteiro_64 inuv = 0
     enquanto inuv menor_que 4:
         inteiro_64 nx_c = (inuv * 260 - d_nuv + 960) resto 960
-        inteiro_64 ny_c = 64 + (inuv resto 2) * 26
-        sistema_desenhar_retângulo(jan, nx_c, ny_c + 10, 96, 18, 0xDBEAFE)
-        sistema_desenhar_retângulo(jan, nx_c + 16, ny_c, 62, 22, 0xFFFFFF)
+        inteiro_64 ny_c = 52 + (inuv resto 2) * 24
+        desenhar_nuvem(jan, nx_c, ny_c, 0xFFFFFF, 0xC4DCF8)
         inuv = inuv + 1
 
-    ; Ondas animadas no oceano.
+    ; Ondas elípticas animadas no oceano.
     inteiro_64 d_onda = (j.quadro / 4) resto 160
     inteiro_64 i_ond = 0
     enquanto i_ond menor_que 14:
         inteiro_64 ox = (i_ond * 160 - d_onda + 1120) resto 960
         inteiro_64 oy = 166 + (i_ond resto 5) * 62
-        sistema_desenhar_retângulo(jan, ox, oy, 36, 4, 0x60A5FA)
-        sistema_desenhar_retângulo(jan, ox + 10, oy - 3, 16, 3, 0xBAE6FD)
+        desenhar_elipse(jan, ox + 18, oy, 20, 3, 0x60A5FA)
+        desenhar_elipse(jan, ox + 18, oy - 2, 9, 2, 0xBAE6FD)
         i_ond = i_ond + 1
 
-    ; Barra de estado superior.
-    sistema_desenhar_retângulo(jan, 0, 0, 960, 46, 0x0F172A)
+    ; Barra de estado superior com degradê e corações suaves.
+    desenhar_degrade_vertical(jan, 0, 0, 960, 43, 0x161E34, 0x0B0F1C, 5)
     sistema_desenhar_retângulo(jan, 0, 43, 960, 3, 0xE5B94E)
     desenhar_brasao_lusocodigo(jan, 14, 7)
 
-    ; Vidas no topo esquerdo.
     inteiro_64 iv = 0
     enquanto iv menor_que j.jogador.vidas:
-        inteiro_64 vx_c = 54 + iv * 24
-        sistema_desenhar_retângulo(jan, vx_c + 2, 13, 5, 5, 0xEF4444)
-        sistema_desenhar_retângulo(jan, vx_c + 9, 13, 5, 5, 0xEF4444)
-        sistema_desenhar_retângulo(jan, vx_c, 16, 16, 5, 0xEF4444)
-        sistema_desenhar_retângulo(jan, vx_c + 3, 21, 10, 4, 0xEF4444)
-        sistema_desenhar_retângulo(jan, vx_c + 6, 25, 4, 3, 0xEF4444)
+        desenhar_coracao_suave(jan, 64 + iv * 26, 21, 8, 0xEF4444)
         iv = iv + 1
 
-    ; Progresso desbloqueado/total e pontuação.
     desenhar_digito(jan, 152, 15, j.nivel_desbloqueado, 0xFFD700)
     sistema_desenhar_retângulo(jan, 168, 21, 10, 3, 0x94A3B8)
     desenhar_digito(jan, 184, 15, j.total_niveis_disp, 0x80E0FF)
@@ -294,12 +261,12 @@ função desenhar_mapa_mundo(ponteiro jan, Jogo j) devolve vazio:
     se j.musica_ativa:
         cor_mus = 0x40E080
     sistema_desenhar_retângulo(jan, 897, 14, 6, 18, cor_mus)
-    sistema_desenhar_retângulo(jan, 891, 26, 9, 6, cor_mus)
-    sistema_desenhar_retângulo(jan, 897, 14, 15, 6, cor_mus)
+    desenhar_elipse(jan, 896, 29, 5, 4, cor_mus)
+    sistema_desenhar_retângulo(jan, 897, 14, 15, 5, cor_mus)
 
     ; Insígnia central com o Brasão LusoCódigo no topo-centro.
-    sistema_desenhar_retângulo(jan, 434, 52, 92, 82, 0x0F172A)
-    sistema_desenhar_retângulo(jan, 437, 55, 86, 76, 0x1E293B)
+    desenhar_retangulo_arredondado(jan, 432, 50, 96, 86, 10, 0xE5B94E)
+    desenhar_retangulo_arredondado(jan, 435, 53, 90, 80, 8, 0x0F172A)
     desenhar_brasao_lusocodigo_grande(jan, 448, 58)
 
     inteiro_64 n_tot = j.total_niveis_disp
@@ -339,7 +306,7 @@ função desenhar_mapa_mundo(ponteiro jan, Jogo j) devolve vazio:
         sistema_desenhar_retângulo(jan, xm - 3, y2 - 3, x2 - xm + 3, 6, cor_cam)
         i = i + 1
 
-    ; Medalhões de nível e Mário animado sobre o nó selecionado.
+    ; Medalhões arredondados de nível e Mário animado sobre o nó selecionado.
     i = 1
     enquanto i menor_ou_igual n_tot:
         inteiro_64 nx = coordenada_no_mapa(i, n_tot, verdadeiro)
@@ -349,9 +316,9 @@ função desenhar_mapa_mundo(ponteiro jan, Jogo j) devolve vazio:
         booleano sel = i igual j.nivel_selecionado
 
         se sel e ((j.quadro / 6) resto 2) igual 0:
-            sistema_desenhar_retângulo(jan, nx - 36, ny - 36, 72, 72, 0xFEF08A)
+            desenhar_retangulo_arredondado(jan, nx - 36, ny - 36, 72, 72, 14, 0xFEF08A)
 
-        sistema_desenhar_retângulo(jan, nx - 30, ny - 30, 60, 60, 0x0F172A)
+        desenhar_retangulo_arredondado(jan, nx - 30, ny - 30, 60, 60, 12, 0x0F172A)
         inteiro_64 cor_no = 0x475569
         inteiro_64 cor_bisel = 0x64748B
         se concl:
@@ -361,32 +328,30 @@ função desenhar_mapa_mundo(ponteiro jan, Jogo j) devolve vazio:
             cor_no = 0xD97706
             cor_bisel = 0xFCD34D
 
-        sistema_desenhar_retângulo(jan, nx - 26, ny - 26, 52, 52, cor_bisel)
-        sistema_desenhar_retângulo(jan, nx - 24, ny - 24, 48, 48, cor_no)
+        desenhar_retangulo_arredondado(jan, nx - 26, ny - 26, 52, 52, 10, cor_bisel)
+        desenhar_retangulo_arredondado(jan, nx - 24, ny - 24, 48, 48, 9, cor_no)
         desenhar_numero(jan, nx - 12, ny - 8, i, 2, 0xFFFFFF)
 
         se não desbloq:
-            sistema_desenhar_retângulo(jan, nx - 8, ny + 14, 16, 12, 0xE2E8F0)
-            sistema_desenhar_retângulo(jan, nx - 5, ny + 8, 10, 6, 0x94A3B8)
+            desenhar_retangulo_arredondado(jan, nx - 8, ny + 14, 16, 12, 3, 0xE2E8F0)
+            desenhar_retangulo_arredondado(jan, nx - 5, ny + 8, 10, 6, 3, 0x94A3B8)
         se_não_se concl:
-            sistema_desenhar_retângulo(jan, nx - 6, ny - 22, 12, 10, 0xFACC15)
-            sistema_desenhar_retângulo(jan, nx - 3, ny - 19, 6, 4, 0xFEF9C3)
+            desenhar_estrela_5_pontas(jan, nx, ny - 18, 7, 0x854D0E, 0xFACC15, 0xFFFFFF)
 
         se sel:
             inteiro_64 salta_m = ((j.quadro / 8) resto 2) * 3
-            sistema_desenhar_retângulo(jan, nx - 14, ny - 36, 28, 6, 0x0F172A)
+            desenhar_elipse(jan, nx, ny - 34, 14, 4, 0x0F172A)
             desenhar_mario(jan, nx - 18, ny - 78 - salta_m, 42, 1, verdadeiro, 0, j.quadro, j.jogador.poder, 0, falso, falso, falso, falso, 0, 0, falso, falso)
 
         i = i + 1
 
-    ; Painel inferior de seleção e controlos.
-    sistema_desenhar_retângulo(jan, 136, 484, 688, 74, 0xE5B94E)
-    sistema_desenhar_retângulo(jan, 140, 488, 680, 66, 0x0F172A)
-    sistema_desenhar_retângulo(jan, 144, 492, 672, 58, 0x1E293B)
+    ; Painel inferior arredondado de seleção e controlos.
+    desenhar_retangulo_arredondado(jan, 136, 484, 688, 74, 12, 0xE5B94E)
+    desenhar_retangulo_arredondado(jan, 140, 488, 680, 66, 10, 0x0F172A)
+    desenhar_retangulo_arredondado(jan, 144, 492, 672, 58, 8, 0x1E293B)
 
     desenhar_brasao_lusocodigo(jan, 160, 505)
 
-    ; Indicação 1 - N e marcadores visuais dos 5 mundos.
     desenhar_digito(jan, 214, 513, 1, 0x80E0FF)
     sistema_desenhar_retângulo(jan, 229, 519, 9, 3, 0x94A3B8)
     desenhar_digito(jan, 244, 513, j.nivel_selecionado, 0xFFD700)
@@ -400,23 +365,22 @@ função desenhar_mapa_mundo(ponteiro jan, Jogo j) devolve vazio:
         se_não_se ip menor_ou_igual j.nivel_desbloqueado:
             c_ind = 0xF59E0B
         se ip igual j.nivel_selecionado:
-            sistema_desenhar_retângulo(jan, px_b - 4, 508, 28, 28, 0xFEF08A)
-        sistema_desenhar_retângulo(jan, px_b, 512, 20, 20, c_ind)
+            desenhar_retangulo_arredondado(jan, px_b - 4, 508, 28, 28, 6, 0xFEF08A)
+        desenhar_retangulo_arredondado(jan, px_b, 512, 20, 20, 5, c_ind)
         ip = ip + 1
 
-    ; Ícones das teclas de seleção (< >) e botão verde de arranque.
-    sistema_desenhar_retângulo(jan, 608, 506, 32, 30, 0x334155)
+    desenhar_retangulo_arredondado(jan, 608, 506, 32, 30, 6, 0x334155)
     sistema_desenhar_retângulo(jan, 618, 518, 12, 6, 0xE2E8F0)
     sistema_desenhar_retângulo(jan, 614, 520, 6, 3, 0xE2E8F0)
 
-    sistema_desenhar_retângulo(jan, 648, 506, 32, 30, 0x334155)
+    desenhar_retangulo_arredondado(jan, 648, 506, 32, 30, 6, 0x334155)
     sistema_desenhar_retângulo(jan, 658, 518, 12, 6, 0xE2E8F0)
     sistema_desenhar_retângulo(jan, 668, 520, 6, 3, 0xE2E8F0)
 
     inteiro_64 cor_play = 0x16A34A
     se ((j.quadro / 10) resto 2) igual 1:
         cor_play = 0x22C55E
-    sistema_desenhar_retângulo(jan, 704, 504, 92, 34, cor_play)
+    desenhar_retangulo_arredondado(jan, 704, 504, 92, 34, 8, cor_play)
     sistema_desenhar_retângulo(jan, 742, 512, 6, 18, 0xFFFFFF)
     sistema_desenhar_retângulo(jan, 748, 515, 6, 12, 0xFFFFFF)
     sistema_desenhar_retângulo(jan, 754, 518, 6, 6, 0xFFFFFF)
@@ -442,6 +406,14 @@ função desenhar_tudo(ponteiro jan, Jogo j) devolve vazio:
     inteiro_64 bx_fim = bx_ini + 22
     se bx_fim maior_ou_igual j.largura:
         bx_fim = j.largura - 1
+
+    ; Estandartes decorativos LusoCódigo ao longo dos níveis.
+    inteiro_64 bx_m = 44
+    enquanto bx_m menor_que 180:
+        se bx_m maior_ou_igual bx_ini e bx_m menor_ou_igual bx_fim:
+            se obter_bloco(j, bx_m, 10) igual 1 e obter_bloco(j, bx_m, 9) igual 0 e obter_bloco(j, bx_m, 8) igual 0:
+                desenhar_marco_lusocodigo(jan, bx_m * 48 - j.camara_x * 3, 10 * 48, j.quadro)
+        bx_m = bx_m + 52
 
     inteiro_64 by = 0
     enquanto by menor_que j.altura:

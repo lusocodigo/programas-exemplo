@@ -296,10 +296,10 @@ função desenhar_bloco(ponteiro jan, Jogo j, inteiro_64 bx, inteiro_64 by, inte
         se ((j.quadro / 6) resto 2) igual 1:
             c_topo_q = 0xFFF2A0
             c_base_q = 0xF2AA10
-        sistema_desenhar_retângulo(jan, sx, sy, 48, 48, 0x5A2E00)
+        desenhar_retangulo_arredondado(jan, sx, sy, 48, 48, 4, 0x5A2E00)
         desenhar_degrade_vertical(jan, sx + 2, sy + 2, 44, 44, c_topo_q, c_base_q, 6)
-        sistema_desenhar_retângulo(jan, sx + 2, sy + 2, 44, 2, 0xFFF9D0)
-        sistema_desenhar_retângulo(jan, sx + 2, sy + 44, 44, 2, 0xB26B00)
+        sistema_desenhar_retângulo(jan, sx + 4, sy + 2, 40, 2, 0xFFF9D0)
+        sistema_desenhar_retângulo(jan, sx + 4, sy + 44, 40, 2, 0xB26B00)
         desenhar_esfera(jan, sx + 8, sy + 8, 3, 3, 0xC27A10)
         desenhar_esfera(jan, sx + 40, sy + 8, 3, 3, 0xC27A10)
         desenhar_esfera(jan, sx + 8, sy + 40, 3, 3, 0xC27A10)
@@ -345,7 +345,8 @@ função desenhar_bloco(ponteiro jan, Jogo j, inteiro_64 bx, inteiro_64 by, inte
                 sistema_desenhar_retângulo(jan, fx, sy, 4, 21, clarear_cor(cor_t, 10))
                 sistema_desenhar_retângulo(jan, fx, sy, 4, 3, 0x04280F)
                 sistema_desenhar_retângulo(jan, fx, sy + 18, 4, 3, 0x04280F)
-                sistema_desenhar_retângulo(jan, fx, sy + 21, 4, 27, escurecer_cor(cor_t, 10))
+                sistema_desenhar_retângulo(jan, fx, sy + 21, 4, 4, escurecer_cor(cor_t, 42))
+                sistema_desenhar_retângulo(jan, fx, sy + 25, 4, 23, escurecer_cor(cor_t, 10))
             se_não:
                 sistema_desenhar_retângulo(jan, fx, sy, 4, 48, cor_t)
             faixa = faixa + 1
@@ -379,11 +380,13 @@ função desenhar_bloco(ponteiro jan, Jogo j, inteiro_64 bx, inteiro_64 by, inte
             c_ped = 0x4A4458
             c_ped_br = 0x7A728E
             c_ped_in = 0x5E5670
-        sistema_desenhar_retângulo(jan, sx, sy, 48, 48, c_ped_b)
+        desenhar_retangulo_arredondado(jan, sx, sy, 48, 48, 3, c_ped_b)
         desenhar_degrade_vertical(jan, sx + 2, sy + 2, 44, 44, c_ped_br, c_ped, 6)
-        sistema_desenhar_retângulo(jan, sx + 12, sy + 12, 24, 24, c_ped_b)
-        desenhar_degrade_vertical(jan, sx + 13, sy + 13, 22, 22, c_ped, c_ped_in, 4)
-        sistema_desenhar_retângulo(jan, sx + 13, sy + 13, 22, 2, c_ped_br)
+        desenhar_retangulo_arredondado(jan, sx + 10, sy + 10, 28, 28, 4, c_ped_b)
+        desenhar_degrade_vertical(jan, sx + 12, sy + 12, 24, 24, c_ped, c_ped_in, 4)
+        sistema_desenhar_retângulo(jan, sx + 14, sy + 12, 20, 2, c_ped_br)
+        se ((bx + by) resto 3) igual 0:
+            desenhar_brasao_mini(jan, sx + 24, sy + 24)
 
 função desenhar_lava_fortaleza(ponteiro jan, Jogo j, inteiro_64 bx_ini, inteiro_64 bx_fim) devolve vazio:
     se j.tema diferente 5:
@@ -402,25 +405,69 @@ função desenhar_lava_fortaleza(ponteiro jan, Jogo j, inteiro_64 bx_ini, inteir
 função desenhar_castelo(ponteiro jan, Jogo j) devolve vazio:
     inteiro_64 sx = (j.meta_x + 3) * 48 - j.camara_x * 3
     inteiro_64 sy = 7 * 48
-    se sx + 144 menor_que 0 ou sx maior_que 960:
+    se sx + 160 menor_que 0 ou sx maior_que 960:
         devolver
-    sistema_desenhar_retângulo(jan, sx + 69, sy - 36, 6, 36, 0xE8E8E8)
-    sistema_desenhar_retângulo(jan, sx + 75, sy - 33, 30, 18, 0xE02020)
-    sistema_desenhar_retângulo(jan, sx + 12, sy + 42, 120, 102, 0xB85020)
-    sistema_desenhar_retângulo(jan, sx + 12, sy + 42, 120, 6, 0x602008)
-    sistema_desenhar_retângulo(jan, sx + 36, sy, 72, 42, 0xC85C28)
-    sistema_desenhar_retângulo(jan, sx + 18, sy + 30, 18, 12, 0xB85020)
-    sistema_desenhar_retângulo(jan, sx + 48, sy + 30, 18, 12, 0xB85020)
-    sistema_desenhar_retângulo(jan, sx + 78, sy + 30, 18, 12, 0xB85020)
-    sistema_desenhar_retângulo(jan, sx + 108, sy + 30, 18, 12, 0xB85020)
-    inteiro_64 cor_jan = 0x201818
-    se j.tema igual 5:
-        cor_jan = 0xFFD040
-    sistema_desenhar_retângulo(jan, sx + 48, sy + 12, 12, 18, cor_jan)
-    sistema_desenhar_retângulo(jan, sx + 84, sy + 12, 12, 18, cor_jan)
-    sistema_desenhar_retângulo(jan, sx + 54, sy + 84, 36, 60, 0x181010)
-    sistema_desenhar_retângulo(jan, sx + 60, sy + 78, 24, 6, 0x181010)
-    desenhar_brasao_lusocodigo(jan, sx + 60, sy + 48)
+
+    inteiro_64 c_mur = 0xC25624
+    inteiro_64 c_mur_s = 0x7A2E0E
+    inteiro_64 c_torre = 0xD26430
+    inteiro_64 c_jan = 0x1E1618
+    se j.tema igual 3:
+        c_mur = 0x334E7A
+        c_mur_s = 0x1B2B48
+        c_torre = 0x45669A
+    se_não_se j.tema igual 4:
+        c_mur = 0xD97706
+        c_mur_s = 0x92400E
+        c_torre = 0xF59E0B
+    se_não_se j.tema igual 5:
+        c_mur = 0x474156
+        c_mur_s = 0x262130
+        c_torre = 0x5C5470
+        c_jan = 0xFACC15
+
+    ; Mastro e galhardete LusoCódigo no topo da torre central.
+    desenhar_degrade_horizontal(jan, sx + 69, sy - 42, 6, 42, 0xF8FAFC, 0x64748B, 3)
+    desenhar_esfera(jan, sx + 72, sy - 45, 5, 5, 0xFACC15)
+    desenhar_retangulo_arredondado(jan, sx + 75, sy - 39, 34, 20, 3, 0x0D9488)
+    sistema_desenhar_retângulo(jan, sx + 75, sy - 39, 34, 3, 0xFDE047)
+    sistema_desenhar_retângulo(jan, sx + 75, sy - 22, 34, 3, 0xE5B94E)
+
+    ; Torreão central e ameias.
+    desenhar_degrade_horizontal(jan, sx + 34, sy, 76, 52, c_torre, c_mur_s, 8)
+    desenhar_retangulo_arredondado(jan, sx + 34, sy - 10, 16, 12, 2, c_torre)
+    desenhar_retangulo_arredondado(jan, sx + 64, sy - 10, 16, 12, 2, c_torre)
+    desenhar_retangulo_arredondado(jan, sx + 94, sy - 10, 16, 12, 2, c_torre)
+    desenhar_cupula(jan, sx + 54, sy + 24, 7, 10, c_jan)
+    sistema_desenhar_retângulo(jan, sx + 47, sy + 24, 14, 10, c_jan)
+    desenhar_cupula(jan, sx + 90, sy + 24, 7, 10, c_jan)
+    sistema_desenhar_retângulo(jan, sx + 83, sy + 24, 14, 10, c_jan)
+
+    ; Corpo principal e duas torres laterais cilíndricas.
+    desenhar_degrade_vertical(jan, sx + 12, sy + 42, 120, 102, c_mur, c_mur_s, 8)
+    desenhar_degrade_horizontal(jan, sx + 4, sy + 30, 26, 114, clarear_cor(c_torre, 12), c_mur_s, 6)
+    desenhar_degrade_horizontal(jan, sx + 114, sy + 30, 26, 114, clarear_cor(c_torre, 12), c_mur_s, 6)
+    desenhar_retangulo_arredondado(jan, sx + 2, sy + 22, 30, 10, 2, c_torre)
+    desenhar_retangulo_arredondado(jan, sx + 112, sy + 22, 30, 10, 2, c_torre)
+    sistema_desenhar_retângulo(jan, sx + 32, sy + 36, 80, 6, c_mur_s)
+
+    ; Portão em arco com grade e tochas laterais.
+    desenhar_cupula(jan, sx + 72, sy + 102, 20, 20, 0x141016)
+    sistema_desenhar_retângulo(jan, sx + 52, sy + 102, 40, 42, 0x141016)
+    sistema_desenhar_retângulo(jan, sx + 60, sy + 92, 2, 52, 0x334155)
+    sistema_desenhar_retângulo(jan, sx + 71, sy + 86, 2, 58, 0x334155)
+    sistema_desenhar_retângulo(jan, sx + 82, sy + 92, 2, 52, 0x334155)
+
+    inteiro_64 ch = ((j.quadro / 4) resto 2) * 2
+    sistema_desenhar_retângulo(jan, sx + 38, sy + 102, 6, 18, 0x451A03)
+    desenhar_esfera(jan, sx + 41, sy + 98 - ch, 6, 7, 0xEA580C)
+    desenhar_elipse(jan, sx + 41, sy + 99 - ch, 3, 4, 0xFACC15)
+    sistema_desenhar_retângulo(jan, sx + 100, sy + 102, 6, 18, 0x451A03)
+    desenhar_esfera(jan, sx + 103, sy + 98 - ch, 6, 7, 0xEA580C)
+    desenhar_elipse(jan, sx + 103, sy + 99 - ch, 3, 4, 0xFACC15)
+
+    ; Brasão oficial LusoCódigo em destaque sobre o portão.
+    desenhar_brasao_lusocodigo(jan, sx + 58, sy + 46)
 
 função desenhar_cogumelo(ponteiro jan, Jogo j) devolve vazio:
     se não j.cogumelo.ativo:
