@@ -6,7 +6,7 @@
 ;   - niveis/   : definição dos 5 níveis temáticos + registo para contribuições
 ;   - audio/    : partituras completas (melodia, baixo, fanfarra, derrota)
 ;   - nucleo/   : estruturas de estado, motor de áudio e física/colisões
-;   - graficos/ : brasão oficial, moedas, personagens, cenário e interface HUD
+;   - graficos/ : formas suaves, brasão oficial, moedas, personagens, cenário e interface HUD
 ; ============================================================================
 
 importar "niveis/registo_niveis.luso"
@@ -15,6 +15,7 @@ importar "nucleo/estado.luso"
 importar "nucleo/audio.luso"
 importar "nucleo/fisica.luso"
 importar "graficos/brasao.luso"
+importar "graficos/formas.luso"
 importar "graficos/personagens.luso"
 importar "graficos/cenario.luso"
 importar "graficos/interface.luso"

@@ -2,6 +2,16 @@
 ; Módulo Gráfico: Cenário, Blocos e Entidades — Super Mário Luso 2D
 ; ============================================================================
 
+função desenhar_nuvem(ponteiro jan, inteiro_64 x, inteiro_64 y, inteiro_64 cor, inteiro_64 sombra) devolve vazio:
+    desenhar_elipse(jan, x + 28, y + 29, 28, 16, sombra)
+    desenhar_elipse(jan, x + 64, y + 22, 34, 23, sombra)
+    desenhar_elipse(jan, x + 98, y + 31, 26, 14, sombra)
+    desenhar_elipse(jan, x + 62, y + 38, 56, 10, sombra)
+    desenhar_elipse(jan, x + 28, y + 24, 28, 16, cor)
+    desenhar_elipse(jan, x + 64, y + 17, 34, 23, cor)
+    desenhar_elipse(jan, x + 98, y + 26, 26, 14, cor)
+    desenhar_elipse(jan, x + 62, y + 33, 56, 10, cor)
+
 função desenhar_fundo(ponteiro jan, Jogo j) devolve vazio:
     inteiro_64 c1 = 0x2F66DC
     inteiro_64 c2 = 0x427DF0
@@ -39,11 +49,12 @@ função desenhar_fundo(ponteiro jan, Jogo j) devolve vazio:
         c6 = 0x842822
 
     sistema_limpar_janela(jan, c1)
-    sistema_desenhar_retângulo(jan, 0, 84, 960, 96, c2)
-    sistema_desenhar_retângulo(jan, 0, 180, 960, 96, c3)
-    sistema_desenhar_retângulo(jan, 0, 276, 960, 96, c4)
-    sistema_desenhar_retângulo(jan, 0, 372, 960, 96, c5)
-    sistema_desenhar_retângulo(jan, 0, 468, 960, 108, c6)
+    desenhar_degrade_vertical(jan, 0, 0, 960, 96, c1, c2, 8)
+    desenhar_degrade_vertical(jan, 0, 96, 960, 96, c2, c3, 8)
+    desenhar_degrade_vertical(jan, 0, 192, 960, 96, c3, c4, 8)
+    desenhar_degrade_vertical(jan, 0, 288, 960, 96, c4, c5, 8)
+    desenhar_degrade_vertical(jan, 0, 384, 960, 96, c5, c6, 8)
+    sistema_desenhar_retângulo(jan, 0, 480, 960, 96, c6)
 
     inteiro_64 cam3 = j.camara_x * 3
 
@@ -51,48 +62,48 @@ função desenhar_fundo(ponteiro jan, Jogo j) devolve vazio:
         inteiro_64 cor_sol = 0xFCE040
         se j.tema igual 2:
             cor_sol = 0xFF8830
-        sistema_desenhar_retângulo(jan, 810, 54, 72, 72, c3)
-        sistema_desenhar_retângulo(jan, 816, 60, 60, 60, cor_sol)
-        sistema_desenhar_retângulo(jan, 825, 54, 42, 72, 0xFFF088)
-        sistema_desenhar_retângulo(jan, 810, 69, 72, 42, 0xFFF088)
-        sistema_desenhar_retângulo(jan, 825, 69, 42, 42, 0xFFF6A8)
-        sistema_desenhar_retângulo(jan, 831, 75, 24, 24, 0xFFFFE0)
+        desenhar_elipse(jan, 846, 90, 84, 84, misturar_cores(c3, cor_sol, 1, 8))
+        desenhar_elipse(jan, 846, 90, 68, 68, misturar_cores(c3, cor_sol, 2, 8))
+        desenhar_elipse(jan, 846, 90, 54, 54, misturar_cores(c3, cor_sol, 4, 8))
+        desenhar_elipse(jan, 846, 90, 42, 42, misturar_cores(c3, cor_sol, 6, 8))
+        desenhar_esfera(jan, 846, 90, 32, 32, cor_sol)
+        desenhar_elipse(jan, 836, 80, 12, 12, 0xFFF6B0)
     se_não_se j.tema igual 5:
-        sistema_desenhar_retângulo(jan, 816, 60, 54, 54, 0xE6ECFA)
-        sistema_desenhar_retângulo(jan, 825, 54, 36, 66, 0xF8FAFF)
-        sistema_desenhar_retângulo(jan, 810, 69, 66, 36, 0xF8FAFF)
-        sistema_desenhar_retângulo(jan, 828, 72, 12, 12, 0xC4D0E8)
-        sistema_desenhar_retângulo(jan, 849, 87, 9, 9, 0xC4D0E8)
+        desenhar_elipse(jan, 846, 90, 70, 70, misturar_cores(c3, 0xE6ECFA, 1, 8))
+        desenhar_elipse(jan, 846, 90, 52, 52, misturar_cores(c3, 0xE6ECFA, 3, 8))
+        desenhar_esfera(jan, 846, 90, 38, 38, 0xE6ECFA)
+        desenhar_elipse(jan, 832, 82, 7, 7, 0xC4D0E8)
+        desenhar_elipse(jan, 858, 102, 5, 5, 0xC4D0E8)
+        desenhar_elipse(jan, 850, 76, 3, 3, 0xC4D0E8)
         inteiro_64 ie = 0
         enquanto ie menor_que 14:
             inteiro_64 ex = (ie * 97 + 30) resto 930
-            inteiro_64 ey = 54 + (ie * 41) resto 190
-            sistema_desenhar_retângulo(jan, ex, ey, 3, 3, 0xFFF6C0)
+            inteiro_64 ey = 54 + ((ie * 41) resto 190)
+            desenhar_elipse(jan, ex, ey, 2, 2, 0xFFF6C0)
             ie = ie + 1
     se_não:
         inteiro_64 ic = 0
         enquanto ic menor_que 10:
-            inteiro_64 cx_g = (ic * 110 + 40 - (cam3 / 4) resto 110)
+            inteiro_64 cx_g = (ic * 110 + 40 - ((cam3 / 4) resto 110))
             sistema_desenhar_retângulo(jan, cx_g, 48, 18, 34, 0x1D3557)
             sistema_desenhar_retângulo(jan, cx_g + 4, 82, 10, 18, 0x1D3557)
-            sistema_desenhar_retângulo(jan, cx_g + 5, 52, 8, 24, 0x38BDF8)
-            sistema_desenhar_retângulo(jan, cx_g + 7, 56, 4, 14, 0xBAE6FD)
+            desenhar_degrade_vertical(jan, cx_g + 5, 52, 8, 24, 0xBAE6FD, 0x0284C7, 4)
             ic = ic + 1
 
-    inteiro_64 cor_m1 = 0x4672C2
-    inteiro_64 cor_m2 = 0x6292E2
-    inteiro_64 cor_pico = 0xE6F2FF
+    inteiro_64 cor_m1 = 0x5C86CC
+    inteiro_64 cor_m2 = 0x3F68B0
+    inteiro_64 cor_pico = 0xEAF4FF
     se j.tema igual 2:
-        cor_m1 = 0x6A345A
-        cor_m2 = 0x904868
-        cor_pico = 0xFFD0A0
+        cor_m1 = 0x8A4868
+        cor_m2 = 0x683050
+        cor_pico = 0xFFD8B0
     se_não_se j.tema igual 3:
-        cor_m1 = 0x162244
-        cor_m2 = 0x20325E
+        cor_m1 = 0x22325E
+        cor_m2 = 0x162244
         cor_pico = 0x385898
     se_não_se j.tema igual 5:
-        cor_m1 = 0x28142E
-        cor_m2 = 0x3C1C3E
+        cor_m1 = 0x3C1C3E
+        cor_m2 = 0x28142E
         cor_pico = 0x5C2C4E
 
     se j.tema diferente 4:
@@ -100,35 +111,10 @@ função desenhar_fundo(ponteiro jan, Jogo j) devolve vazio:
         inteiro_64 im = -1
         enquanto im menor_que 3:
             inteiro_64 mx = im * 660 - desloc_mont
-            sistema_desenhar_retângulo(jan, mx + 54, 390, 294, 90, cor_m1)
-            sistema_desenhar_retângulo(jan, mx + 102, 336, 198, 60, cor_m1)
-            sistema_desenhar_retângulo(jan, mx + 150, 294, 102, 48, cor_m2)
-            sistema_desenhar_retângulo(jan, mx + 171, 294, 60, 21, cor_pico)
+            se mx maior_que -330 e mx menor_que 960:
+                desenhar_montanha(jan, mx + 200, 480, 180, 190, cor_m1, cor_m2, cor_pico, 40)
+                desenhar_montanha(jan, mx + 470, 480, 120, 120, cor_m1, cor_m2, cor_pico, 24)
             im = im + 1
-
-    se j.tema igual 4:
-        inteiro_64 desloc_nb = (cam3 / 3) resto 360
-        inteiro_64 inb = -1
-        enquanto inb menor_que 4:
-            inteiro_64 nbx = inb * 360 - desloc_nb
-            sistema_desenhar_retângulo(jan, nbx + 24, 444, 198, 48, 0xDBEAFE)
-            sistema_desenhar_retângulo(jan, nbx + 60, 420, 126, 42, 0xFFFFFF)
-            sistema_desenhar_retângulo(jan, nbx, 474, 246, 102, 0xEFF6FF)
-            inb = inb + 1
-
-    se j.tema igual 5:
-        inteiro_64 desloc_ar = (cam3 / 2) resto 240
-        inteiro_64 iar = -1
-        enquanto iar menor_que 5:
-            inteiro_64 ax_c = iar * 240 - desloc_ar
-            sistema_desenhar_retângulo(jan, ax_c + 24, 240, 24, 240, 0x2E1A36)
-            sistema_desenhar_retângulo(jan, ax_c + 192, 240, 24, 240, 0x2E1A36)
-            sistema_desenhar_retângulo(jan, ax_c + 48, 240, 144, 21, 0x2E1A36)
-            sistema_desenhar_retângulo(jan, ax_c + 108, 300, 18, 42, 0x4A2618)
-            inteiro_64 chama_y = 286 - ((j.quadro / 4) resto 2) * 4
-            sistema_desenhar_retângulo(jan, ax_c + 106, chama_y, 22, 18, 0xEA580C)
-            sistema_desenhar_retângulo(jan, ax_c + 111, chama_y + 4, 12, 12, 0xFACC15)
-            iar = iar + 1
 
     se j.tema igual 1 ou j.tema igual 2:
         inteiro_64 cor_col1 = 0x1A623B
@@ -142,19 +128,22 @@ função desenhar_fundo(ponteiro jan, Jogo j) devolve vazio:
         inteiro_64 i = -1
         enquanto i menor_que 3:
             inteiro_64 cx = i * 540 - desloc_col
-            sistema_desenhar_retângulo(jan, cx + 27, 414, 228, 66, cor_col1)
-            sistema_desenhar_retângulo(jan, cx + 33, 420, 216, 60, cor_col2)
-            sistema_desenhar_retângulo(jan, cx + 63, 372, 156, 48, cor_col1)
-            sistema_desenhar_retângulo(jan, cx + 69, 378, 144, 42, cor_col2)
-            sistema_desenhar_retângulo(jan, cx + 105, 348, 72, 30, cor_col3)
+            se cx maior_que -330 e cx menor_que 960:
+                desenhar_cupula(jan, cx + 150, 480, 180, 88, cor_col1)
+                desenhar_cupula(jan, cx + 154, 480, 172, 80, cor_col2)
+                desenhar_cupula(jan, cx + 130, 480, 110, 58, misturar_cores(cor_col2, cor_col3, 1, 2))
+                desenhar_cupula(jan, cx + 118, 480, 56, 34, cor_col3)
+                desenhar_cupula(jan, cx + 400, 480, 120, 60, cor_col1)
+                desenhar_cupula(jan, cx + 404, 480, 112, 54, cor_col2)
+                desenhar_cupula(jan, cx + 386, 480, 62, 36, misturar_cores(cor_col2, cor_col3, 1, 2))
             i = i + 1
 
     se j.tema diferente 3:
         inteiro_64 cor_nuv = 0xFFFFFF
-        inteiro_64 cor_nuv_s = 0xB0D2FC
+        inteiro_64 cor_nuv_s = 0xC4DCF8
         se j.tema igual 2:
             cor_nuv = 0xFFE6C8
-            cor_nuv_s = 0xD89878
+            cor_nuv_s = 0xE0A888
         se_não_se j.tema igual 5:
             cor_nuv = 0x4E3E66
             cor_nuv_s = 0x2E2242
@@ -162,28 +151,26 @@ função desenhar_fundo(ponteiro jan, Jogo j) devolve vazio:
         inteiro_64 inuv = -1
         enquanto inuv menor_que 4:
             inteiro_64 nx = inuv * 450 - desloc_nuv + 36
-            inteiro_64 ny = 66 + (inuv resto 2) * 42
-            sistema_desenhar_retângulo(jan, nx + 9, ny + 36, 108, 12, cor_nuv_s)
-            sistema_desenhar_retângulo(jan, nx, ny + 18, 126, 24, cor_nuv)
-            sistema_desenhar_retângulo(jan, nx + 18, ny + 6, 87, 33, cor_nuv)
-            sistema_desenhar_retângulo(jan, nx + 36, ny, 48, 12, cor_nuv)
+            inteiro_64 ny = 56 + (inuv resto 2) * 42
+            se nx maior_que -140 e nx menor_que 960:
+                desenhar_nuvem(jan, nx, ny, cor_nuv, cor_nuv_s)
             inuv = inuv + 1
 
     se j.tema diferente 3:
         inteiro_64 asa = ((j.quadro / 8) resto 2) * 3
         inteiro_64 px_p = 960 - ((j.quadro * 3 + cam3 / 4) resto 1020)
-        sistema_desenhar_retângulo(jan, px_p, 132 + asa, 9, 3, 0x203050)
-        sistema_desenhar_retângulo(jan, px_p + 9, 135, 6, 3, 0x203050)
-        sistema_desenhar_retângulo(jan, px_p + 15, 132 + asa, 9, 3, 0x203050)
+        desenhar_elipse(jan, px_p + 6, 133 + asa, 6, 2, 0x203050)
+        desenhar_elipse(jan, px_p + 18, 133 + asa, 6, 2, 0x203050)
+        sistema_desenhar_retângulo(jan, px_p + 10, 134, 4, 3, 0x203050)
 
     se j.tema igual 4:
         inteiro_64 desloc_nb = (cam3 / 3) resto 360
         inteiro_64 inb = -1
         enquanto inb menor_que 4:
             inteiro_64 nbx = inb * 360 - desloc_nb
-            sistema_desenhar_retângulo(jan, nbx + 24, 444, 198, 48, 0xDBEAFE)
-            sistema_desenhar_retângulo(jan, nbx + 60, 420, 126, 42, 0xFFFFFF)
-            sistema_desenhar_retângulo(jan, nbx, 474, 246, 102, 0xEFF6FF)
+            desenhar_elipse(jan, nbx + 120, 478, 150, 30, 0xDBEAFE)
+            desenhar_elipse(jan, nbx + 120, 462, 90, 26, 0xFFFFFF)
+            desenhar_elipse(jan, nbx + 200, 490, 100, 24, 0xEFF6FF)
             inb = inb + 1
 
     se j.tema igual 5:
@@ -191,13 +178,13 @@ função desenhar_fundo(ponteiro jan, Jogo j) devolve vazio:
         inteiro_64 iar = -1
         enquanto iar menor_que 5:
             inteiro_64 ax_c = iar * 240 - desloc_ar
-            sistema_desenhar_retângulo(jan, ax_c + 24, 240, 24, 240, 0x2E1A36)
-            sistema_desenhar_retângulo(jan, ax_c + 192, 240, 24, 240, 0x2E1A36)
-            sistema_desenhar_retângulo(jan, ax_c + 48, 240, 144, 21, 0x2E1A36)
+            desenhar_degrade_vertical(jan, ax_c + 24, 240, 24, 240, 0x3A2446, 0x1E1228, 5)
+            desenhar_degrade_vertical(jan, ax_c + 192, 240, 24, 240, 0x3A2446, 0x1E1228, 5)
+            desenhar_cupula(jan, ax_c + 120, 300, 72, 60, 0x2E1A36)
             sistema_desenhar_retângulo(jan, ax_c + 108, 300, 18, 42, 0x4A2618)
-            inteiro_64 chama_y = 286 - ((j.quadro / 4) resto 2) * 4
-            sistema_desenhar_retângulo(jan, ax_c + 106, chama_y, 22, 18, 0xEA580C)
-            sistema_desenhar_retângulo(jan, ax_c + 111, chama_y + 4, 12, 12, 0xFACC15)
+            inteiro_64 chama_y = 292 - ((j.quadro / 4) resto 2) * 4
+            desenhar_esfera(jan, ax_c + 117, chama_y, 9, 10, 0xEA580C)
+            desenhar_elipse(jan, ax_c + 117, chama_y + 2, 4, 6, 0xFACC15)
             iar = iar + 1
 
     se j.tema igual 1 ou j.tema igual 2:
@@ -205,11 +192,14 @@ função desenhar_fundo(ponteiro jan, Jogo j) devolve vazio:
         inteiro_64 iarb = -1
         enquanto iarb menor_que 3:
             inteiro_64 ax = iarb * 510 - desloc_arb + 276
-            sistema_desenhar_retângulo(jan, ax, 453, 96, 27, 0x1E781E)
-            sistema_desenhar_retângulo(jan, ax + 12, 441, 72, 21, 0x34B434)
-            sistema_desenhar_retângulo(jan, ax + 27, 432, 42, 15, 0x58D858)
-            sistema_desenhar_retângulo(jan, ax + 36, 450, 6, 6, 0xFFE040)
-            sistema_desenhar_retângulo(jan, ax + 60, 447, 6, 6, 0xFF6080)
+            se ax maior_que -120 e ax menor_que 960:
+                inteiro_64 cor_arb = 0x2FA82F
+                se j.tema igual 2:
+                    cor_arb = 0x8A9A2A
+                desenhar_cupula_esfera(jan, ax + 40, 480, 44, 28, cor_arb)
+                desenhar_cupula_esfera(jan, ax + 78, 480, 30, 20, clarear_cor(cor_arb, 8))
+                desenhar_esfera(jan, ax + 34, 460, 3, 3, 0xFFE040)
+                desenhar_esfera(jan, ax + 62, 466, 3, 3, 0xFF6080)
             iarb = iarb + 1
 
 função desenhar_bloco(ponteiro jan, Jogo j, inteiro_64 bx, inteiro_64 by, inteiro_64 cod) devolve vazio:
@@ -244,20 +234,29 @@ função desenhar_bloco(ponteiro jan, Jogo j, inteiro_64 bx, inteiro_64 by, inte
             cor_terra_sombra = 0x302A3C
             cor_relva = 0x625874
             cor_relva_topo = 0x8C82A0
-        sistema_desenhar_retângulo(jan, sx, sy, 48, 48, cor_terra_borda)
-        sistema_desenhar_retângulo(jan, sx + 2, sy + 2, 44, 44, cor_terra)
-        sistema_desenhar_retângulo(jan, sx + 7, sy + 15, 14, 10, cor_terra_sombra)
-        sistema_desenhar_retângulo(jan, sx + 28, sy + 28, 12, 10, cor_terra_sombra)
-        sistema_desenhar_retângulo(jan, sx + 9, sy + 32, 9, 6, cor_terra_sombra)
+        inteiro_64 nivel_terra = by - 10
+        se nivel_terra menor_que 0:
+            nivel_terra = 0
+        se nivel_terra maior_que 1:
+            nivel_terra = 1
+        desenhar_degrade_vertical(jan, sx, sy, 48, 48, misturar_cores(cor_terra, cor_terra_sombra, nivel_terra, 2), misturar_cores(cor_terra, cor_terra_sombra, nivel_terra + 1, 2), 6)
+        inteiro_64 sem = bx * 17 + by * 5
+        desenhar_esfera(jan, sx + 8 + (sem resto 20), sy + 22 + ((sem / 3) resto 10), 5, 3, cor_terra_sombra)
+        desenhar_esfera(jan, sx + 26 + ((sem / 5) resto 12), sy + 34 + ((sem / 7) resto 6), 4, 3, cor_terra_borda)
         se by igual 10:
-            sistema_desenhar_retângulo(jan, sx, sy, 48, 10, cor_relva)
-            sistema_desenhar_retângulo(jan, sx, sy, 48, 4, cor_relva_topo)
-            sistema_desenhar_retângulo(jan, sx + 5, sy + 10, 9, 4, cor_relva)
-            sistema_desenhar_retângulo(jan, sx + 26, sy + 10, 11, 5, cor_relva)
+            desenhar_degrade_vertical(jan, sx, sy, 48, 12, cor_relva_topo, cor_relva, 4)
+            sistema_desenhar_retângulo(jan, sx, sy + 12, 48, 3, cor_terra_borda)
+            inteiro_64 lamina = 0
+            enquanto lamina menor_que 6:
+                inteiro_64 lx = lamina * 8 + ((bx + lamina * 3) resto 4)
+                inteiro_64 lh = 4 + ((bx * (lamina + 1)) resto 4)
+                sistema_desenhar_retângulo(jan, sx + lx, sy + 12, 4, lh, cor_relva)
+                sistema_desenhar_retângulo(jan, sx + lx, sy + 12, 2, lh - 1, misturar_cores(cor_relva, cor_relva_topo, 1, 2))
+                lamina = lamina + 1
             se (j.tema igual 1 ou j.tema igual 2) e (bx resto 5) igual 2 e obter_bloco(j, bx, 9) igual 0:
-                sistema_desenhar_retângulo(jan, sx + 21, sy - 8, 5, 8, 0x2CA82C)
-                sistema_desenhar_retângulo(jan, sx + 18, sy - 14, 12, 6, 0xFFE040)
-                sistema_desenhar_retângulo(jan, sx + 21, sy - 12, 6, 3, 0xFF5050)
+                sistema_desenhar_retângulo(jan, sx + 22, sy - 10, 3, 10, 0x2CA82C)
+                desenhar_esfera(jan, sx + 23, sy - 14, 6, 5, 0xFFE040)
+                desenhar_elipse(jan, sx + 23, sy - 14, 2, 2, 0xFF5050)
     se_não_se cod igual 2:
         inteiro_64 c_tij_b = 0x481400
         inteiro_64 c_tij = 0xC44A18
@@ -279,72 +278,85 @@ função desenhar_bloco(ponteiro jan, Jogo j, inteiro_64 bx, inteiro_64 by, inte
             c_tij_br = 0x725E82
             c_tij_sb = 0x32263C
         sistema_desenhar_retângulo(jan, sx, sy, 48, 48, c_tij_b)
-        sistema_desenhar_retângulo(jan, sx + 2, sy + 2, 44, 44, c_tij)
-        sistema_desenhar_retângulo(jan, sx + 2, sy + 2, 43, 4, c_tij_br)
-        sistema_desenhar_retângulo(jan, sx + 3, sy + 42, 42, 3, c_tij_sb)
-        sistema_desenhar_retângulo(jan, sx, sy + 15, 48, 3, c_tij_b)
-        sistema_desenhar_retângulo(jan, sx, sy + 32, 48, 3, c_tij_b)
-        sistema_desenhar_retângulo(jan, sx + 22, sy, 3, 15, c_tij_b)
-        sistema_desenhar_retângulo(jan, sx + 10, sy + 18, 3, 14, c_tij_b)
-        sistema_desenhar_retângulo(jan, sx + 35, sy + 18, 3, 14, c_tij_b)
-        sistema_desenhar_retângulo(jan, sx + 22, sy + 35, 3, 13, c_tij_b)
+        desenhar_degrade_vertical(jan, sx + 1, sy + 1, 46, 46, c_tij_br, c_tij_sb, 6)
+        inteiro_64 fila = 0
+        enquanto fila menor_que 3:
+            inteiro_64 fy0 = sy + fila * 16
+            sistema_desenhar_retângulo(jan, sx + 1, fy0 + 14, 46, 2, c_tij_b)
+            sistema_desenhar_retângulo(jan, sx + 1, fy0 + 1, 46, 2, clarear_cor(c_tij_br, 25))
+            se (fila resto 2) igual 0:
+                sistema_desenhar_retângulo(jan, sx + 22, fy0, 2, 14, c_tij_b)
+            se_não:
+                sistema_desenhar_retângulo(jan, sx + 10, fy0, 2, 14, c_tij_b)
+                sistema_desenhar_retângulo(jan, sx + 35, fy0, 2, 14, c_tij_b)
+            fila = fila + 1
     se_não_se cod igual 3 ou cod igual 9:
-        inteiro_64 cor_q = 0xF8B800
+        inteiro_64 c_topo_q = 0xFFE066
+        inteiro_64 c_base_q = 0xE59400
         se ((j.quadro / 6) resto 2) igual 1:
-            cor_q = 0xFCE048
-        sistema_desenhar_retângulo(jan, sx, sy, 48, 48, 0x582600)
-        sistema_desenhar_retângulo(jan, sx + 3, sy + 3, 42, 42, cor_q)
-        sistema_desenhar_retângulo(jan, sx + 3, sy + 3, 40, 3, 0xFFF4A8)
-        sistema_desenhar_retângulo(jan, sx + 3, sy + 42, 42, 3, 0xC88000)
-        sistema_desenhar_retângulo(jan, sx + 6, sy + 6, 3, 3, 0x784000)
-        sistema_desenhar_retângulo(jan, sx + 39, sy + 6, 3, 3, 0x784000)
-        sistema_desenhar_retângulo(jan, sx + 6, sy + 39, 3, 3, 0x784000)
-        sistema_desenhar_retângulo(jan, sx + 39, sy + 39, 3, 3, 0x784000)
-        sistema_desenhar_retângulo(jan, sx + 19, sy + 10, 12, 6, 0x9C5800)
-        sistema_desenhar_retângulo(jan, sx + 18, sy + 9, 12, 6, 0x4A2000)
-        sistema_desenhar_retângulo(jan, sx + 27, sy + 15, 6, 9, 0x4A2000)
-        sistema_desenhar_retângulo(jan, sx + 21, sy + 21, 6, 9, 0x4A2000)
-        sistema_desenhar_retângulo(jan, sx + 21, sy + 33, 6, 6, 0x4A2000)
+            c_topo_q = 0xFFF2A0
+            c_base_q = 0xF2AA10
+        sistema_desenhar_retângulo(jan, sx, sy, 48, 48, 0x5A2E00)
+        desenhar_degrade_vertical(jan, sx + 2, sy + 2, 44, 44, c_topo_q, c_base_q, 6)
+        sistema_desenhar_retângulo(jan, sx + 2, sy + 2, 44, 2, 0xFFF9D0)
+        sistema_desenhar_retângulo(jan, sx + 2, sy + 44, 44, 2, 0xB26B00)
+        desenhar_esfera(jan, sx + 8, sy + 8, 3, 3, 0xC27A10)
+        desenhar_esfera(jan, sx + 40, sy + 8, 3, 3, 0xC27A10)
+        desenhar_esfera(jan, sx + 8, sy + 40, 3, 3, 0xC27A10)
+        desenhar_esfera(jan, sx + 40, sy + 40, 3, 3, 0xC27A10)
+        sistema_desenhar_retângulo(jan, sx + 21, sy + 12, 12, 6, 0xB8780C)
+        sistema_desenhar_retângulo(jan, sx + 29, sy + 17, 6, 9, 0xB8780C)
+        sistema_desenhar_retângulo(jan, sx + 23, sy + 23, 6, 9, 0xB8780C)
+        sistema_desenhar_retângulo(jan, sx + 23, sy + 35, 6, 6, 0xB8780C)
+        sistema_desenhar_retângulo(jan, sx + 19, sy + 10, 12, 6, 0x5A2A00)
+        sistema_desenhar_retângulo(jan, sx + 27, sy + 15, 6, 9, 0x5A2A00)
+        sistema_desenhar_retângulo(jan, sx + 21, sy + 21, 6, 9, 0x5A2A00)
+        sistema_desenhar_retângulo(jan, sx + 21, sy + 33, 6, 6, 0x5A2A00)
+        sistema_desenhar_retângulo(jan, sx + 19, sy + 10, 12, 2, 0x8A5410)
     se_não_se cod igual 4:
-        sistema_desenhar_retângulo(jan, sx, sy, 48, 48, 0x382410)
-        sistema_desenhar_retângulo(jan, sx + 3, sy + 3, 42, 42, 0x8C6239)
-        sistema_desenhar_retângulo(jan, sx + 3, sy + 3, 40, 3, 0xA87C50)
-        sistema_desenhar_retângulo(jan, sx + 6, sy + 6, 3, 3, 0x382410)
-        sistema_desenhar_retângulo(jan, sx + 39, sy + 6, 3, 3, 0x382410)
-        sistema_desenhar_retângulo(jan, sx + 6, sy + 39, 3, 3, 0x382410)
-        sistema_desenhar_retângulo(jan, sx + 39, sy + 39, 3, 3, 0x382410)
+        sistema_desenhar_retângulo(jan, sx, sy, 48, 48, 0x2E1C0A)
+        desenhar_degrade_vertical(jan, sx + 2, sy + 2, 44, 44, 0xA67C52, 0x6B4A2A, 6)
+        sistema_desenhar_retângulo(jan, sx + 2, sy + 2, 44, 2, 0xC9A074)
+        sistema_desenhar_retângulo(jan, sx + 2, sy + 44, 44, 2, 0x4A3018)
+        desenhar_esfera(jan, sx + 8, sy + 8, 3, 3, 0x4A3018)
+        desenhar_esfera(jan, sx + 40, sy + 8, 3, 3, 0x4A3018)
+        desenhar_esfera(jan, sx + 8, sy + 40, 3, 3, 0x4A3018)
+        desenhar_esfera(jan, sx + 40, sy + 40, 3, 3, 0x4A3018)
     se_não_se cod igual 5:
         desenhar_moeda_brasao_luso(jan, sx, sy, j.quadro)
     se_não_se cod igual 6 ou cod igual 10:
         booleano tem_esq = bx maior_que 0 e (obter_bloco(j, bx - 1, by) igual 6 ou obter_bloco(j, bx - 1, by) igual 10)
-        booleano tem_dir = bx + 1 menor_que j.largura e (obter_bloco(j, bx + 1, by) igual 6 ou obter_bloco(j, bx + 1, by) igual 10)
         booleano eh_topo = by maior_que 0 e obter_bloco(j, bx, by - 1) diferente 6 e obter_bloco(j, bx, by - 1) diferente 10
-        sistema_desenhar_retângulo(jan, sx, sy, 48, 48, 0x00A800)
-        se não tem_esq:
-            sistema_desenhar_retângulo(jan, sx, sy, 6, 48, 0x004800)
-            sistema_desenhar_retângulo(jan, sx + 9, sy, 12, 48, 0x60F060)
-            sistema_desenhar_retângulo(jan, sx + 24, sy, 6, 48, 0x38C838)
-        se não tem_dir:
-            sistema_desenhar_retângulo(jan, sx + 42, sy, 6, 48, 0x004800)
-            sistema_desenhar_retângulo(jan, sx + 33, sy, 9, 48, 0x007800)
-        se eh_topo:
-            sistema_desenhar_retângulo(jan, sx, sy, 48, 18, 0x00C800)
-            sistema_desenhar_retângulo(jan, sx, sy, 48, 3, 0x004800)
-            sistema_desenhar_retângulo(jan, sx, sy + 15, 48, 3, 0x004800)
-            se não tem_esq:
-                sistema_desenhar_retângulo(jan, sx, sy, 6, 18, 0x004800)
-                sistema_desenhar_retângulo(jan, sx + 9, sy + 3, 12, 12, 0x88FF88)
-            se não tem_dir:
-                sistema_desenhar_retângulo(jan, sx + 42, sy, 6, 18, 0x004800)
-                sistema_desenhar_retângulo(jan, sx + 33, sy + 3, 9, 12, 0x008800)
+        inteiro_64 base_pos = 0
+        se tem_esq:
+            base_pos = 12
+        inteiro_64 faixa = 0
+        enquanto faixa menor_que 12:
+            inteiro_64 pos = base_pos + faixa
+            inteiro_64 cor_t = 0x0B4F1E
+            se pos menor_ou_igual 7:
+                cor_t = misturar_cores(0x0E6B26, 0x8CF09A, pos, 7)
+            se_não:
+                cor_t = misturar_cores(0x8CF09A, 0x0B4F1E, pos - 7, 16)
+            se pos igual 0 ou pos igual 23:
+                cor_t = 0x04280F
+            inteiro_64 fx = sx + faixa * 4
+            se eh_topo:
+                sistema_desenhar_retângulo(jan, fx, sy, 4, 21, clarear_cor(cor_t, 10))
+                sistema_desenhar_retângulo(jan, fx, sy, 4, 3, 0x04280F)
+                sistema_desenhar_retângulo(jan, fx, sy + 18, 4, 3, 0x04280F)
+                sistema_desenhar_retângulo(jan, fx, sy + 21, 4, 27, escurecer_cor(cor_t, 10))
+            se_não:
+                sistema_desenhar_retângulo(jan, fx, sy, 4, 48, cor_t)
+            faixa = faixa + 1
     se_não_se cod igual 7:
-        sistema_desenhar_retângulo(jan, sx + 21, sy, 6, 48, 0xE8E8E8)
-        sistema_desenhar_retângulo(jan, sx + 24, sy, 3, 48, 0xA0A0A0)
+        sistema_desenhar_retângulo(jan, sx + 21, sy, 2, 48, 0xA0A8B0)
+        sistema_desenhar_retângulo(jan, sx + 23, sy, 2, 48, 0xFFFFFF)
+        sistema_desenhar_retângulo(jan, sx + 25, sy, 2, 48, 0xB8C0C8)
         se by igual 4:
-            sistema_desenhar_retângulo(jan, sx + 15, sy - 6, 18, 15, 0xFFD700)
-            sistema_desenhar_retângulo(jan, sx + 18, sy - 3, 6, 6, 0xFFF8DC)
+            desenhar_esfera(jan, sx + 24, sy - 4, 8, 8, 0xFFD700)
             inteiro_64 fy = j.altura_bandeira * 3
-            sistema_desenhar_retângulo(jan, sx + 27, fy, 48, 36, 0x0D9488)
+            desenhar_degrade_vertical(jan, sx + 27, fy, 48, 36, 0x14B8A6, 0x0B6B62, 5)
             sistema_desenhar_retângulo(jan, sx + 27, fy, 48, 4, 0x22C55E)
             desenhar_brasao_lusocodigo(jan, sx + 37, fy + 2)
     se_não_se cod igual 8:
@@ -368,9 +380,10 @@ função desenhar_bloco(ponteiro jan, Jogo j, inteiro_64 bx, inteiro_64 by, inte
             c_ped_br = 0x7A728E
             c_ped_in = 0x5E5670
         sistema_desenhar_retângulo(jan, sx, sy, 48, 48, c_ped_b)
-        sistema_desenhar_retângulo(jan, sx + 3, sy + 3, 42, 42, c_ped)
-        sistema_desenhar_retângulo(jan, sx + 3, sy + 3, 39, 3, c_ped_br)
-        sistema_desenhar_retângulo(jan, sx + 12, sy + 12, 24, 24, c_ped_in)
+        desenhar_degrade_vertical(jan, sx + 2, sy + 2, 44, 44, c_ped_br, c_ped, 6)
+        sistema_desenhar_retângulo(jan, sx + 12, sy + 12, 24, 24, c_ped_b)
+        desenhar_degrade_vertical(jan, sx + 13, sy + 13, 22, 22, c_ped, c_ped_in, 4)
+        sistema_desenhar_retângulo(jan, sx + 13, sy + 13, 22, 2, c_ped_br)
 
 função desenhar_lava_fortaleza(ponteiro jan, Jogo j, inteiro_64 bx_ini, inteiro_64 bx_fim) devolve vazio:
     se j.tema diferente 5:
@@ -381,10 +394,9 @@ função desenhar_lava_fortaleza(ponteiro jan, Jogo j, inteiro_64 bx_ini, inteir
         se obter_bloco(j, bx, 11) igual 0:
             inteiro_64 sx = bx * 48 - j.camara_x * 3
             se sx + 48 maior_ou_igual 0 e sx menor_ou_igual 960:
-                sistema_desenhar_retângulo(jan, sx, 510, 48, 66, 0x991B1B)
-                sistema_desenhar_retângulo(jan, sx, 498 + onda, 48, 18, 0xEA580C)
-                sistema_desenhar_retângulo(jan, sx + 4, 495 + onda, 16, 6, 0xFACC15)
-                sistema_desenhar_retângulo(jan, sx + 28, 498 - onda, 14, 6, 0xFACC15)
+                desenhar_degrade_vertical(jan, sx, 498 + onda, 48, 78 - onda, 0xFB923C, 0x7F1D1D, 6)
+                desenhar_elipse(jan, sx + 12, 498 + onda, 12, 4, 0xFACC15)
+                desenhar_elipse(jan, sx + 36, 500 - onda, 9, 3, 0xFDE68A)
         bx = bx + 1
 
 função desenhar_castelo(ponteiro jan, Jogo j) devolve vazio:
@@ -467,13 +479,11 @@ função desenhar_efeitos(ponteiro jan, Jogo j) devolve vazio:
     se j.efeito_moeda.ativo:
         inteiro_64 mx = (j.efeito_moeda.x - j.camara_x) * 3
         inteiro_64 my = j.efeito_moeda.y * 3
-        sistema_desenhar_retângulo(jan, mx - 2, my, 16, 20, 0x0B4B3C)
-        sistema_desenhar_retângulo(jan, mx, my + 2, 12, 14, 0xE5B94E)
-        sistema_desenhar_retângulo(jan, mx + 2, my + 4, 8, 10, 0x0D9488)
+        desenhar_esfera(jan, mx + 6, my + 10, 8, 11, 0xE5B94E)
+        desenhar_elipse(jan, mx + 6, my + 10, 4, 7, 0x0D9488)
 
     para_cada Particula p em j.particulas:
         se p.ativa:
             inteiro_64 px = (p.x - j.camara_x) * 3
-            sistema_desenhar_retângulo(jan, px, p.y * 3, 12, 12, p.cor)
-            sistema_desenhar_retângulo(jan, px, p.y * 3, 6, 6, 0xFFFFFF)
+            desenhar_esfera(jan, px + 6, p.y * 3 + 6, 6, 6, p.cor)
 

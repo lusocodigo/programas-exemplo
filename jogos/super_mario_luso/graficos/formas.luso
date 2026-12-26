@@ -1,0 +1,118 @@
+; ============================================================================
+; Módulo Gráfico: Formas Suaves, Degradês e Sombreado — Super Mário Luso 2D
+; ============================================================================
+; Primitivas construídas sobre o retângulo do sistema: elipses por linhas,
+; degradês, mistura de cores e formas espelhadas para os personagens.
+
+função raiz_inteira(inteiro_64 n) devolve inteiro_64:
+    se n menor_ou_igual 0:
+        devolver 0
+    inteiro_64 x = n
+    inteiro_64 y = (x + 1) / 2
+    enquanto y menor_que x:
+        x = y
+        y = (x + n / x) / 2
+    devolver x
+
+função canal_cor(inteiro_64 cor, inteiro_64 posicao) devolve inteiro_64:
+    se posicao igual 0:
+        devolver (cor / 65536) resto 256
+    se posicao igual 1:
+        devolver (cor / 256) resto 256
+    devolver cor resto 256
+
+função misturar_cores(inteiro_64 c1, inteiro_64 c2, inteiro_64 t, inteiro_64 total) devolve inteiro_64:
+    se total menor_ou_igual 0:
+        devolver c1
+    inteiro_64 r1 = canal_cor(c1, 0)
+    inteiro_64 g1 = canal_cor(c1, 1)
+    inteiro_64 b1 = canal_cor(c1, 2)
+    inteiro_64 r = r1 + ((canal_cor(c2, 0) - r1) * t) / total
+    inteiro_64 g = g1 + ((canal_cor(c2, 1) - g1) * t) / total
+    inteiro_64 b = b1 + ((canal_cor(c2, 2) - b1) * t) / total
+    devolver r * 65536 + g * 256 + b
+
+função clarear_cor(inteiro_64 cor, inteiro_64 percentagem) devolve inteiro_64:
+    devolver misturar_cores(cor, 0xFFFFFF, percentagem, 100)
+
+função escurecer_cor(inteiro_64 cor, inteiro_64 percentagem) devolve inteiro_64:
+    devolver misturar_cores(cor, 0x000000, percentagem, 100)
+
+função desenhar_degrade_vertical(ponteiro jan, inteiro_64 x, inteiro_64 y, inteiro_64 w, inteiro_64 h, inteiro_64 c1, inteiro_64 c2, inteiro_64 faixas) devolve vazio:
+    inteiro_64 i = 0
+    enquanto i menor_que faixas:
+        inteiro_64 ya = y + (h * i) / faixas
+        inteiro_64 yb = y + (h * (i + 1)) / faixas
+        sistema_desenhar_retângulo(jan, x, ya, w, yb - ya, misturar_cores(c1, c2, i, faixas - 1))
+        i = i + 1
+
+função passo_linhas(inteiro_64 raio_y) devolve inteiro_64:
+    se raio_y menor_ou_igual 12:
+        devolver 1
+    se raio_y menor_ou_igual 40:
+        devolver 2
+    devolver 3
+
+função desenhar_elipse(ponteiro jan, inteiro_64 cx, inteiro_64 cy, inteiro_64 rx, inteiro_64 ry, inteiro_64 cor) devolve vazio:
+    se rx menor_ou_igual 0 ou ry menor_ou_igual 0:
+        devolver
+    inteiro_64 passo = passo_linhas(ry)
+    inteiro_64 dy = 0 - ry
+    enquanto dy menor_ou_igual ry:
+        inteiro_64 s = raiz_inteira((ry * ry - dy * dy) * 1024)
+        inteiro_64 meia = (rx * s) / (ry * 32)
+        se meia maior_que 0:
+            sistema_desenhar_retângulo(jan, cx - meia, cy + dy, meia * 2, passo, cor)
+        dy = dy + passo
+
+função desenhar_cupula(ponteiro jan, inteiro_64 cx, inteiro_64 base_y, inteiro_64 rx, inteiro_64 ry, inteiro_64 cor) devolve vazio:
+    se rx menor_ou_igual 0 ou ry menor_ou_igual 0:
+        devolver
+    inteiro_64 passo = passo_linhas(ry)
+    inteiro_64 dy = 0 - ry
+    enquanto dy menor_ou_igual 0:
+        inteiro_64 s = raiz_inteira((ry * ry - dy * dy) * 1024)
+        inteiro_64 meia = (rx * s) / (ry * 32)
+        se meia maior_que 0:
+            sistema_desenhar_retângulo(jan, cx - meia, base_y + dy, meia * 2, passo, cor)
+        dy = dy + passo
+
+função desenhar_esfera(ponteiro jan, inteiro_64 cx, inteiro_64 cy, inteiro_64 rx, inteiro_64 ry, inteiro_64 cor) devolve vazio:
+    desenhar_elipse(jan, cx, cy, rx, ry, escurecer_cor(cor, 55))
+    desenhar_elipse(jan, cx, cy, rx - 1, ry - 1, escurecer_cor(cor, 20))
+    desenhar_elipse(jan, cx - rx / 6, cy - ry / 5, (rx * 3) / 4, (ry * 3) / 4, cor)
+    desenhar_elipse(jan, cx - rx / 3, cy - ry / 2, rx / 4 + 1, ry / 5 + 1, clarear_cor(cor, 55))
+
+função desenhar_cupula_esfera(ponteiro jan, inteiro_64 cx, inteiro_64 base_y, inteiro_64 rx, inteiro_64 ry, inteiro_64 cor) devolve vazio:
+    desenhar_cupula(jan, cx, base_y, rx, ry, escurecer_cor(cor, 55))
+    desenhar_cupula(jan, cx, base_y, rx - 1, ry - 1, escurecer_cor(cor, 20))
+    desenhar_cupula(jan, cx - rx / 6, base_y, (rx * 4) / 5, (ry * 4) / 5, cor)
+    desenhar_elipse(jan, cx - rx / 3, base_y - (ry * 2) / 3, rx / 4 + 1, ry / 6 + 1, clarear_cor(cor, 55))
+
+função coordenada_esp(inteiro_64 sx, inteiro_64 dir, inteiro_64 x) devolve inteiro_64:
+    se dir menor_que 0:
+        devolver sx + 36 - x
+    devolver sx + x
+
+função retangulo_esp(ponteiro jan, inteiro_64 sx, inteiro_64 dir, inteiro_64 x, inteiro_64 y, inteiro_64 w, inteiro_64 h, inteiro_64 cor) devolve vazio:
+    inteiro_64 x0 = sx + x
+    se dir menor_que 0:
+        x0 = sx + 36 - x - w
+    sistema_desenhar_retângulo(jan, x0, y, w, h, cor)
+
+função elipse_esp(ponteiro jan, inteiro_64 sx, inteiro_64 dir, inteiro_64 cx, inteiro_64 cy, inteiro_64 rx, inteiro_64 ry, inteiro_64 cor) devolve vazio:
+    desenhar_elipse(jan, coordenada_esp(sx, dir, cx), cy, rx, ry, cor)
+
+função esfera_esp(ponteiro jan, inteiro_64 sx, inteiro_64 dir, inteiro_64 cx, inteiro_64 cy, inteiro_64 rx, inteiro_64 ry, inteiro_64 cor) devolve vazio:
+    desenhar_esfera(jan, coordenada_esp(sx, dir, cx), cy, rx, ry, cor)
+
+função desenhar_montanha(ponteiro jan, inteiro_64 cx, inteiro_64 base_y, inteiro_64 meia, inteiro_64 altura, inteiro_64 cor, inteiro_64 cor_sombra, inteiro_64 cor_neve, inteiro_64 altura_neve) devolve vazio:
+    inteiro_64 y = 0
+    enquanto y menor_que altura:
+        inteiro_64 w = (meia * y) / altura
+        inteiro_64 ya = base_y - altura + y
+        sistema_desenhar_retângulo(jan, cx - w, ya, w + 1, 3, cor)
+        sistema_desenhar_retângulo(jan, cx, ya, w + 1, 3, cor_sombra)
+        se y menor_que altura_neve:
+            sistema_desenhar_retângulo(jan, cx - w, ya, w + w + 1, 3, cor_neve)
+        y = y + 3

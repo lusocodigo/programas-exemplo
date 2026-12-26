@@ -1,6 +1,7 @@
 ; ============================================================================
 ; Módulo Gráfico: Sprites dos Personagens e Poderes — Super Mário Luso 2D
 ; ============================================================================
+; Personagens construídos com esferas sombreadas, elipses e degradês.
 
 função desenhar_mario(ponteiro jan, inteiro_64 sx, inteiro_64 sy, inteiro_64 h, inteiro_64 dir, booleano no_chao, inteiro_64 vx, inteiro_64 quadro, inteiro_64 poder, inteiro_64 tempo_estrela, booleano agachado, booleano olhar_cima, booleano olhar_baixo, booleano travar, inteiro_64 tempo_transformar, inteiro_64 tempo_disparo, booleano no_mastro, booleano segurando_casco) devolve vazio:
     se tempo_transformar maior_que 0 e (tempo_transformar resto 4) igual 1:
@@ -18,117 +19,23 @@ função desenhar_mario(ponteiro jan, inteiro_64 sx, inteiro_64 sy, inteiro_64 h
     se olhar_baixo ou agachado:
         dy_rosto = 3
 
-    ; Paleta dinâmica: Normal/Super, Mário de Fogo (poder==2) ou Estrela cintilante.
-    inteiro_64 c_bone_esc = 0x5A0A0A
-    inteiro_64 c_bone = 0xD81C1C
-    inteiro_64 c_bone_brilho = 0xFF8888
-    inteiro_64 c_jard_esc = 0x0A2E78
-    inteiro_64 c_jard = 0x1652C8
-    inteiro_64 c_jard_claro = 0x226CE8
-
+    ; Paleta: Mário normal, Mário de Fogo ou estrela cintilante.
+    inteiro_64 c_roupa = 0xDC2626
+    inteiro_64 c_jard = 0x1D4ED8
     se poder igual 2:
-        c_bone_esc = 0x94A3B8
-        c_bone = 0xF8FAFC
-        c_bone_brilho = 0xFFFFFF
-        c_jard_esc = 0x7A0C0C
-        c_jard = 0xC81818
-        c_jard_claro = 0xE82828
-
+        c_roupa = 0xF8FAFC
+        c_jard = 0xDC2626
     se tempo_estrela maior_que 0:
         inteiro_64 est = (quadro / 2) resto 3
         se est igual 0:
-            c_bone = 0xFFD700
-            c_jard = 0x22C55E
-            c_jard_claro = 0x4ADE80
+            c_roupa = 0xFFD700
+            c_jard = 0x16A34A
         se_não_se est igual 1:
-            c_bone = 0x38BDF8
-            c_jard = 0xE82424
-            c_jard_claro = 0xFF6060
+            c_roupa = 0x38BDF8
+            c_jard = 0xDC2626
         se_não:
-            c_bone = 0xFFFFFF
+            c_roupa = 0xFFFFFF
             c_jard = 0xF59E0B
-            c_jard_claro = 0xFCD34D
-
-    ; 1. Boné arredondado em camadas de 1px com contorno escuro, degradê e brilho.
-    sistema_desenhar_retângulo(jan, sx + 12, sy - 4, 12, 1, 0x380808)
-    sistema_desenhar_retângulo(jan, sx + 9, sy - 3, 18, 1, 0x380808)
-    sistema_desenhar_retângulo(jan, sx + 7, sy - 2, 22, 2, 0x380808)
-    sistema_desenhar_retângulo(jan, sx + 5, sy, 26, 2, 0x380808)
-    sistema_desenhar_retângulo(jan, sx + 3, sy + 2, 30, 8, c_bone_esc)
-    sistema_desenhar_retângulo(jan, sx + 12, sy - 3, 12, 1, c_bone)
-    sistema_desenhar_retângulo(jan, sx + 9, sy - 2, 18, 2, c_bone)
-    sistema_desenhar_retângulo(jan, sx + 7, sy, 22, 2, c_bone)
-    sistema_desenhar_retângulo(jan, sx + 5, sy + 2, 26, 6, c_bone)
-    sistema_desenhar_retângulo(jan, sx + 9, sy - 1, 10, 2, c_bone_brilho)
-
-    ; Emblema oval branco com M vermelho.
-    sistema_desenhar_retângulo(jan, sx + 14, sy + 1, 8, 7, 0xFFFFFF)
-    sistema_desenhar_retângulo(jan, sx + 13, sy + 2, 10, 5, 0xFFFFFF)
-    sistema_desenhar_retângulo(jan, sx + 15, sy + 2, 1, 5, 0xD81C1C)
-    sistema_desenhar_retângulo(jan, sx + 16, sy + 3, 1, 2, 0xD81C1C)
-    sistema_desenhar_retângulo(jan, sx + 17, sy + 4, 2, 1, 0xD81C1C)
-    sistema_desenhar_retângulo(jan, sx + 19, sy + 3, 1, 2, 0xD81C1C)
-    sistema_desenhar_retângulo(jan, sx + 20, sy + 2, 1, 5, 0xD81C1C)
-
-    ; Pala arredondada e sombra na testa.
-    se dir maior_ou_igual 0:
-        sistema_desenhar_retângulo(jan, sx + 13, sy + 9, 25, 2, c_bone_esc)
-        sistema_desenhar_retângulo(jan, sx + 14, sy + 8, 23, 2, c_bone)
-        sistema_desenhar_retângulo(jan, sx + 15, sy + 7, 20, 1, c_bone_brilho)
-        sistema_desenhar_retângulo(jan, sx + 14, sy + 11, 20, 1, 0x9C6B42)
-    se_não:
-        sistema_desenhar_retângulo(jan, sx - 2, sy + 9, 25, 2, c_bone_esc)
-        sistema_desenhar_retângulo(jan, sx - 1, sy + 8, 23, 2, c_bone)
-        sistema_desenhar_retângulo(jan, sx + 1, sy + 7, 20, 1, c_bone_brilho)
-        sistema_desenhar_retângulo(jan, sx + 2, sy + 11, 20, 1, 0x9C6B42)
-
-    ; 2. Rosto esculpido com bochecha rosada, orelha, cabelo, olho detalhado e bigode.
-    sistema_desenhar_retângulo(jan, sx + 5, sy + 11, 26, 13, 0xA87246)
-    sistema_desenhar_retângulo(jan, sx + 7, sy + 23, 22, 2, 0xA87246)
-    sistema_desenhar_retângulo(jan, sx + 6, sy + 12, 24, 11, 0xFAD0A0)
-    sistema_desenhar_retângulo(jan, sx + 8, sy + 22, 20, 2, 0xE8B484)
-    sistema_desenhar_retângulo(jan, sx + 11, sy + 13, 16, 8, 0xFFE0BA)
-
-    se dir maior_ou_igual 0:
-        sistema_desenhar_retângulo(jan, sx + 3, sy + 11, 7, 9, 0x3E1A06)
-        sistema_desenhar_retângulo(jan, sx + 9, sy + 12, 3, 7, 0x4E2208)
-        sistema_desenhar_retângulo(jan, sx + 4, sy + 15, 5, 5, 0xFAD0A0)
-        sistema_desenhar_retângulo(jan, sx + 5, sy + 16, 2, 3, 0xD49A68)
-        sistema_desenhar_retângulo(jan, sx + 12, sy + 18, 3, 2, 0xF4A498)
-        sistema_desenhar_retângulo(jan, sx + 19, sy + 12 + dy_rosto, 6, 7, 0x4A2610)
-        sistema_desenhar_retângulo(jan, sx + 20, sy + 12 + dy_rosto, 5, 6, 0xFFFFFF)
-        sistema_desenhar_retângulo(jan, sx + 22, sy + 13 + dy_rosto, 3, 5, 0x1E68E0)
-        sistema_desenhar_retângulo(jan, sx + 23, sy + 14 + dy_rosto, 2, 3, 0x0A0E18)
-        sistema_desenhar_retângulo(jan, sx + 22, sy + 13 + dy_rosto, 1, 1, 0xFFFFFF)
-        sistema_desenhar_retângulo(jan, sx + 26, sy + 15 + dy_rosto, 9, 7, 0xC88E5C)
-        sistema_desenhar_retângulo(jan, sx + 27, sy + 15 + dy_rosto, 8, 6, 0xFAD0A0)
-        sistema_desenhar_retângulo(jan, sx + 29, sy + 16 + dy_rosto, 4, 3, 0xFFE8CE)
-        sistema_desenhar_retângulo(jan, sx + 16, sy + 20, 15, 2, 0x361404)
-        sistema_desenhar_retângulo(jan, sx + 18, sy + 22, 12, 2, 0x361404)
-        sistema_desenhar_retângulo(jan, sx + 15, sy + 19, 3, 2, 0x4A2008)
-    se_não:
-        sistema_desenhar_retângulo(jan, sx + 26, sy + 11, 7, 9, 0x3E1A06)
-        sistema_desenhar_retângulo(jan, sx + 24, sy + 12, 3, 7, 0x4E2208)
-        sistema_desenhar_retângulo(jan, sx + 27, sy + 15, 5, 5, 0xFAD0A0)
-        sistema_desenhar_retângulo(jan, sx + 29, sy + 16, 2, 3, 0xD49A68)
-        sistema_desenhar_retângulo(jan, sx + 21, sy + 18, 3, 2, 0xF4A498)
-        sistema_desenhar_retângulo(jan, sx + 11, sy + 12 + dy_rosto, 6, 7, 0x4A2610)
-        sistema_desenhar_retângulo(jan, sx + 11, sy + 12 + dy_rosto, 5, 6, 0xFFFFFF)
-        sistema_desenhar_retângulo(jan, sx + 11, sy + 13 + dy_rosto, 3, 5, 0x1E64D8)
-        sistema_desenhar_retângulo(jan, sx + 11, sy + 14 + dy_rosto, 2, 3, 0x0A0E18)
-        sistema_desenhar_retângulo(jan, sx + 12, sy + 13 + dy_rosto, 1, 1, 0xFFFFFF)
-        sistema_desenhar_retângulo(jan, sx + 1, sy + 15 + dy_rosto, 9, 7, 0xC88E5C)
-        sistema_desenhar_retângulo(jan, sx + 1, sy + 15 + dy_rosto, 8, 6, 0xFAD0A0)
-        sistema_desenhar_retângulo(jan, sx + 3, sy + 16 + dy_rosto, 4, 3, 0xFFE8CE)
-        sistema_desenhar_retângulo(jan, sx + 5, sy + 20, 15, 2, 0x361404)
-        sistema_desenhar_retângulo(jan, sx + 6, sy + 22, 12, 2, 0x361404)
-        sistema_desenhar_retângulo(jan, sx + 18, sy + 19, 3, 2, 0x4A2008)
-
-    ; 3. Camisola, luvas arredondadas com linha de dedos e jardineiras.
-    inteiro_64 corpo_h = h_ef - 33
-    sistema_desenhar_retângulo(jan, sx + 3, sy + 25, 30, corpo_h, c_bone_esc)
-    sistema_desenhar_retângulo(jan, sx + 4, sy + 25, 28, corpo_h - 1, c_bone)
-    sistema_desenhar_retângulo(jan, sx + 12, sy + 25, 12, 2, c_bone_brilho)
 
     inteiro_64 passo = 0
     se vx diferente 0:
@@ -138,342 +45,201 @@ função desenhar_mario(ponteiro jan, inteiro_64 sx, inteiro_64 sy, inteiro_64 h
         se_não_se fase igual 3:
             passo = -3
 
+    ; Botas.
+    esfera_esp(jan, sx, dir, 9 - passo, sy + h_ef - 4, 8, 4, 0x6B3410)
+    esfera_esp(jan, sx, dir, 27 + passo, sy + h_ef - 4, 8, 4, 0x6B3410)
+
+    ; Camisola e jardineiras com degradê.
+    inteiro_64 y_corpo = sy + 27
+    inteiro_64 h_corpo = h_ef - 36
+    se h_corpo menor_que 4:
+        h_corpo = 4
+    sistema_desenhar_retângulo(jan, sx + 6, y_corpo, 24, h_corpo + 2, escurecer_cor(c_roupa, 35))
+    desenhar_degrade_vertical(jan, sx + 7, y_corpo, 22, h_corpo + 2, clarear_cor(c_jard, 20), escurecer_cor(c_jard, 25), 4)
+    desenhar_elipse(jan, sx + 18, y_corpo + 1, 13, 5, escurecer_cor(c_roupa, 30))
+    desenhar_elipse(jan, sx + 18, y_corpo, 12, 4, c_roupa)
+    desenhar_esfera(jan, sx + 11, y_corpo + 4, 2, 2, 0xFFD43B)
+    desenhar_esfera(jan, sx + 25, y_corpo + 4, 2, 2, 0xFFD43B)
+    sistema_desenhar_retângulo(jan, sx + 9, y_corpo - 2, 4, 6, c_jard)
+    sistema_desenhar_retângulo(jan, sx + 23, y_corpo - 2, 4, 6, c_jard)
+
+    ; Cabelo, orelha, rosto, nariz, olho e bigode.
+    elipse_esp(jan, sx, dir, 9, sy + 16, 6, 7, 0x3B1D0A)
+    esfera_esp(jan, sx, dir, 8, sy + 19, 3, 4, 0xF2B98C)
+    esfera_esp(jan, sx, dir, 19, sy + 17, 12, 10, 0xF8C99A)
+    esfera_esp(jan, sx, dir, 31, sy + 20 + dy_rosto / 2, 5, 4, 0xF4B58A)
+    elipse_esp(jan, sx, dir, 25, sy + 15 + dy_rosto, 3, 4, 0xFFFFFF)
+    elipse_esp(jan, sx, dir, 26, sy + 16 + dy_rosto, 2, 3, 0x2563EB)
+    elipse_esp(jan, sx, dir, 27, sy + 16 + dy_rosto, 1, 2, 0x0B1020)
+    retangulo_esp(jan, sx, dir, 24, sy + 13 + dy_rosto, 1, 1, 0xFFFFFF)
+    elipse_esp(jan, sx, dir, 26, sy + 24, 8, 3, 0x2B1206)
+    elipse_esp(jan, sx, dir, 18, sy + 25, 5, 2, 0x2B1206)
+
+    ; Boné com cúpula sombreada, pala e emblema.
+    desenhar_esfera(jan, sx + 18, sy + 3, 15, 9, c_roupa)
+    elipse_esp(jan, sx, dir, 27, sy + 11, 11, 3, escurecer_cor(c_roupa, 45))
+    elipse_esp(jan, sx, dir, 27, sy + 10, 10, 2, c_roupa)
+    elipse_esp(jan, sx, dir, 24, sy + 9, 5, 1, clarear_cor(c_roupa, 45))
+    desenhar_elipse(jan, sx + 18, sy + 1, 6, 5, 0xFFFFFF)
+    sistema_desenhar_retângulo(jan, sx + 15, sy - 1, 1, 5, 0xD81C1C)
+    sistema_desenhar_retângulo(jan, sx + 21, sy - 1, 1, 5, 0xD81C1C)
+    sistema_desenhar_retângulo(jan, sx + 16, sy - 1, 1, 2, 0xD81C1C)
+    sistema_desenhar_retângulo(jan, sx + 20, sy - 1, 1, 2, 0xD81C1C)
+    sistema_desenhar_retângulo(jan, sx + 17, sy + 1, 1, 2, 0xD81C1C)
+    sistema_desenhar_retângulo(jan, sx + 19, sy + 1, 1, 2, 0xD81C1C)
+    sistema_desenhar_retângulo(jan, sx + 18, sy + 2, 1, 2, 0xD81C1C)
+
+    ; Braços e luvas conforme a ação.
     se no_mastro:
-        sistema_desenhar_retângulo(jan, sx + 28, sy + 22, 8, 6, 0xFFFFFF)
-        sistema_desenhar_retângulo(jan, sx + 28, sy + 29, 8, 6, 0xDCE6F2)
+        desenhar_esfera(jan, sx + 33, sy + 27, 4, 4, 0xFFFFFF)
+        desenhar_esfera(jan, sx + 33, sy + 34, 4, 4, 0xFFFFFF)
     se_não_se segurando_casco:
-        se dir maior_ou_igual 0:
-            sistema_desenhar_retângulo(jan, sx + 28, sy + 26, 12, 6, c_bone)
-            sistema_desenhar_retângulo(jan, sx + 37, sy + 25, 7, 7, 0xFFFFFF)
-        se_não:
-            sistema_desenhar_retângulo(jan, sx - 4, sy + 26, 12, 6, c_bone)
-            sistema_desenhar_retângulo(jan, sx - 8, sy + 25, 7, 7, 0xFFFFFF)
+        esfera_esp(jan, sx, dir, 31, sy + 30, 6, 4, c_roupa)
+        esfera_esp(jan, sx, dir, 40, sy + 30, 4, 4, 0xFFFFFF)
     se_não_se tempo_disparo maior_que 0:
-        se dir maior_ou_igual 0:
-            sistema_desenhar_retângulo(jan, sx + 30, sy + 26, 9, 6, c_bone)
-            sistema_desenhar_retângulo(jan, sx + 36, sy + 25, 7, 7, 0xFFFFFF)
-        se_não:
-            sistema_desenhar_retângulo(jan, sx - 3, sy + 26, 9, 6, c_bone)
-            sistema_desenhar_retângulo(jan, sx - 7, sy + 25, 7, 7, 0xFFFFFF)
+        esfera_esp(jan, sx, dir, 31, sy + 30, 6, 4, c_roupa)
+        esfera_esp(jan, sx, dir, 39, sy + 30, 4, 4, 0xFFFFFF)
     se_não_se travar:
-        se dir maior_ou_igual 0:
-            sistema_desenhar_retângulo(jan, sx - 3, sy + 25, 8, 7, 0xFFFFFF)
-        se_não:
-            sistema_desenhar_retângulo(jan, sx + 31, sy + 25, 8, 7, 0xFFFFFF)
+        esfera_esp(jan, sx, dir, 1, sy + 29, 4, 4, 0xFFFFFF)
     se_não_se não no_chao:
-        se dir maior_ou_igual 0:
-            sistema_desenhar_retângulo(jan, sx + 28, sy + 15, 8, 11, c_bone)
-            sistema_desenhar_retângulo(jan, sx + 29, sy + 10, 7, 6, 0xDCE6F2)
-            sistema_desenhar_retângulo(jan, sx + 30, sy + 11, 5, 4, 0xFFFFFF)
-            sistema_desenhar_retângulo(jan, sx - 1, sy + 27, 6, 7, 0xDCE6F2)
-            sistema_desenhar_retângulo(jan, sx, sy + 28, 4, 5, 0xFFFFFF)
-        se_não:
-            sistema_desenhar_retângulo(jan, sx, sy + 15, 8, 11, c_bone)
-            sistema_desenhar_retângulo(jan, sx, sy + 10, 7, 6, 0xDCE6F2)
-            sistema_desenhar_retângulo(jan, sx + 1, sy + 11, 5, 4, 0xFFFFFF)
-            sistema_desenhar_retângulo(jan, sx + 31, sy + 27, 6, 7, 0xDCE6F2)
-            sistema_desenhar_retângulo(jan, sx + 32, sy + 28, 4, 5, 0xFFFFFF)
+        esfera_esp(jan, sx, dir, 32, sy + 21, 4, 7, c_roupa)
+        esfera_esp(jan, sx, dir, 33, sy + 12, 4, 4, 0xFFFFFF)
+        esfera_esp(jan, sx, dir, 2, sy + 31, 4, 4, 0xFFFFFF)
     se_não:
-        sistema_desenhar_retângulo(jan, sx + passo / 2, sy + 28, 6, 8, 0xB8C6DC)
-        sistema_desenhar_retângulo(jan, sx + 1 + passo / 2, sy + 29, 4, 6, 0xFFFFFF)
-        sistema_desenhar_retângulo(jan, sx + 30 - passo / 2, sy + 28, 6, 8, 0xB8C6DC)
-        sistema_desenhar_retângulo(jan, sx + 31 - passo / 2, sy + 29, 4, 6, 0xFFFFFF)
-
-    sistema_desenhar_retângulo(jan, sx + 6, sy + 29, 24, corpo_h - 3, c_jard_esc)
-    sistema_desenhar_retângulo(jan, sx + 7, sy + 30, 22, corpo_h - 5, c_jard)
-    sistema_desenhar_retângulo(jan, sx + 9, sy + 31, 18, corpo_h - 7, c_jard_claro)
-    sistema_desenhar_retângulo(jan, sx + 9, sy + 25, 4, 6, c_jard_claro)
-    sistema_desenhar_retângulo(jan, sx + 23, sy + 25, 4, 6, c_jard_claro)
-    sistema_desenhar_retângulo(jan, sx + 9, sy + 30, 5, 5, 0xB87E00)
-    sistema_desenhar_retângulo(jan, sx + 10, sy + 31, 3, 3, 0xFFE248)
-    sistema_desenhar_retângulo(jan, sx + 10, sy + 31, 1, 1, 0xFFFFFF)
-    sistema_desenhar_retângulo(jan, sx + 22, sy + 30, 5, 5, 0xB87E00)
-    sistema_desenhar_retângulo(jan, sx + 23, sy + 31, 3, 3, 0xFFE248)
-    sistema_desenhar_retângulo(jan, sx + 23, sy + 31, 1, 1, 0xFFFFFF)
-
-    ; 4. Botas arredondadas com sola e brilho.
-    sistema_desenhar_retângulo(jan, sx + 3 - passo, sy + h_ef - 9, 12, 9, 0x280E04)
-    sistema_desenhar_retângulo(jan, sx + 2 - passo, sy + h_ef - 7, 14, 7, 0x280E04)
-    sistema_desenhar_retângulo(jan, sx + 4 - passo, sy + h_ef - 8, 10, 5, 0x6E3212)
-    sistema_desenhar_retângulo(jan, sx + 5 - passo, sy + h_ef - 7, 5, 2, 0xAD5E30)
-    sistema_desenhar_retângulo(jan, sx + 21 + passo, sy + h_ef - 9, 12, 9, 0x280E04)
-    sistema_desenhar_retângulo(jan, sx + 20 + passo, sy + h_ef - 7, 14, 7, 0x280E04)
-    sistema_desenhar_retângulo(jan, sx + 22 + passo, sy + h_ef - 8, 10, 5, 0x6E3212)
-    sistema_desenhar_retângulo(jan, sx + 23 + passo, sy + h_ef - 7, 5, 2, 0xAD5E30)
+        desenhar_esfera(jan, sx + 5 + passo / 2, sy + 31, 4, 5, c_roupa)
+        desenhar_esfera(jan, sx + 5 + passo / 2, sy + 36, 4, 4, 0xFFFFFF)
+        desenhar_esfera(jan, sx + 31 - passo / 2, sy + 31, 4, 5, c_roupa)
+        desenhar_esfera(jan, sx + 31 - passo / 2, sy + 36, 4, 4, 0xFFFFFF)
 
 função desenhar_goomba_esmagado(ponteiro jan, inteiro_64 sx, inteiro_64 sy) devolve vazio:
-    ; Goomba esmagado após ser pisado pelo Mário.
-    sistema_desenhar_retângulo(jan, sx + 1, sy + 28, 34, 14, 0x361204)
-    sistema_desenhar_retângulo(jan, sx + 3, sy + 30, 30, 10, 0x9C4C1C)
-    sistema_desenhar_retângulo(jan, sx + 7, sy + 31, 22, 3, 0xD47E44)
-    sistema_desenhar_retângulo(jan, sx + 9, sy + 34, 5, 3, 0xFFFFFF)
-    sistema_desenhar_retângulo(jan, sx + 22, sy + 34, 5, 3, 0xFFFFFF)
-    sistema_desenhar_retângulo(jan, sx + 11, sy + 35, 2, 2, 0x101010)
-    sistema_desenhar_retângulo(jan, sx + 23, sy + 35, 2, 2, 0x101010)
+    desenhar_esfera(jan, sx + 18, sy + 34, 17, 6, 0x9C4C1C)
+    desenhar_elipse(jan, sx + 11, sy + 33, 3, 2, 0xFFFFFF)
+    desenhar_elipse(jan, sx + 25, sy + 33, 3, 2, 0xFFFFFF)
+    desenhar_elipse(jan, sx + 11, sy + 34, 1, 1, 0x101010)
+    desenhar_elipse(jan, sx + 25, sy + 34, 1, 1, 0x101010)
+    desenhar_esfera(jan, sx + 9, sy + 40, 7, 3, 0x3B1D0C)
+    desenhar_esfera(jan, sx + 27, sy + 40, 7, 3, 0x3B1D0C)
 
 função desenhar_goomba_tema(ponteiro jan, inteiro_64 sx, inteiro_64 sy, inteiro_64 dp, inteiro_64 tema) devolve vazio:
-    inteiro_64 c_borda = 0x361204
-    inteiro_64 c_topo1 = 0xC46C32
-    inteiro_64 c_topo2 = 0xB8622A
-    inteiro_64 c_topo3 = 0xAD5822
-    inteiro_64 c_corpo = 0x9C4C1C
-    inteiro_64 c_brilho = 0xE29258
-    inteiro_64 c_sombra = 0x7A3812
+    inteiro_64 c_corpo = 0xA85A24
     se tema igual 3:
-        c_borda = 0x091C2E
-        c_topo1 = 0x3888B8
-        c_topo2 = 0x2E74A0
-        c_topo3 = 0x26628A
-        c_corpo = 0x1D5074
-        c_brilho = 0x68B8E8
-        c_sombra = 0x143854
+        c_corpo = 0x2E7FAE
     se_não_se tema igual 5:
-        c_borda = 0x2A0810
-        c_topo1 = 0x9E2838
-        c_topo2 = 0x8E2030
-        c_topo3 = 0x7E1A28
-        c_corpo = 0x6E1420
-        c_brilho = 0xD04858
-        c_sombra = 0x4A0C14
+        c_corpo = 0x9E2838
 
-    sistema_desenhar_retângulo(jan, sx + 12, sy - 4, 12, 1, c_borda)
-    sistema_desenhar_retângulo(jan, sx + 9, sy - 3, 18, 2, c_borda)
-    sistema_desenhar_retângulo(jan, sx + 6, sy - 1, 24, 2, c_borda)
-    sistema_desenhar_retângulo(jan, sx + 4, sy + 1, 28, 3, c_borda)
-    sistema_desenhar_retângulo(jan, sx + 2, sy + 4, 32, 18, c_borda)
-    sistema_desenhar_retângulo(jan, sx + 12, sy - 3, 12, 1, c_topo1)
-    sistema_desenhar_retângulo(jan, sx + 9, sy - 2, 18, 2, c_topo2)
-    sistema_desenhar_retângulo(jan, sx + 7, sy, 22, 3, c_topo3)
-    sistema_desenhar_retângulo(jan, sx + 5, sy + 3, 26, 17, c_corpo)
-    sistema_desenhar_retângulo(jan, sx + 3, sy + 7, 30, 11, c_corpo)
-    sistema_desenhar_retângulo(jan, sx + 10, sy + 1, 13, 2, c_brilho)
-    sistema_desenhar_retângulo(jan, sx + 5, sy + 18, 26, 3, c_sombra)
+    ; Pés, corpo creme, cabeça em cúpula, olhos e sobrolhos.
+    desenhar_esfera(jan, sx + 9 + dp, sy + 38, 8, 4, 0x3B1D0C)
+    desenhar_esfera(jan, sx + 27 - dp, sy + 38, 8, 4, 0x3B1D0C)
+    desenhar_esfera(jan, sx + 18, sy + 28, 10, 9, 0xF7DDB0)
+    desenhar_esfera(jan, sx + 18, sy + 13, 17, 14, c_corpo)
+    desenhar_elipse(jan, sx + 12, sy + 15, 4, 6, 0xFFFFFF)
+    desenhar_elipse(jan, sx + 24, sy + 15, 4, 6, 0xFFFFFF)
+    desenhar_elipse(jan, sx + 13, sy + 16, 2, 3, 0x101010)
+    desenhar_elipse(jan, sx + 23, sy + 16, 2, 3, 0x101010)
+    sistema_desenhar_retângulo(jan, sx + 13, sy + 14, 1, 1, 0xFFFFFF)
+    sistema_desenhar_retângulo(jan, sx + 23, sy + 14, 1, 1, 0xFFFFFF)
+    sistema_desenhar_retângulo(jan, sx + 6, sy + 7, 4, 2, 0x1E0B02)
+    sistema_desenhar_retângulo(jan, sx + 9, sy + 8, 4, 2, 0x1E0B02)
+    sistema_desenhar_retângulo(jan, sx + 12, sy + 9, 3, 2, 0x1E0B02)
+    sistema_desenhar_retângulo(jan, sx + 26, sy + 7, 4, 2, 0x1E0B02)
+    sistema_desenhar_retângulo(jan, sx + 23, sy + 8, 4, 2, 0x1E0B02)
+    sistema_desenhar_retângulo(jan, sx + 21, sy + 9, 3, 2, 0x1E0B02)
+    sistema_desenhar_retângulo(jan, sx + 12, sy + 27, 3, 3, 0xFFFFFF)
+    sistema_desenhar_retângulo(jan, sx + 22, sy + 27, 3, 3, 0xFFFFFF)
 
-    sistema_desenhar_retângulo(jan, sx + 6, sy + 21, 24, 13, 0xD8A878)
-    sistema_desenhar_retângulo(jan, sx + 8, sy + 21, 20, 12, 0xF8D8AC)
-    sistema_desenhar_retângulo(jan, sx + 11, sy + 22, 14, 9, 0xFFE8C8)
+função desenhar_casco_generico(ponteiro jan, inteiro_64 sx, inteiro_64 sy, inteiro_64 c_casco, inteiro_64 c_aro, inteiro_64 estado, inteiro_64 tempo_reviver, inteiro_64 quadro) devolve vazio:
+    inteiro_64 treme = 0
+    se estado igual 1 e tempo_reviver menor_que 60:
+        se ((quadro / 2) resto 2) igual 0:
+            treme = -2
+        se_não:
+            treme = 2
+    inteiro_64 cx = sx + 18 + treme
+    inteiro_64 cy = sy + 25
+    desenhar_esfera(jan, cx, cy + 6, 16, 5, c_aro)
+    desenhar_cupula_esfera(jan, cx, cy + 3, 15, 15, c_casco)
+    desenhar_elipse(jan, cx, cy - 4, 5, 4, clarear_cor(c_casco, 30))
+    desenhar_elipse(jan, cx - 9, cy - 1, 3, 3, c_aro)
+    desenhar_elipse(jan, cx + 9, cy - 1, 3, 3, c_aro)
+    se estado igual 1 e tempo_reviver menor_que 60:
+        se ((quadro / 4) resto 2) igual 0:
+            desenhar_esfera(jan, cx - 11, cy + 6, 3, 3, c_aro)
+            desenhar_esfera(jan, cx + 11, cy + 6, 3, 3, c_aro)
 
-    sistema_desenhar_retângulo(jan, sx + 5, sy + 6, 4, 2, 0x1E0B02)
-    sistema_desenhar_retângulo(jan, sx + 8, sy + 7, 4, 2, 0x1E0B02)
-    sistema_desenhar_retângulo(jan, sx + 11, sy + 8, 4, 2, 0x1E0B02)
-    sistema_desenhar_retângulo(jan, sx + 27, sy + 6, 4, 2, 0x1E0B02)
-    sistema_desenhar_retângulo(jan, sx + 24, sy + 7, 4, 2, 0x1E0B02)
-    sistema_desenhar_retângulo(jan, sx + 21, sy + 8, 4, 2, 0x1E0B02)
-
-    sistema_desenhar_retângulo(jan, sx + 8, sy + 10, 7, 9, 0x220E04)
-    sistema_desenhar_retângulo(jan, sx + 9, sy + 10, 5, 8, 0xFFFFFF)
-    sistema_desenhar_retângulo(jan, sx + 10, sy + 12, 3, 5, 0x101010)
-    sistema_desenhar_retângulo(jan, sx + 11, sy + 12, 1, 2, 0xFFFFFF)
-
-    sistema_desenhar_retângulo(jan, sx + 21, sy + 10, 7, 9, 0x220E04)
-    sistema_desenhar_retângulo(jan, sx + 22, sy + 10, 5, 8, 0xFFFFFF)
-    sistema_desenhar_retângulo(jan, sx + 23, sy + 12, 3, 5, 0x101010)
-    sistema_desenhar_retângulo(jan, sx + 24, sy + 12, 1, 2, 0xFFFFFF)
-
-    sistema_desenhar_retângulo(jan, sx + 10, sy + 26, 16, 2, 0x4E1C06)
-    sistema_desenhar_retângulo(jan, sx + 11, sy + 24, 3, 3, 0xFFFFFF)
-    sistema_desenhar_retângulo(jan, sx + 22, sy + 24, 3, 3, 0xFFFFFF)
-
-    sistema_desenhar_retângulo(jan, sx + 3 + dp, sy + 33, 12, 9, 0x241006)
-    sistema_desenhar_retângulo(jan, sx + 4 + dp, sy + 34, 10, 6, 0x4A2614)
-    sistema_desenhar_retângulo(jan, sx + 5 + dp, sy + 34, 4, 2, 0x7A4628)
-    sistema_desenhar_retângulo(jan, sx + 21 - dp, sy + 33, 12, 9, 0x241006)
-    sistema_desenhar_retângulo(jan, sx + 22 - dp, sy + 34, 10, 6, 0x4A2614)
-    sistema_desenhar_retângulo(jan, sx + 23 - dp, sy + 34, 4, 2, 0x7A4628)
-
-função desenhar_goomba(ponteiro jan, inteiro_64 sx, inteiro_64 sy, inteiro_64 dp) devolve vazio:
-    desenhar_goomba_tema(jan, sx, sy, dp, 1)
+função desenhar_koopa_cores(ponteiro jan, inteiro_64 sx, inteiro_64 sy, inteiro_64 vx, inteiro_64 dp, inteiro_64 c_casco, inteiro_64 asas, inteiro_64 quadro) devolve vazio:
+    inteiro_64 dir = 1
+    se vx menor_que 0:
+        dir = -1
+    esfera_esp(jan, sx, dir, 10 + dp, sy + 38, 6, 4, 0xF59E0B)
+    esfera_esp(jan, sx, dir, 24 - dp, sy + 38, 6, 4, 0xF59E0B)
+    esfera_esp(jan, sx, dir, 17, sy + 28, 12, 7, 0xF7E3AE)
+    esfera_esp(jan, sx, dir, 28, sy + 12, 5, 8, 0xA3D048)
+    esfera_esp(jan, sx, dir, 31, sy + 2, 6, 6, 0xA3D048)
+    elipse_esp(jan, sx, dir, 33, sy + 1, 2, 3, 0xFFFFFF)
+    elipse_esp(jan, sx, dir, 34, sy + 2, 1, 2, 0x101010)
+    esfera_esp(jan, sx, dir, 35, sy + 5, 3, 2, 0xF7E3AE)
+    desenhar_cupula_esfera(jan, sx + 18, sy + 28, 16, 17, c_casco)
+    elipse_esp(jan, sx, dir, 18, sy + 17, 5, 4, clarear_cor(c_casco, 35))
+    elipse_esp(jan, sx, dir, 9, sy + 23, 4, 3, 0xF5D048)
+    elipse_esp(jan, sx, dir, 26, sy + 22, 4, 3, 0xF5D048)
+    sistema_desenhar_retângulo(jan, sx + 3, sy + 27, 30, 3, 0xFFFFFF)
+    se asas igual 1:
+        inteiro_64 asa_y = sy + 6
+        se ((quadro / 4) resto 2) igual 1:
+            asa_y = sy + 13
+        esfera_esp(jan, sx, dir, 10, asa_y, 8, 6, 0xFFFFFF)
+        esfera_esp(jan, sx, dir, 6, asa_y - 4, 5, 4, 0xE2E8F0)
 
 função desenhar_koopa(ponteiro jan, inteiro_64 sx, inteiro_64 sy, inteiro_64 vx, inteiro_64 dp) devolve vazio:
-    sistema_desenhar_retângulo(jan, sx + 9, sy + 3, 18, 2, 0x08380E)
-    sistema_desenhar_retângulo(jan, sx + 6, sy + 5, 24, 2, 0x08380E)
-    sistema_desenhar_retângulo(jan, sx + 4, sy + 7, 28, 20, 0x08380E)
-    sistema_desenhar_retângulo(jan, sx + 9, sy + 4, 18, 20, 0x1CA82C)
-    sistema_desenhar_retângulo(jan, sx + 5, sy + 8, 26, 16, 0x1CA82C)
-    sistema_desenhar_retângulo(jan, sx + 10, sy + 5, 14, 4, 0x62EC68)
-    sistema_desenhar_retângulo(jan, sx + 8, sy + 14, 8, 6, 0xF5D048)
-    sistema_desenhar_retângulo(jan, sx + 20, sy + 14, 8, 6, 0xF5D048)
-    sistema_desenhar_retângulo(jan, sx + 14, sy + 10, 8, 6, 0x34C844)
-    sistema_desenhar_retângulo(jan, sx + 4, sy + 24, 28, 3, 0xFFFFFF)
-    sistema_desenhar_retângulo(jan, sx + 7, sy + 27, 22, 6, 0xF6DFA8)
-    sistema_desenhar_retângulo(jan, sx + 10, sy + 29, 16, 2, 0xD4B878)
-
-    se vx maior_ou_igual 0:
-        sistema_desenhar_retângulo(jan, sx + 23, sy - 4, 13, 15, 0x167824)
-        sistema_desenhar_retângulo(jan, sx + 24, sy - 3, 11, 13, 0x24A838)
-        sistema_desenhar_retângulo(jan, sx + 26, sy + 1, 10, 9, 0xF6DFA8)
-        sistema_desenhar_retângulo(jan, sx + 29, sy, 5, 6, 0xFFFFFF)
-        sistema_desenhar_retângulo(jan, sx + 31, sy + 1, 3, 4, 0x101010)
-        sistema_desenhar_retângulo(jan, sx + 31, sy + 1, 1, 1, 0xFFFFFF)
-    se_não:
-        sistema_desenhar_retângulo(jan, sx, sy - 4, 13, 15, 0x167824)
-        sistema_desenhar_retângulo(jan, sx + 1, sy - 3, 11, 13, 0x24A838)
-        sistema_desenhar_retângulo(jan, sx, sy + 1, 10, 9, 0xF6DFA8)
-        sistema_desenhar_retângulo(jan, sx + 2, sy, 5, 6, 0xFFFFFF)
-        sistema_desenhar_retângulo(jan, sx + 2, sy + 1, 3, 4, 0x101010)
-        sistema_desenhar_retângulo(jan, sx + 3, sy + 1, 1, 1, 0xFFFFFF)
-
-    sistema_desenhar_retângulo(jan, sx + 5 + dp, sy + 33, 10, 9, 0x8A5208)
-    sistema_desenhar_retângulo(jan, sx + 6 + dp, sy + 34, 8, 6, 0xE89C20)
-    sistema_desenhar_retângulo(jan, sx + 21 - dp, sy + 33, 10, 9, 0x8A5208)
-    sistema_desenhar_retângulo(jan, sx + 22 - dp, sy + 34, 8, 6, 0xE89C20)
-
-função desenhar_casco_koopa(ponteiro jan, inteiro_64 sx, inteiro_64 sy, inteiro_64 estado, inteiro_64 tempo_reviver, inteiro_64 quadro) devolve vazio:
-    inteiro_64 treme = 0
-    se estado igual 1 e tempo_reviver menor_que 60:
-        se ((quadro / 2) resto 2) igual 0:
-            treme = -2
-        se_não:
-            treme = 2
-
-    inteiro_64 cx = sx + treme
-    inteiro_64 cy = sy + 8
-    sistema_desenhar_retângulo(jan, cx + 6, cy + 2, 24, 3, 0x08380E)
-    sistema_desenhar_retângulo(jan, cx + 3, cy + 5, 30, 18, 0x08380E)
-    sistema_desenhar_retângulo(jan, cx + 7, cy + 3, 22, 18, 0x1CA82C)
-    sistema_desenhar_retângulo(jan, cx + 4, cy + 6, 28, 13, 0x1CA82C)
-    sistema_desenhar_retângulo(jan, cx + 8, cy + 4, 18, 4, 0x62EC68)
-    sistema_desenhar_retângulo(jan, cx + 7, cy + 12, 8, 5, 0xF5D048)
-    sistema_desenhar_retângulo(jan, cx + 21, cy + 12, 8, 5, 0xF5D048)
-    sistema_desenhar_retângulo(jan, cx + 14, cy + 9, 8, 5, 0x34C844)
-    sistema_desenhar_retângulo(jan, cx + 3, cy + 19, 30, 3, 0xFFFFFF)
-    sistema_desenhar_retângulo(jan, cx + 5, cy + 22, 26, 4, 0xF6DFA8)
-    sistema_desenhar_retângulo(jan, cx + 8, cy + 24, 20, 2, 0xD4B878)
-
-    se estado igual 1 e tempo_reviver menor_que 60:
-        se ((quadro / 4) resto 2) igual 0:
-            sistema_desenhar_retângulo(jan, cx + 4, cy + 18, 5, 5, 0xF6DFA8)
-            sistema_desenhar_retângulo(jan, cx + 27, cy + 18, 5, 5, 0xF6DFA8)
+    desenhar_koopa_cores(jan, sx, sy, vx, dp, 0x16A34A, 0, 0)
 
 função desenhar_paratroopa(ponteiro jan, inteiro_64 sx, inteiro_64 sy, inteiro_64 vx, inteiro_64 dp, inteiro_64 quadro) devolve vazio:
-    ; Tartaruga Alada com casco vermelho e asas animadas.
-    sistema_desenhar_retângulo(jan, sx + 9, sy + 3, 18, 2, 0x5A0808)
-    sistema_desenhar_retângulo(jan, sx + 6, sy + 5, 24, 2, 0x5A0808)
-    sistema_desenhar_retângulo(jan, sx + 4, sy + 7, 28, 20, 0x5A0808)
-    sistema_desenhar_retângulo(jan, sx + 9, sy + 4, 18, 20, 0xD82020)
-    sistema_desenhar_retângulo(jan, sx + 5, sy + 8, 26, 16, 0xD82020)
-    sistema_desenhar_retângulo(jan, sx + 10, sy + 5, 14, 4, 0xFF7070)
-    sistema_desenhar_retângulo(jan, sx + 8, sy + 14, 8, 6, 0xF5D048)
-    sistema_desenhar_retângulo(jan, sx + 20, sy + 14, 8, 6, 0xF5D048)
-    sistema_desenhar_retângulo(jan, sx + 4, sy + 24, 28, 3, 0xFFFFFF)
-    sistema_desenhar_retângulo(jan, sx + 7, sy + 27, 22, 6, 0xF6DFA8)
+    desenhar_koopa_cores(jan, sx, sy, vx, dp, 0xDC2626, 1, quadro)
 
-    inteiro_64 asa_y = sy - 2
-    se ((quadro / 4) resto 2) igual 1:
-        asa_y = sy + 4
-    se vx maior_ou_igual 0:
-        sistema_desenhar_retângulo(jan, sx + 23, sy - 4, 13, 15, 0x9C1414)
-        sistema_desenhar_retângulo(jan, sx + 24, sy - 3, 11, 13, 0xDC2828)
-        sistema_desenhar_retângulo(jan, sx + 26, sy + 1, 10, 9, 0xF6DFA8)
-        sistema_desenhar_retângulo(jan, sx + 29, sy, 5, 6, 0xFFFFFF)
-        sistema_desenhar_retângulo(jan, sx + 31, sy + 1, 3, 4, 0x101010)
-        sistema_desenhar_retângulo(jan, sx + 3, asa_y, 12, 10, 0x94A3B8)
-        sistema_desenhar_retângulo(jan, sx + 4, asa_y + 1, 10, 8, 0xFFFFFF)
-        sistema_desenhar_retângulo(jan, sx + 6, asa_y + 3, 6, 4, 0xE2E8F0)
-    se_não:
-        sistema_desenhar_retângulo(jan, sx, sy - 4, 13, 15, 0x9C1414)
-        sistema_desenhar_retângulo(jan, sx + 1, sy - 3, 11, 13, 0xDC2828)
-        sistema_desenhar_retângulo(jan, sx, sy + 1, 10, 9, 0xF6DFA8)
-        sistema_desenhar_retângulo(jan, sx + 2, sy, 5, 6, 0xFFFFFF)
-        sistema_desenhar_retângulo(jan, sx + 2, sy + 1, 3, 4, 0x101010)
-        sistema_desenhar_retângulo(jan, sx + 21, asa_y, 12, 10, 0x94A3B8)
-        sistema_desenhar_retângulo(jan, sx + 22, asa_y + 1, 10, 8, 0xFFFFFF)
-        sistema_desenhar_retângulo(jan, sx + 24, asa_y + 3, 6, 4, 0xE2E8F0)
-
-    sistema_desenhar_retângulo(jan, sx + 5 + dp, sy + 33, 10, 9, 0x8A5208)
-    sistema_desenhar_retângulo(jan, sx + 6 + dp, sy + 34, 8, 6, 0xE89C20)
-    sistema_desenhar_retângulo(jan, sx + 21 - dp, sy + 33, 10, 9, 0x8A5208)
-    sistema_desenhar_retângulo(jan, sx + 22 - dp, sy + 34, 8, 6, 0xE89C20)
+função desenhar_casco_koopa(ponteiro jan, inteiro_64 sx, inteiro_64 sy, inteiro_64 estado, inteiro_64 tempo_reviver, inteiro_64 quadro) devolve vazio:
+    desenhar_casco_generico(jan, sx, sy + 3, 0x16A34A, 0xF7E3AE, estado, tempo_reviver, quadro)
 
 função desenhar_besouro(ponteiro jan, inteiro_64 sx, inteiro_64 sy, inteiro_64 vx, inteiro_64 dp) devolve vazio:
-    ; Besouro Blindado com carapaça azul-aço escura e olhos amarelos.
-    sistema_desenhar_retângulo(jan, sx + 8, sy + 6, 20, 2, 0x0F172A)
-    sistema_desenhar_retângulo(jan, sx + 4, sy + 8, 28, 4, 0x0F172A)
-    sistema_desenhar_retângulo(jan, sx + 2, sy + 12, 32, 16, 0x0F172A)
-    sistema_desenhar_retângulo(jan, sx + 8, sy + 8, 20, 18, 0x1E3A5F)
-    sistema_desenhar_retângulo(jan, sx + 4, sy + 12, 28, 14, 0x1E3A5F)
-    sistema_desenhar_retângulo(jan, sx + 10, sy + 9, 14, 4, 0x60A5FA)
-    sistema_desenhar_retângulo(jan, sx + 16, sy + 13, 3, 12, 0x0F172A)
-    sistema_desenhar_retângulo(jan, sx + 2, sy + 25, 32, 4, 0xCBD5E1)
-    sistema_desenhar_retângulo(jan, sx + 6, sy + 29, 24, 5, 0x1E293B)
-
-    se vx maior_ou_igual 0:
-        sistema_desenhar_retângulo(jan, sx + 24, sy + 18, 8, 7, 0xFACC15)
-        sistema_desenhar_retângulo(jan, sx + 27, sy + 19, 4, 5, 0x0F172A)
-    se_não:
-        sistema_desenhar_retângulo(jan, sx + 4, sy + 18, 8, 7, 0xFACC15)
-        sistema_desenhar_retângulo(jan, sx + 5, sy + 19, 4, 5, 0x0F172A)
-
-    sistema_desenhar_retângulo(jan, sx + 6 + dp, sy + 34, 9, 8, 0x334155)
-    sistema_desenhar_retângulo(jan, sx + 21 - dp, sy + 34, 9, 8, 0x334155)
+    inteiro_64 dir = 1
+    se vx menor_que 0:
+        dir = -1
+    esfera_esp(jan, sx, dir, 10 + dp, sy + 39, 6, 3, 0x475569)
+    esfera_esp(jan, sx, dir, 26 - dp, sy + 39, 6, 3, 0x475569)
+    esfera_esp(jan, sx, dir, 18, sy + 33, 16, 5, 0xCBD5E1)
+    desenhar_cupula_esfera(jan, sx + 18, sy + 33, 17, 22, 0x1E3A8A)
+    elipse_esp(jan, sx, dir, 14, sy + 20, 6, 3, 0x93C5FD)
+    sistema_desenhar_retângulo(jan, sx + 17, sy + 16, 2, 16, 0x0F172A)
+    elipse_esp(jan, sx, dir, 29, sy + 29, 3, 3, 0xFACC15)
+    elipse_esp(jan, sx, dir, 30, sy + 29, 1, 2, 0x0F172A)
 
 função desenhar_casco_besouro(ponteiro jan, inteiro_64 sx, inteiro_64 sy, inteiro_64 estado, inteiro_64 tempo_reviver, inteiro_64 quadro) devolve vazio:
-    inteiro_64 treme = 0
-    se estado igual 1 e tempo_reviver menor_que 60:
-        se ((quadro / 2) resto 2) igual 0:
-            treme = -2
-        se_não:
-            treme = 2
-
-    inteiro_64 cx = sx + treme
-    inteiro_64 cy = sy + 10
-    sistema_desenhar_retângulo(jan, cx + 6, cy + 2, 24, 3, 0x0F172A)
-    sistema_desenhar_retângulo(jan, cx + 3, cy + 5, 30, 17, 0x0F172A)
-    sistema_desenhar_retângulo(jan, cx + 7, cy + 3, 22, 16, 0x1E3A5F)
-    sistema_desenhar_retângulo(jan, cx + 4, cy + 6, 28, 12, 0x1E3A5F)
-    sistema_desenhar_retângulo(jan, cx + 8, cy + 4, 16, 4, 0x60A5FA)
-    sistema_desenhar_retângulo(jan, cx + 3, cy + 18, 30, 4, 0xCBD5E1)
-    sistema_desenhar_retângulo(jan, cx + 6, cy + 22, 24, 3, 0x475569)
-
-    se estado igual 1 e tempo_reviver menor_que 60:
-        se ((quadro / 4) resto 2) igual 0:
-            sistema_desenhar_retângulo(jan, cx + 5, cy + 18, 5, 5, 0xFACC15)
-            sistema_desenhar_retângulo(jan, cx + 26, cy + 18, 5, 5, 0xFACC15)
+    desenhar_casco_generico(jan, sx, sy + 5, 0x1E3A8A, 0xCBD5E1, estado, tempo_reviver, quadro)
 
 função desenhar_cogumelo_figura(ponteiro jan, inteiro_64 sx, inteiro_64 sy) devolve vazio:
-    sistema_desenhar_retângulo(jan, sx + 10, sy - 4, 16, 1, 0x480A0A)
-    sistema_desenhar_retângulo(jan, sx + 6, sy - 3, 24, 2, 0x480A0A)
-    sistema_desenhar_retângulo(jan, sx + 3, sy - 1, 30, 3, 0x480A0A)
-    sistema_desenhar_retângulo(jan, sx + 1, sy + 2, 34, 19, 0x480A0A)
-    sistema_desenhar_retângulo(jan, sx + 10, sy - 3, 16, 2, 0xE82424)
-    sistema_desenhar_retângulo(jan, sx + 5, sy - 1, 26, 4, 0xE82424)
-    sistema_desenhar_retângulo(jan, sx + 2, sy + 3, 32, 17, 0xD81C1C)
-    sistema_desenhar_retângulo(jan, sx + 11, sy, 12, 3, 0xFF8888)
-    sistema_desenhar_retângulo(jan, sx + 5, sy + 6, 8, 8, 0xFFFFFF)
-    sistema_desenhar_retângulo(jan, sx + 23, sy + 6, 8, 8, 0xFFFFFF)
-    sistema_desenhar_retângulo(jan, sx + 14, sy + 1, 8, 7, 0xFFFFFF)
-    sistema_desenhar_retângulo(jan, sx + 8, sy + 21, 20, 21, 0xC89464)
-    sistema_desenhar_retângulo(jan, sx + 10, sy + 21, 16, 19, 0xFCE0B8)
-    sistema_desenhar_retângulo(jan, sx + 12, sy + 25, 3, 6, 0x101010)
-    sistema_desenhar_retângulo(jan, sx + 21, sy + 25, 3, 6, 0x101010)
-    sistema_desenhar_retângulo(jan, sx + 12, sy + 25, 1, 2, 0xFFFFFF)
-    sistema_desenhar_retângulo(jan, sx + 21, sy + 25, 1, 2, 0xFFFFFF)
-    sistema_desenhar_retângulo(jan, sx + 10, sy + 32, 3, 2, 0xF49090)
-    sistema_desenhar_retângulo(jan, sx + 23, sy + 32, 3, 2, 0xF49090)
+    desenhar_esfera(jan, sx + 18, sy + 31, 10, 11, 0xF9E3BE)
+    desenhar_elipse(jan, sx + 14, sy + 29, 2, 4, 0x101010)
+    desenhar_elipse(jan, sx + 22, sy + 29, 2, 4, 0x101010)
+    desenhar_esfera(jan, sx + 18, sy + 11, 17, 12, 0xE02424)
+    desenhar_esfera(jan, sx + 9, sy + 12, 5, 5, 0xFFFFFF)
+    desenhar_esfera(jan, sx + 27, sy + 12, 5, 5, 0xFFFFFF)
+    desenhar_esfera(jan, sx + 18, sy + 4, 5, 4, 0xFFFFFF)
 
 função desenhar_flor_fogo(ponteiro jan, inteiro_64 sx, inteiro_64 sy, inteiro_64 quadro) devolve vazio:
-    ; Flor de Fogo animada com pétalas flamejantes, olhos e folhas verdes.
-    inteiro_64 cor_ext = 0xE82424
+    inteiro_64 cor_ext = 0xE02424
     inteiro_64 cor_med = 0xFF8820
     se ((quadro / 4) resto 2) igual 1:
         cor_ext = 0xFF7818
         cor_med = 0xFFD700
-    sistema_desenhar_retângulo(jan, sx + 15, sy + 21, 6, 21, 0x1E781E)
-    sistema_desenhar_retângulo(jan, sx + 16, sy + 21, 4, 21, 0x34C834)
-    sistema_desenhar_retângulo(jan, sx + 5, sy + 28, 11, 8, 0x1E781E)
-    sistema_desenhar_retângulo(jan, sx + 7, sy + 30, 8, 4, 0x58E858)
-    sistema_desenhar_retângulo(jan, sx + 20, sy + 28, 11, 8, 0x1E781E)
-    sistema_desenhar_retângulo(jan, sx + 21, sy + 30, 8, 4, 0x58E858)
-
-    sistema_desenhar_retângulo(jan, sx + 3, sy + 1, 30, 20, 0x580A0A)
-    sistema_desenhar_retângulo(jan, sx + 5, sy + 2, 26, 18, cor_ext)
-    sistema_desenhar_retângulo(jan, sx + 8, sy + 4, 20, 14, cor_med)
-    sistema_desenhar_retângulo(jan, sx + 11, sy + 6, 14, 10, 0xFFF8D0)
-    sistema_desenhar_retângulo(jan, sx + 13, sy + 8, 3, 5, 0x101010)
-    sistema_desenhar_retângulo(jan, sx + 20, sy + 8, 3, 5, 0x101010)
+    desenhar_degrade_vertical(jan, sx + 15, sy + 20, 6, 22, 0x4ADE80, 0x166534, 4)
+    desenhar_esfera(jan, sx + 9, sy + 32, 6, 3, 0x22C55E)
+    desenhar_esfera(jan, sx + 27, sy + 32, 6, 3, 0x22C55E)
+    desenhar_esfera(jan, sx + 18, sy + 11, 16, 11, cor_ext)
+    desenhar_esfera(jan, sx + 18, sy + 11, 11, 8, cor_med)
+    desenhar_esfera(jan, sx + 18, sy + 11, 7, 6, 0xFFF3C4)
+    desenhar_elipse(jan, sx + 15, sy + 10, 1, 3, 0x101010)
+    desenhar_elipse(jan, sx + 21, sy + 10, 1, 3, 0x101010)
 
 função desenhar_estrela(ponteiro jan, inteiro_64 sx, inteiro_64 sy, inteiro_64 quadro) devolve vazio:
-    ; Estrela Invencível cintilante com contorno escuro e olhos.
     inteiro_64 c_est = 0xFFD700
     se ((quadro / 3) resto 2) igual 1:
         c_est = 0xFFF060
@@ -485,14 +251,13 @@ função desenhar_estrela(ponteiro jan, inteiro_64 sx, inteiro_64 sy, inteiro_64
     sistema_desenhar_retângulo(jan, sx + 8, sy + 14, 20, 18, c_est)
     sistema_desenhar_retângulo(jan, sx + 6, sy + 32, 8, 8, c_est)
     sistema_desenhar_retângulo(jan, sx + 22, sy + 32, 8, 8, c_est)
-    sistema_desenhar_retângulo(jan, sx + 13, sy + 15, 3, 6, 0x101010)
-    sistema_desenhar_retângulo(jan, sx + 20, sy + 15, 3, 6, 0x101010)
+    desenhar_elipse(jan, sx + 14, sy + 19, 2, 4, 0x101010)
+    desenhar_elipse(jan, sx + 22, sy + 19, 2, 4, 0x101010)
 
 função desenhar_bola_fogo(ponteiro jan, inteiro_64 sx, inteiro_64 sy, inteiro_64 quadro) devolve vazio:
     inteiro_64 c_f = 0xFF4500
     se ((quadro / 2) resto 2) igual 1:
         c_f = 0xFFA500
-    sistema_desenhar_retângulo(jan, sx + 2, sy, 14, 14, c_f)
-    sistema_desenhar_retângulo(jan, sx, sy + 2, 18, 10, c_f)
-    sistema_desenhar_retângulo(jan, sx + 4, sy + 3, 10, 8, 0xFFE248)
-    sistema_desenhar_retângulo(jan, sx + 6, sy + 5, 6, 4, 0xFFFFFF)
+    desenhar_esfera(jan, sx + 9, sy + 7, 9, 8, c_f)
+    desenhar_elipse(jan, sx + 9, sy + 7, 5, 4, 0xFFE248)
+    desenhar_elipse(jan, sx + 8, sy + 6, 2, 2, 0xFFFFFF)
