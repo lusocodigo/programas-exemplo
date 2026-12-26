@@ -3,7 +3,7 @@
 ; ============================================================================
 
 função construir_nivel_02 devolve DefinicaoNivel:
-    inteiro_64 largura = 196
+    inteiro_64 largura = 220
     inteiro_64 altura = 12
     lista[inteiro_64] mapa = criar_mapa_vazio(largura, altura)
 
@@ -14,6 +14,7 @@ função construir_nivel_02 devolve DefinicaoNivel:
     mapa[indice_mapa(largura, 8, 7)] = 3
     mapa[indice_mapa(largura, 11, 7)] = 9
     mapa[indice_mapa(largura, 12, 7)] = 3
+    colocar_cano(mapa, largura, 15, 2)
 
     ; Sequência rítmica de plataformas suspensas sobre abismos.
     preencher_faixa(mapa, largura, 8, 21, 27, 8)
@@ -24,20 +25,23 @@ função construir_nivel_02 devolve DefinicaoNivel:
 
     preencher_faixa(mapa, largura, 9, 41, 49, 8)
     preencher_faixa(mapa, largura, 5, 43, 47, 2)
+    mapa[indice_mapa(largura, 43, 5)] = 13
+    mapa[indice_mapa(largura, 45, 2)] = 11
     preencher_faixa(mapa, largura, 3, 44, 46, 5)
 
     preencher_faixa(mapa, largura, 7, 52, 61, 8)
     mapa[indice_mapa(largura, 56, 4)] = 9
     mapa[indice_mapa(largura, 57, 4)] = 3
 
-    preencher_faixa(mapa, largura, 9, 64, 72, 8)
-    colocar_arco_moedas(mapa, largura, 68, 6)
+    colocar_chao(mapa, largura, 64, 72)
+    colocar_cano_tunel(mapa, largura, 67, 2)
+    colocar_arco_moedas(mapa, largura, 68, 5)
 
     preencher_faixa(mapa, largura, 6, 75, 84, 8)
     preencher_faixa(mapa, largura, 3, 78, 81, 5)
 
     preencher_faixa(mapa, largura, 8, 87, 97, 8)
-    mapa[indice_mapa(largura, 91, 5)] = 2
+    mapa[indice_mapa(largura, 91, 5)] = 12
     mapa[indice_mapa(largura, 92, 5)] = 3
     mapa[indice_mapa(largura, 93, 5)] = 2
 
@@ -58,12 +62,16 @@ função construir_nivel_02 devolve DefinicaoNivel:
     preencher_faixa(mapa, largura, 5, 158, 162, 8)
     colocar_arco_moedas(mapa, largura, 160, 2)
 
-    ; Zona final com escada de 6 degraus e bandeira.
+    ; Zona final com escada de 6 degraus, bandeira e sala bónus.
+    colocar_cano(mapa, largura, 166, 2)
     colocar_escada_final(mapa, largura, 168, 6)
     colocar_bandeira(mapa, largura, 182)
+    colocar_sala_bonus(mapa, largura, 198)
 
     lista[Inimigo] inimigos = []
-    adicionar_inimigo(inimigos, 15, 9, -1, 0)
+    adicionar_planta_cano(inimigos, 15, 2)
+    adicionar_planta_cano(inimigos, 166, 2)
+    adicionar_inimigo(inimigos, 13, 9, -1, 0)
     adicionar_inimigo(inimigos, 24, 7, -1, 0)
     adicionar_inimigo(inimigos, 33, 5, 1, 1)
     adicionar_inimigo(inimigos, 36, 5, -1, 0)
@@ -72,7 +80,7 @@ função construir_nivel_02 devolve DefinicaoNivel:
     adicionar_inimigo(inimigos, 55, 6, 1, 2)
     adicionar_inimigo(inimigos, 59, 6, -1, 0)
     adicionar_inimigo(inimigos, 67, 8, 1, 0)
-    adicionar_inimigo(inimigos, 70, 8, -1, 1)
+    adicionar_inimigo(inimigos, 70, 9, -1, 1)
     adicionar_inimigo(inimigos, 79, 5, -1, 2)
     adicionar_inimigo(inimigos, 82, 5, 1, 0)
     adicionar_inimigo(inimigos, 90, 7, 1, 1)
@@ -85,6 +93,6 @@ função construir_nivel_02 devolve DefinicaoNivel:
     adicionar_inimigo(inimigos, 143, 8, -1, 2)
     adicionar_inimigo(inimigos, 151, 6, -1, 1)
     adicionar_inimigo(inimigos, 160, 4, 1, 0)
-    adicionar_inimigo(inimigos, 166, 9, -1, 0)
+    adicionar_inimigo(inimigos, 165, 9, -1, 0)
 
-    devolver DefinicaoNivel(2, 2, largura, altura, 182, 400, mapa, inimigos)
+    devolver DefinicaoNivel(2, 2, largura, altura, 182, 400, mapa, inimigos, 198, 138)

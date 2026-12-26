@@ -249,6 +249,40 @@ função desenhar_cogumelo_figura(ponteiro jan, inteiro_64 sx, inteiro_64 sy) de
     desenhar_esfera(jan, sx + 27, sy + 12, 5, 5, 0xFFFFFF)
     desenhar_esfera(jan, sx + 18, sy + 4, 5, 4, 0xFFFFFF)
 
+função desenhar_cogumelo_vida(ponteiro jan, inteiro_64 sx, inteiro_64 sy) devolve vazio:
+    desenhar_esfera(jan, sx + 18, sy + 31, 10, 11, 0xF9E3BE)
+    desenhar_elipse(jan, sx + 18, sy + 22, 11, 3, 0xD4A878)
+    desenhar_elipse(jan, sx + 14, sy + 29, 2, 4, 0x101010)
+    desenhar_elipse(jan, sx + 22, sy + 29, 2, 4, 0x101010)
+    sistema_desenhar_retângulo(jan, sx + 14, sy + 27, 1, 1, 0xFFFFFF)
+    sistema_desenhar_retângulo(jan, sx + 22, sy + 27, 1, 1, 0xFFFFFF)
+    desenhar_elipse(jan, sx + 11, sy + 34, 2, 1, 0xF4A498)
+    desenhar_elipse(jan, sx + 25, sy + 34, 2, 1, 0xF4A498)
+    desenhar_esfera(jan, sx + 18, sy + 11, 17, 12, 0x16A34A)
+    desenhar_esfera(jan, sx + 9, sy + 12, 5, 5, 0xFFFFFF)
+    desenhar_esfera(jan, sx + 27, sy + 12, 5, 5, 0xFFFFFF)
+    desenhar_esfera(jan, sx + 18, sy + 4, 5, 4, 0xFFFFFF)
+
+função desenhar_planta_cano(ponteiro jan, inteiro_64 sx, inteiro_64 sy, inteiro_64 quadro, inteiro_64 tema) devolve vazio:
+    ; Planta Carnívora com caule, folhas e cabeça com mandíbula animada.
+    inteiro_64 c_cab = 0xDC2626
+    se tema igual 3:
+        c_cab = 0x0EA5E9
+    desenhar_degrade_horizontal(jan, sx + 15, sy + 18, 8, 24, 0x4ADE80, 0x15803D, 4)
+    desenhar_esfera(jan, sx + 9, sy + 30, 7, 4, 0x22C55E)
+    desenhar_esfera(jan, sx + 28, sy + 30, 7, 4, 0x22C55E)
+    desenhar_esfera(jan, sx + 19, sy + 12, 14, 13, c_cab)
+    desenhar_esfera(jan, sx + 11, sy + 14, 3, 3, 0xFFFFFF)
+    desenhar_esfera(jan, sx + 27, sy + 14, 3, 3, 0xFFFFFF)
+    desenhar_esfera(jan, sx + 19, sy + 17, 3, 3, 0xFFFFFF)
+
+    inteiro_64 boca = ((quadro / 6) resto 2) * 3
+    desenhar_elipse(jan, sx + 19, sy + 4, 10, 4 + boca, 0x1E1014)
+    desenhar_elipse(jan, sx + 19, sy + 2, 10, 2, 0xFFFFFF)
+    sistema_desenhar_retângulo(jan, sx + 12, sy + 2, 3, 3, 0xFFFFFF)
+    sistema_desenhar_retângulo(jan, sx + 18, sy + 3, 3, 3, 0xFFFFFF)
+    sistema_desenhar_retângulo(jan, sx + 24, sy + 2, 3, 3, 0xFFFFFF)
+
 função desenhar_flor_fogo(ponteiro jan, inteiro_64 sx, inteiro_64 sy, inteiro_64 quadro) devolve vazio:
     inteiro_64 cor_ext = 0xE02424
     inteiro_64 cor_med = 0xFF8820

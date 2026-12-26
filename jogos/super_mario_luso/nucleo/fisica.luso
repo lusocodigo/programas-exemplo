@@ -159,6 +159,47 @@ função ativar_bloco_por_baixo(Jogo j, inteiro_64 bx, inteiro_64 by) devolve va
             j.cogumelo.tipo = 2
             j.cogumelo.vx = 2
         tocar_efeito_lista(j, [262, 330, 392, 523, 659, 784], 2, 0)
+    se_não_se bloco igual 11:
+        alterar_bloco(j, bx, by, 4)
+        j.cogumelo.ativo = verdadeiro
+        j.cogumelo.tipo = 3
+        j.cogumelo.x = bx * 16 + 2
+        j.cogumelo.y = (by - 1) * 16 + 2
+        j.cogumelo.vx = 2
+        j.cogumelo.vy = 0
+        tocar_efeito_lista(j, [262, 330, 392, 523, 659, 784], 2, 0)
+    se_não_se bloco igual 12:
+        alterar_bloco(j, bx, by, 4)
+        j.cogumelo.ativo = verdadeiro
+        j.cogumelo.tipo = 2
+        j.cogumelo.x = bx * 16 + 2
+        j.cogumelo.y = (by - 1) * 16 + 2
+        j.cogumelo.vx = 2
+        j.cogumelo.vy = -4
+        tocar_efeito_lista(j, [262, 330, 392, 523, 659, 784], 2, 0)
+    se_não_se bloco igual 13:
+        se j.multimoeda_x diferente bx ou j.multimoeda_y diferente by:
+            j.multimoeda_x = bx
+            j.multimoeda_y = by
+            j.multimoeda_rest = 6
+        j.multimoeda_rest = j.multimoeda_rest - 1
+        j.jogador.moedas = j.jogador.moedas + 1
+        j.jogador.pontos = j.jogador.pontos + 100
+        j.efeito_moeda.ativo = verdadeiro
+        j.efeito_moeda.x = bx * 16 + 4
+        j.efeito_moeda.y = (by - 1) * 16 + 2
+        j.efeito_moeda.vida = 14
+        se j.jogador.moedas maior_ou_igual 100:
+            j.jogador.moedas = j.jogador.moedas - 100
+            j.jogador.vidas = j.jogador.vidas + 1
+            tocar_efeito_lista(j, [659, 784, 1319, 1047, 1175, 1568], 2, 14)
+            gerar_fogo_artificio(j, j.jogador.x, j.jogador.y)
+        se_não:
+            tocar_efeito_lista(j, [988, 1319, 1319], 2, 0)
+        se j.multimoeda_rest menor_ou_igual 0:
+            alterar_bloco(j, bx, by, 4)
+            j.multimoeda_x = -1
+            j.multimoeda_y = -1
     se_não_se bloco igual 2:
         se j.jogador.grande:
             alterar_bloco(j, bx, by, 0)
@@ -233,12 +274,52 @@ função lancar_bola_fogo(Jogo j) devolve vazio:
             tocar_efeito_lista(j, [1047, 784, 523], 2, 0)
             devolver
 
+função sair_sala_bonus(Jogo j) devolve vazio:
+    j.em_bonus = falso
+    j.tema = j.tema_principal
+    j.jogador.x = j.retorno_x * 16 + 2
+    j.jogador.y = 6 * 16
+    j.jogador.vx = 0
+    j.jogador.vy = -5
+    j.jogador.no_chao = falso
+    j.jogador.agachado = falso
+    j.jogador.olhar_baixo = falso
+    j.jogador.espera_tunel = 35
+    inteiro_64 cam = j.jogador.x - 106
+    se cam menor_que 0:
+        cam = 0
+    j.camara_x = cam
+    gerar_fogo_artificio(j, j.jogador.x, j.jogador.y)
+    tocar_efeito_lista(j, [262, 392, 523, 262, 392, 523], 2, 12)
+
 função entrar_tunel_se_cano(Jogo j, inteiro_64 h) devolve booleano:
     inteiro_64 bx_centro = (j.jogador.x + 6) / 16
     inteiro_64 by_pe = (j.jogador.y + h) / 16
-    ; Verifica se o bloco sob o jogador é um cano com entrada de túnel (código 10).
-    se obter_bloco(j, bx_centro, by_pe) diferente 10:
+    inteiro_64 cod_pe = obter_bloco(j, bx_centro, by_pe)
+
+    se j.em_bonus e cod_pe igual 14:
+        sair_sala_bonus(j)
+        devolver verdadeiro
+
+    se cod_pe diferente 10:
         devolver falso
+
+    se j.bonus_x maior_que 0 e não j.em_bonus:
+        j.em_bonus = verdadeiro
+        j.tema_principal = j.tema
+        j.tema = 3
+        j.jogador.x = (j.bonus_x + 2) * 16
+        j.jogador.y = 3 * 16
+        j.camara_x = j.bonus_x * 16
+        j.jogador.vx = 0
+        j.jogador.vy = 0
+        j.jogador.no_chao = falso
+        j.jogador.agachado = falso
+        j.jogador.olhar_baixo = falso
+        j.jogador.espera_tunel = 35
+        gerar_fogo_artificio(j, j.jogador.x, j.jogador.y)
+        tocar_efeito_lista(j, [523, 392, 262, 523, 392, 262], 2, 12)
+        devolver verdadeiro
 
     inteiro_64 bx_busca = bx_centro + 3
     inteiro_64 destino_x = (bx_centro + 4) * 16
@@ -410,6 +491,13 @@ função atualizar_jogador(Jogo j, booleano esq, booleano dir, booleano cima, bo
         dir_y = -1
     inteiro_64 iy = 0
     enquanto iy menor_que passos_y:
+        se dir_y menor_que 0:
+            inteiro_64 cab_inv_y = (j.jogador.y - 1) / 16
+            inteiro_64 cen_inv_x = (j.jogador.x + w / 2) / 16
+            se cab_inv_y maior_ou_igual 0 e obter_bloco(j, cen_inv_x, cab_inv_y) igual 11:
+                ativar_bloco_por_baixo(j, cen_inv_x, cab_inv_y)
+                j.jogador.vy = 0
+                quebrar
         se não caixa_colide_mapa(j, j.jogador.x, j.jogador.y + dir_y, w, h):
             j.jogador.y = j.jogador.y + dir_y
         se_não:
@@ -426,6 +514,11 @@ função atualizar_jogador(Jogo j, booleano esq, booleano dir, booleano cima, bo
 
     se caixa_colide_mapa(j, j.jogador.x, j.jogador.y + 1, w, h):
         j.jogador.no_chao = verdadeiro
+
+    se j.em_bonus e j.jogador.espera_tunel igual 0:
+        se obter_bloco(j, (j.jogador.x + 12) / 16, (j.jogador.y + h - 2) / 16) igual 14:
+            sair_sala_bonus(j)
+            devolver
 
     se j.jogador.y maior_ou_igual j.altura * 16:
         aplicar_dano(j, verdadeiro)
@@ -472,7 +565,13 @@ função atualizar_cogumelo(Jogo j) devolve vazio:
     booleano sobrepoe_y = j.jogador.y menor_que j.cogumelo.y + 14 e j.jogador.y + jh maior_que j.cogumelo.y
     se sobrepoe_x e sobrepoe_y:
         j.cogumelo.ativo = falso
-        se j.cogumelo.tipo igual 2:
+        se j.cogumelo.tipo igual 3:
+            se j.jogador.vidas menor_que 9:
+                j.jogador.vidas = j.jogador.vidas + 1
+            j.jogador.pontos = j.jogador.pontos + 1000
+            tocar_efeito_lista(j, [659, 784, 1319, 1047, 1175, 1568], 2, 14)
+            gerar_fogo_artificio(j, j.jogador.x, j.jogador.y)
+        se_não_se j.cogumelo.tipo igual 2:
             j.jogador.tempo_estrela = 360
             j.indice_estrela = 0
             j.jogador.pontos = j.jogador.pontos + 1000
@@ -524,6 +623,8 @@ função atualizar_bolas_fogo(Jogo j) devolve vazio:
                 b.vy = 0
         para_cada Inimigo ini em j.inimigos:
             se ini.vivo:
+                se ini.tipo igual 4 e ini.y maior_ou_igual ini.y_base + 8:
+                    continuar
                 booleano ac_x = b.x menor_que ini.x + 12 e b.x + 6 maior_que ini.x
                 booleano ac_y = b.y menor_que ini.y + 14 e b.y + 6 maior_que ini.y
                 se ac_x e ac_y:
@@ -557,6 +658,35 @@ função atualizar_inimigos(Jogo j, booleano correr) devolve vazio:
 
         se ini.estado_casco diferente 3 e ini.x + 32 menor_que j.camara_x - 160:
             ini.vivo = falso
+            continuar
+
+        se ini.tipo igual 4:
+            ini.tempo_reviver = (ini.tempo_reviver + 1) resto 140
+            se ini.tempo_reviver menor_que 45:
+                ini.y = ini.y_base + 14
+                se valor_absoluto(j.jogador.x - ini.x) menor_que 26:
+                    ini.tempo_reviver = 20
+            se_não_se ini.tempo_reviver menor_que 65:
+                ini.y = ini.y_base + 14 - ((ini.tempo_reviver - 45) * 28) / 20
+            se_não_se ini.tempo_reviver menor_que 100:
+                ini.y = ini.y_base - 14
+            se_não_se ini.tempo_reviver menor_que 120:
+                ini.y = ini.y_base - 14 + ((ini.tempo_reviver - 100) * 28) / 20
+            se_não:
+                ini.y = ini.y_base + 14
+
+            se ini.y menor_que ini.y_base + 8:
+                booleano px_p = j.jogador.x menor_que ini.x + 12 e j.jogador.x + 12 maior_que ini.x
+                booleano py_p = j.jogador.y menor_que ini.y + 14 e j.jogador.y + jh maior_que ini.y
+                se px_p e py_p:
+                    se j.jogador.tempo_estrela maior_que 0:
+                        ini.vivo = falso
+                        j.jogador.pontos = j.jogador.pontos + 300
+                        gerar_brilho(j, ini.x + 4, ini.y + 4, 0xFFD700)
+                        tocar_efeito_lista(j, [196, 392, 784, 1175], 1, 0)
+                    se_não:
+                        aplicar_dano(j, falso)
+                        devolver
             continuar
 
         se ini.espera_chute maior_que 0:
@@ -648,6 +778,8 @@ função atualizar_inimigos(Jogo j, booleano correr) devolve vazio:
         se ini.estado_casco igual 2:
             para_cada Inimigo outro em j.inimigos:
                 se outro.vivo e outro.esmagado igual 0 e outro.estado_casco diferente 3 e (outro.x diferente ini.x ou outro.y diferente ini.y):
+                    se outro.tipo igual 4 e outro.y maior_ou_igual outro.y_base + 8:
+                        continuar
                     booleano col_x = ini.x menor_que outro.x + 12 e ini.x + 12 maior_que outro.x
                     booleano col_y = ini.y menor_que outro.y + 14 e ini.y + 14 maior_que outro.y
                     se col_x e col_y:

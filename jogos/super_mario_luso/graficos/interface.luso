@@ -388,17 +388,23 @@ função desenhar_mapa_mundo(ponteiro jan, Jogo j) devolve vazio:
     sistema_mostrar_janela(jan)
 
 função desenhar_tudo(ponteiro jan, Jogo j) devolve vazio:
-    inteiro_64 alvo_cam = j.jogador.x - 106
-    inteiro_64 max_cam = j.largura * 16 - 320
-    se alvo_cam menor_que 0:
-        alvo_cam = 0
-    se alvo_cam maior_que max_cam:
-        alvo_cam = max_cam
-    j.camara_x = j.camara_x + (alvo_cam - j.camara_x) / 3
+    se j.em_bonus:
+        j.camara_x = j.bonus_x * 16
+    se_não:
+        inteiro_64 alvo_cam = j.jogador.x - 106
+        inteiro_64 max_cam = j.largura * 16 - 320
+        se j.bonus_x maior_que 0:
+            max_cam = (j.bonus_x - 2) * 16 - 320
+        se alvo_cam menor_que 0:
+            alvo_cam = 0
+        se alvo_cam maior_que max_cam:
+            alvo_cam = max_cam
+        j.camara_x = j.camara_x + (alvo_cam - j.camara_x) / 3
 
     desenhar_fundo(jan, j)
-    desenhar_castelo(jan, j)
-    desenhar_bandeira_inicial_luso(jan, 8 - j.camara_x * 3, 10 * 48)
+    se não j.em_bonus:
+        desenhar_castelo(jan, j)
+        desenhar_bandeira_inicial_luso(jan, 8 - j.camara_x * 3, 10 * 48)
 
     inteiro_64 bx_ini = j.camara_x / 16 - 1
     se bx_ini menor_que 0:
@@ -408,19 +414,22 @@ função desenhar_tudo(ponteiro jan, Jogo j) devolve vazio:
         bx_fim = j.largura - 1
 
     ; Estandartes decorativos LusoCódigo ao longo dos níveis.
-    inteiro_64 bx_m = 44
-    enquanto bx_m menor_que 180:
-        se bx_m maior_ou_igual bx_ini e bx_m menor_ou_igual bx_fim:
-            se obter_bloco(j, bx_m, 10) igual 1 e obter_bloco(j, bx_m, 9) igual 0 e obter_bloco(j, bx_m, 8) igual 0:
-                desenhar_marco_lusocodigo(jan, bx_m * 48 - j.camara_x * 3, 10 * 48, j.quadro)
-        bx_m = bx_m + 52
+    se não j.em_bonus:
+        inteiro_64 bx_m = 44
+        enquanto bx_m menor_que 180:
+            se bx_m maior_ou_igual bx_ini e bx_m menor_ou_igual bx_fim:
+                se obter_bloco(j, bx_m, 10) igual 1 e obter_bloco(j, bx_m, 9) igual 0 e obter_bloco(j, bx_m, 8) igual 0:
+                    desenhar_marco_lusocodigo(jan, bx_m * 48 - j.camara_x * 3, 10 * 48, j.quadro)
+            bx_m = bx_m + 52
+
+    desenhar_plantas_canos(jan, j)
 
     inteiro_64 by = 0
     enquanto by menor_que j.altura:
         inteiro_64 bx = bx_ini
         enquanto bx menor_ou_igual bx_fim:
             inteiro_64 cod = obter_bloco(j, bx, by)
-            se cod diferente 0:
+            se cod diferente 0 e cod diferente 11:
                 desenhar_bloco(jan, j, bx, by, cod)
             bx = bx + 1
         by = by + 1

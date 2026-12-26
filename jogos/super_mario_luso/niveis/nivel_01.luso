@@ -3,7 +3,7 @@
 ; ============================================================================
 
 função construir_nivel_01 devolve DefinicaoNivel:
-    inteiro_64 largura = 212
+    inteiro_64 largura = 236
     inteiro_64 altura = 12
     lista[inteiro_64] mapa = criar_mapa_vazio(largura, altura)
 
@@ -26,9 +26,10 @@ função construir_nivel_01 devolve DefinicaoNivel:
     colocar_cano(mapa, largura, 38, 3)
     colocar_arco_moedas(mapa, largura, 42, 4)
     colocar_cano(mapa, largura, 46, 3)
-    colocar_cano(mapa, largura, 57, 3)
+    colocar_cano_tunel(mapa, largura, 57, 3)
 
-    ; Secção 2: 1.º fosso, passadiço aéreo de 8 tijolos e 2.º fosso.
+    ; Secção 2: 1.º fosso, bloco invisível 1-UP, passadiço aéreo e blocos secretos.
+    mapa[indice_mapa(largura, 64, 7)] = 11
     colocar_arco_moedas(mapa, largura, 70, 6)
     mapa[indice_mapa(largura, 77, 7)] = 2
     mapa[indice_mapa(largura, 78, 7)] = 9
@@ -38,9 +39,9 @@ função construir_nivel_01 devolve DefinicaoNivel:
 
     preencher_faixa(mapa, largura, 4, 91, 93, 2)
     mapa[indice_mapa(largura, 94, 4)] = 3
-    mapa[indice_mapa(largura, 94, 7)] = 3
+    mapa[indice_mapa(largura, 94, 7)] = 13
     mapa[indice_mapa(largura, 100, 7)] = 2
-    mapa[indice_mapa(largura, 101, 7)] = 9
+    mapa[indice_mapa(largura, 101, 7)] = 12
 
     ; Secção 3: pirâmide de blocos ? e plataformas duplas.
     mapa[indice_mapa(largura, 106, 7)] = 3
@@ -73,11 +74,15 @@ função construir_nivel_01 devolve DefinicaoNivel:
     mapa[indice_mapa(largura, 171, 7)] = 2
     colocar_cano(mapa, largura, 179, 2)
 
-    ; Secção 5: grande escada final de 6 degraus e bandeira de meta.
+    ; Secção 5: grande escada final de 6 degraus, bandeira de meta e sala bónus.
     colocar_escada_final(mapa, largura, 182, 6)
     colocar_bandeira(mapa, largura, 198)
+    colocar_sala_bonus(mapa, largura, 214)
 
     lista[Inimigo] inimigos = []
+    adicionar_planta_cano(inimigos, 38, 3)
+    adicionar_planta_cano(inimigos, 46, 3)
+    adicionar_planta_cano(inimigos, 179, 2)
     adicionar_inimigo(inimigos, 22, 9, -1, 0)
     adicionar_inimigo(inimigos, 41, 9, -1, 0)
     adicionar_inimigo(inimigos, 51, 9, -1, 0)
@@ -103,4 +108,4 @@ função construir_nivel_01 devolve DefinicaoNivel:
     adicionar_inimigo(inimigos, 192, 9, -1, 0)
     adicionar_inimigo(inimigos, 194, 9, 1, 0)
 
-    devolver DefinicaoNivel(1, 1, largura, altura, 198, 400, mapa, inimigos)
+    devolver DefinicaoNivel(1, 1, largura, altura, 198, 400, mapa, inimigos, 214, 163)

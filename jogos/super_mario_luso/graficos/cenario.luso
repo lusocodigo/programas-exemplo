@@ -257,7 +257,7 @@ função desenhar_bloco(ponteiro jan, Jogo j, inteiro_64 bx, inteiro_64 by, inte
                 sistema_desenhar_retângulo(jan, sx + 22, sy - 10, 3, 10, 0x2CA82C)
                 desenhar_esfera(jan, sx + 23, sy - 14, 6, 5, 0xFFE040)
                 desenhar_elipse(jan, sx + 23, sy - 14, 2, 2, 0xFF5050)
-    se_não_se cod igual 2:
+    se_não_se cod igual 2 ou cod igual 12 ou cod igual 13:
         inteiro_64 c_tij_b = 0x481400
         inteiro_64 c_tij = 0xC44A18
         inteiro_64 c_tij_br = 0xE88248
@@ -324,9 +324,9 @@ função desenhar_bloco(ponteiro jan, Jogo j, inteiro_64 bx, inteiro_64 by, inte
         desenhar_esfera(jan, sx + 40, sy + 40, 3, 3, 0x4A3018)
     se_não_se cod igual 5:
         desenhar_moeda_brasao_luso(jan, sx, sy, j.quadro)
-    se_não_se cod igual 6 ou cod igual 10:
-        booleano tem_esq = bx maior_que 0 e (obter_bloco(j, bx - 1, by) igual 6 ou obter_bloco(j, bx - 1, by) igual 10)
-        booleano eh_topo = by maior_que 0 e obter_bloco(j, bx, by - 1) diferente 6 e obter_bloco(j, bx, by - 1) diferente 10
+    se_não_se cod igual 6 ou cod igual 10 ou cod igual 14:
+        booleano tem_esq = bx maior_que 0 e (obter_bloco(j, bx - 1, by) igual 6 ou obter_bloco(j, bx - 1, by) igual 10 ou obter_bloco(j, bx - 1, by) igual 14)
+        booleano eh_topo = by maior_que 0 e obter_bloco(j, bx, by - 1) diferente 6 e obter_bloco(j, bx, by - 1) diferente 10 e obter_bloco(j, bx, by - 1) diferente 14
         inteiro_64 base_pos = 0
         se tem_esq:
             base_pos = 12
@@ -350,6 +350,8 @@ função desenhar_bloco(ponteiro jan, Jogo j, inteiro_64 bx, inteiro_64 by, inte
             se_não:
                 sistema_desenhar_retângulo(jan, fx, sy, 4, 48, cor_t)
             faixa = faixa + 1
+        se eh_topo e (cod igual 10 ou cod igual 14):
+            sistema_desenhar_retângulo(jan, sx, sy + 3, 48, 2, 0xFACC15)
     se_não_se cod igual 7:
         sistema_desenhar_retângulo(jan, sx + 21, sy, 2, 48, 0xA0A8B0)
         sistema_desenhar_retângulo(jan, sx + 23, sy, 2, 48, 0xFFFFFF)
@@ -474,7 +476,9 @@ função desenhar_cogumelo(ponteiro jan, Jogo j) devolve vazio:
         devolver
     inteiro_64 sx = (j.cogumelo.x - j.camara_x) * 3
     inteiro_64 sy = j.cogumelo.y * 3
-    se j.cogumelo.tipo igual 2:
+    se j.cogumelo.tipo igual 3:
+        desenhar_cogumelo_vida(jan, sx, sy)
+    se_não_se j.cogumelo.tipo igual 2:
         desenhar_estrela(jan, sx, sy, j.quadro)
     se_não_se j.cogumelo.tipo igual 1:
         desenhar_flor_fogo(jan, sx, sy, j.quadro)
@@ -486,10 +490,17 @@ função desenhar_bolas_fogo(ponteiro jan, Jogo j) devolve vazio:
         se b.ativa:
             desenhar_bola_fogo(jan, (b.x - j.camara_x) * 3, b.y * 3, j.quadro)
 
+função desenhar_plantas_canos(ponteiro jan, Jogo j) devolve vazio:
+    para_cada Inimigo ini em j.inimigos:
+        se ini.vivo e ini.tipo igual 4 e ini.y menor_que ini.y_base + 12:
+            inteiro_64 sx = (ini.x - j.camara_x) * 3
+            se sx + 48 maior_ou_igual 0 e sx menor_ou_igual 960:
+                desenhar_planta_cano(jan, sx, ini.y * 3, j.quadro, j.tema)
+
 função desenhar_inimigos(ponteiro jan, Jogo j) devolve vazio:
     inteiro_64 passo = (j.quadro / 5) resto 2
     para_cada Inimigo ini em j.inimigos:
-        se não ini.vivo:
+        se não ini.vivo ou ini.tipo igual 4:
             continuar
         inteiro_64 sx = (ini.x - j.camara_x) * 3
         inteiro_64 sy = ini.y * 3

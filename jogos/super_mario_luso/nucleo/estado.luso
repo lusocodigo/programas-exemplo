@@ -107,6 +107,13 @@ estrutura Jogo:
     inteiro_64 tempo_vitoria
     inteiro_64 camara_x
     inteiro_64 altura_bandeira
+    inteiro_64 bonus_x
+    inteiro_64 retorno_x
+    booleano em_bonus
+    inteiro_64 tema_principal
+    inteiro_64 multimoeda_x
+    inteiro_64 multimoeda_y
+    inteiro_64 multimoeda_rest
 
 função obter_bloco(Jogo j, inteiro_64 bx, inteiro_64 by) devolve inteiro_64:
     se bx menor_que 0 ou bx maior_ou_igual j.largura:
@@ -116,7 +123,7 @@ função obter_bloco(Jogo j, inteiro_64 bx, inteiro_64 by) devolve inteiro_64:
     devolver j.mapa[indice_mapa(j.largura, bx, by)]
 
 função bloco_solido(inteiro_64 codigo) devolve booleano:
-    devolver codigo igual 1 ou codigo igual 2 ou codigo igual 3 ou codigo igual 4 ou codigo igual 6 ou codigo igual 8 ou codigo igual 9 ou codigo igual 10
+    devolver codigo igual 1 ou codigo igual 2 ou codigo igual 3 ou codigo igual 4 ou codigo igual 6 ou codigo igual 8 ou codigo igual 9 ou codigo igual 10 ou codigo igual 12 ou codigo igual 13 ou codigo igual 14
 
 função alterar_bloco(Jogo j, inteiro_64 bx, inteiro_64 by, inteiro_64 novo_codigo) devolve vazio:
     se bx maior_ou_igual 0 e bx menor_que j.largura e by maior_ou_igual 0 e by menor_que j.altura:
@@ -177,6 +184,13 @@ função iniciar_nivel(Jogo j, inteiro_64 num_nivel, booleano manter_poder) devo
     j.tempo_vitoria = 0
     j.camara_x = 0
     j.altura_bandeira = 4 * 16 + 3
+    j.bonus_x = definicao.bonus_x
+    j.retorno_x = definicao.retorno_x
+    j.em_bonus = falso
+    j.tema_principal = definicao.tema
+    j.multimoeda_x = -1
+    j.multimoeda_y = -1
+    j.multimoeda_rest = 0
     j.batida_bloco_x = -1
     j.batida_bloco_y = -1
     j.batida_vida = 0
@@ -236,7 +250,7 @@ função criar_jogo devolve Jogo:
     lista fan_v = criar_fanfarra_vitoria()
     lista mel_d = criar_melodia_derrota()
     inteiro_64 tot = total_niveis()
-    devolver Jogo(0, 1, 1, 1, tot, def1.tema, def1.largura, def1.altura, def1.meta_x, def1.mapa, jog, cog, bs_fogo, def1.inimigos, ef_m, parts, mel, bx_mus, mel_e, bx_e, fan_v, mel_d, 0, 0, 0, verdadeiro, falso, falso, falso, falso, falso, [], 0, 2, 0, -1, -1, 0, 0, def1.tempo_limite, 0, 0, 4 * 16 + 3)
+    devolver Jogo(0, 1, 1, 1, tot, def1.tema, def1.largura, def1.altura, def1.meta_x, def1.mapa, jog, cog, bs_fogo, def1.inimigos, ef_m, parts, mel, bx_mus, mel_e, bx_e, fan_v, mel_d, 0, 0, 0, verdadeiro, falso, falso, falso, falso, falso, [], 0, 2, 0, -1, -1, 0, 0, def1.tempo_limite, 0, 0, 4 * 16 + 3, def1.bonus_x, def1.retorno_x, falso, def1.tema, -1, -1, 0)
 
 função altura_jogador(Jogador jog) devolve inteiro_64:
     se jog.grande e não jog.agachado:

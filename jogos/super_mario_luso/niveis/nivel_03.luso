@@ -3,7 +3,7 @@
 ; ============================================================================
 
 função construir_nivel_03 devolve DefinicaoNivel:
-    inteiro_64 largura = 204
+    inteiro_64 largura = 228
     inteiro_64 altura = 12
     lista[inteiro_64] mapa = criar_mapa_vazio(largura, altura)
 
@@ -39,6 +39,7 @@ função construir_nivel_03 devolve DefinicaoNivel:
     preencher_faixa(mapa, largura, 4, 37, 41, 5)
     preencher_faixa(mapa, largura, 7, 45, 53, 2)
     mapa[indice_mapa(largura, 47, 7)] = 9
+    mapa[indice_mapa(largura, 49, 7)] = 13
     mapa[indice_mapa(largura, 50, 7)] = 3
     preencher_faixa(mapa, largura, 4, 46, 52, 5)
 
@@ -48,16 +49,18 @@ função construir_nivel_03 devolve DefinicaoNivel:
 
     preencher_faixa(mapa, largura, 7, 68, 78, 2)
     preencher_faixa(mapa, largura, 4, 70, 76, 2)
+    mapa[indice_mapa(largura, 70, 4)] = 12
     mapa[indice_mapa(largura, 73, 4)] = 3
     preencher_faixa(mapa, largura, 2, 71, 75, 5)
 
     preencher_faixa(mapa, largura, 7, 83, 94, 2)
+    mapa[indice_mapa(largura, 85, 4)] = 11
     mapa[indice_mapa(largura, 88, 7)] = 9
     preencher_faixa(mapa, largura, 5, 85, 91, 5)
 
-    ; Trio clássico de canos subterrâneos.
+    ; Trio clássico de canos subterrâneos com passagem secreta no do meio.
     colocar_cano(mapa, largura, 102, 3)
-    colocar_cano(mapa, largura, 108, 3)
+    colocar_cano_tunel(mapa, largura, 108, 3)
     colocar_cano(mapa, largura, 114, 2)
 
     ; Galeria de abismos com plataformas suspensas.
@@ -74,11 +77,15 @@ função construir_nivel_03 devolve DefinicaoNivel:
     mapa[indice_mapa(largura, 163, 7)] = 3
     colocar_cano(mapa, largura, 170, 3)
 
-    ; Saída a céu aberto, escada final e bandeira.
+    ; Saída a céu aberto, escada final, bandeira e sala bónus.
     colocar_escada_final(mapa, largura, 177, 5)
     colocar_bandeira(mapa, largura, 190)
+    colocar_sala_bonus(mapa, largura, 206)
 
     lista[Inimigo] inimigos = []
+    adicionar_planta_cano(inimigos, 102, 3)
+    adicionar_planta_cano(inimigos, 114, 2)
+    adicionar_planta_cano(inimigos, 170, 3)
     adicionar_inimigo(inimigos, 14, 9, -1, 0)
     adicionar_inimigo(inimigos, 18, 9, -1, 0)
     adicionar_inimigo(inimigos, 28, 9, 1, 3)
@@ -104,4 +111,4 @@ função construir_nivel_03 devolve DefinicaoNivel:
     adicionar_inimigo(inimigos, 167, 9, -1, 1)
     adicionar_inimigo(inimigos, 174, 9, -1, 0)
 
-    devolver DefinicaoNivel(3, 3, largura, altura, 190, 400, mapa, inimigos)
+    devolver DefinicaoNivel(3, 3, largura, altura, 190, 400, mapa, inimigos, 206, 170)
