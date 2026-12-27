@@ -2,20 +2,6 @@
 ; Núcleo: Motor de Áudio em 2 Canais — Super Mário Luso 2D
 ; ============================================================================
 
-função calcular_duracao_passo(lista notas, inteiro_64 idx, inteiro_64 passo_quadros, inteiro_64 tag_timbre) devolve inteiro_64:
-    inteiro_64 n = comprimento(notas)
-    inteiro_64 lig = 1
-    inteiro_64 k = idx + 1
-    enquanto k menor_que n e lig menor_que 6 e notas[k] igual -1:
-        lig = lig + 1
-        k = k + 1
-    inteiro_64 dur_ms = ((lig * passo_quadros * 33) / 10) * 10
-    se dur_ms menor_que 110:
-        dur_ms = 110
-    se dur_ms maior_que 580:
-        dur_ms = 580
-    devolver dur_ms + tag_timbre
-
 função atualizar_audio(Jogo j) devolve vazio:
     ; Canal 1: efeitos sonoros de ação (< 110 ms), em paralelo com a música.
     se j.efeito_passo maior_que 0:
@@ -47,16 +33,14 @@ função atualizar_audio(Jogo j) devolve vazio:
         se (j.quadro resto 3) igual 0 e j.indice_fanfarra menor_que comprimento(j.fanfarra_vitoria):
             inteiro_64 fn = j.fanfarra_vitoria[j.indice_fanfarra]
             se fn maior_que 0:
-                inteiro_64 dur_fan = calcular_duracao_passo(j.fanfarra_vitoria, j.indice_fanfarra, 3, 9)
-                sistema_tocar_som(fn, dur_fan)
+                sistema_tocar_som(fn, 125)
             j.indice_fanfarra = j.indice_fanfarra + 1
         devolver
     se j.ecra igual 1 e j.jogador.fim_jogo:
-        se (j.quadro resto 4) igual 0 e j.indice_fanfarra menor_que comprimento(j.melodia_derrota):
+        se (j.quadro resto 5) igual 0 e j.indice_fanfarra menor_que comprimento(j.melodia_derrota):
             inteiro_64 fd = j.melodia_derrota[j.indice_fanfarra]
             se fd maior_que 0:
-                inteiro_64 dur_der = calcular_duracao_passo(j.melodia_derrota, j.indice_fanfarra, 4, 1)
-                sistema_tocar_som(fd, dur_der)
+                sistema_tocar_som(fd, 130)
             j.indice_fanfarra = j.indice_fanfarra + 1
         devolver
     se j.ecra igual 1 e j.jogador.tempo_estrela maior_que 0:
@@ -65,31 +49,30 @@ função atualizar_audio(Jogo j) devolve vazio:
             inteiro_64 fe = j.melodia_estrela[j.indice_estrela]
             inteiro_64 fbe = j.baixo_estrela[j.indice_estrela]
             se fe maior_que 0:
-                inteiro_64 dur_fe = calcular_duracao_passo(j.melodia_estrela, j.indice_estrela, 3, 1)
-                sistema_tocar_som(fe, dur_fe)
+                sistema_tocar_som(fe, 110)
             se fbe maior_que 0:
-                inteiro_64 dur_fbe = calcular_duracao_passo(j.baixo_estrela, j.indice_estrela, 3, 1)
-                sistema_tocar_som(fbe, dur_fbe)
+                sistema_tocar_som(fbe, 120)
             j.indice_estrela = j.indice_estrela + 1
             se j.indice_estrela maior_ou_igual n_est:
                 j.indice_estrela = 0
         devolver
-
     inteiro_64 passo_ritmo = 5
     se j.ecra igual 1:
         se j.tema igual 5:
             passo_ritmo = 3
-        se_não_se j.tema igual 4:
-            passo_ritmo = 5
-        se_não:
+        se_não_se j.tema igual 2 ou j.tema igual 3 ou j.tema igual 6 ou j.tema igual 7 ou j.tema igual 8 ou j.tema igual 9 ou j.tema igual 10 ou j.tema igual 11:
             passo_ritmo = 4
         se j.tempo_restante menor_ou_igual 100 e passo_ritmo maior_que 2:
             passo_ritmo = passo_ritmo - 1
-
     se (j.quadro resto passo_ritmo) igual 0:
         inteiro_64 n_notas = comprimento(j.melodia)
         inteiro_64 freq = j.melodia[j.indice_nota]
         inteiro_64 freq_bx = j.baixo[j.indice_nota]
+        inteiro_64 dur_base = 140
+        se passo_ritmo menor_ou_igual 3:
+            dur_base = 110
+        se_não_se passo_ritmo igual 4:
+            dur_base = 120
         inteiro_64 tag_timbre = j.tema
         se tag_timbre igual 10:
             tag_timbre = 6
@@ -97,14 +80,12 @@ função atualizar_audio(Jogo j) devolve vazio:
             tag_timbre = 2
         se_não_se tag_timbre menor_que 1 ou tag_timbre maior_que 9:
             tag_timbre = 1
-
+        inteiro_64 dur_mel = dur_base + tag_timbre
+        inteiro_64 dur_bx = dur_base + 10 + tag_timbre
         se freq maior_que 0:
-            inteiro_64 dur_mel = calcular_duracao_passo(j.melodia, j.indice_nota, passo_ritmo, tag_timbre)
             sistema_tocar_som(freq, dur_mel)
         se freq_bx maior_que 0:
-            inteiro_64 dur_bx = calcular_duracao_passo(j.baixo, j.indice_nota, passo_ritmo, tag_timbre)
             sistema_tocar_som(freq_bx, dur_bx)
-
         j.indice_nota = j.indice_nota + 1
         se j.indice_nota maior_ou_igual n_notas:
             ; Loop contínuo: Tema 1 regressa após a introdução (índice 16); restantes temas ao índice 0.
@@ -112,3 +93,4 @@ função atualizar_audio(Jogo j) devolve vazio:
                 j.indice_nota = 16
             se_não:
                 j.indice_nota = 0
+
