@@ -45,7 +45,13 @@ lusocodigo compilar jogos/super_mario_luso/super_mario_luso_2d.luso formato exec
 
 Abre `super_mario_luso_2d.html` diretamente em qualquer navegador moderno (Chrome, Firefox, Edge, Safari) sem servidor nem dependências.
 
-> **Nota de compatibilidade:** As versões Windows (`PE32+`) e Navegador (`WebAssembly` no motor V8) foram validadas em execução; os empacotadores Linux (`ELF64` X11) e macOS (`Mach-O` AppKit/CoreGraphics) foram validados estruturalmente e beneficiam de teste em máquina Linux/macOS real.
+### Android (`APK` nativo — assinado v1/v2 sem Android SDK nem Java)
+
+```bash
+lusocodigo compilar jogos/super_mario_luso/super_mario_luso_2d.luso formato executavel_android saida super_mario_luso_2d.apk
+```
+
+> **Nota de compatibilidade:** As versões Windows (`PE32+`), Android (`.apk` e PWA offline) e Navegador (`WebAssembly`) foram validadas em execução; os empacotadores Linux (`ELF64` X11) e macOS (`Mach-O` AppKit/CoreGraphics) são gerados diretamente a partir do mesmo código `.luso`.
 
 ### Controlos na Janela 2D
 
@@ -67,30 +73,32 @@ O código-fonte está organizado em módulos pequenos e independentes para facil
 
 ```text
 jogos/super_mario_luso/
-├── super_mario_luso_2d.luso   # Ponto de entrada e ciclo principal (~95 linhas)
+├── super_mario_luso_2d.luso   # Ponto de entrada e ciclo principal (~115 linhas)
 ├── audio/
-│   └── partituras.luso        # Melodia completa, baixo, fanfarra e derrota
+│   └── partituras.luso        # Partituras completas dos 9 níveis, Estrela, fanfarra e derrota
 ├── nucleo/
-│   ├── estado.luso            # Estruturas (Jogador, Jogo, Cogumelo, BolaFogo)
-│   ├── fisica.luso            # Colisões, poderes, inimigos e partículas
-│   └── audio.luso             # Sequenciador de música e efeitos em 2 canais
+│   ├── estado.luso            # Estruturas (Jogador, Jogo, Cogumelo, BolaFogo) e persistência local
+│   ├── fisica.luso            # Colisões, poderes, inimigos, blocos secretos e salas bónus
+│   └── audio.luso             # Sequenciador multi-timbre e efeitos em 2 canais
 ├── graficos/
+│   ├── formas.luso            # Primitivas suaves e gradientes 2D
 │   ├── brasao.luso            # Brasão oficial LusoCódigo (5 quinas) e moedas
-│   ├── personagens.luso       # Sprites HD (Mário, Goomba, Koopa, Flor, Estrela)
-│   ├── cenario.luso           # 5 paletas temáticas, blocos 48×48 e castelo
-│   └── interface.luso         # Dígitos, HUD superior e Mapa do Mundo
+│   ├── personagens.luso       # Sprites HD (Mário, Goomba, Koopa, Planta, Flor, Estrela)
+│   ├── cenario.luso           # 9 paletas temáticas, blocos 48×48 e castelo
+│   └── interface.luso         # Dígitos, HUD superior e Mapa do Mundo (9 ilhas)
 └── niveis/
-    ├── comum_niveis.luso      # Auxiliares para desenhar mapas e inimigos
+    ├── comum_niveis.luso      # Auxiliares de mapas, inimigos e 9 variantes de salas bónus
     ├── registo_niveis.luso    # Registo central (onde ligar novos níveis)
-    └── nivel_01..05.luso      # 5 níveis oficiais desbloqueáveis
+    └── nivel_01..09.luso      # 9 níveis oficiais desbloqueáveis
 ```
 
 ---
 
 ## Funcionalidades
 
-- **Mapa do Mundo e 5 Níveis Desbloqueáveis:** Planície Lusitana (Nível 1), Colinas do Sol (Nível 2), Gruta Subterrânea (Nível 3), Ponte das Nuvens (Nível 4) e Fortaleza Final (Nível 5)
-- **Arquitetura Modular para Contribuições (`niveis/`):** qualquer pessoa pode criar um novo nível (ex.: `niveis/nivel_06.luso`), registá-lo em [`niveis/registo_niveis.luso`](niveis/registo_niveis.luso) e abrir um *Pull Request* — vê o guia em [`niveis/README.md`](niveis/README.md)
-- **Motor 100% autónomo:** usa as chamadas ao sistema operativo do LusoCódigo (`sistema_criar_janela`, `sistema_janela_ativa`, `sistema_limpar_janela`, `sistema_desenhar_retângulo`, `sistema_mostrar_janela`, `sistema_tecla_premida`, `sistema_esperar_milissegundos`, `sistema_tocar_som`)
-- **Gráficos HD (`960 × 576`) e Áudio 8-bit em 2 Canais:** sprites detalhados do Mário, Patrulheiros (Goombas) e Tartarugas (Koopas), cenários com 5 paletas temáticas, música contínua e efeitos sonoros em paralelo
+- **Mapa do Mundo e 9 Níveis Desbloqueáveis:** Planície Lusitana (1), Colinas do Sol (2), Gruta Subterrânea (3), Ponte das Nuvens (4), Fortaleza Final (5), Terras de Gelo (6), Cidadela do Dragão (7), Deserto das Pirâmides (8) e Armada Aérea Final (9), com progresso guardado localmente (`sistema_guardar_valor` / `sistema_ler_valor`)
+- **9 Salas Bónus Distintas e Entradas Secretas:** cada nível tem uma câmara bónus própria (1-UP, estrela, multi-moedas e desafios) com entradas escondidas em canos guardados ou plataformas elevadas
+- **Arquitetura Modular para Contribuições (`niveis/`):** qualquer pessoa pode criar um novo nível (ex.: `niveis/nivel_10.luso`), registá-lo em [`niveis/registo_niveis.luso`](niveis/registo_niveis.luso) e abrir um *Pull Request* — vê o guia em [`niveis/README.md`](niveis/README.md)
+- **Motor 100% autónomo:** usa as chamadas ao sistema operativo do LusoCódigo (`sistema_criar_janela`, `sistema_janela_ativa`, `sistema_limpar_janela`, `sistema_desenhar_retângulo`, `sistema_mostrar_janela`, `sistema_tecla_premida`, `sistema_esperar_milissegundos`, `sistema_tocar_som`, `sistema_guardar_valor`, `sistema_ler_valor`)
+- **Gráficos HD (`960 × 576`) e Áudio Multi-Timbre:** sprites detalhados do Mário, Patrulheiros, Tartarugas, Besouros Blindados e Plantas Carnívoras, 9 músicas completas (`384–464` tempos) com timbres próprios e efeitos sonoros fiéis ao clássico
 - **Física sub-píxel em tempo real:** aceleração horizontal, atrito, salto único por clique com altura variável, *coyote time* e *jump buffer*

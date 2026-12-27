@@ -20,12 +20,16 @@
 ;  13 = Tijolo secreto multi-moeda (6 moedas)
 ;  14 = Cano de saída da sala bónus
 ;
-; Temas visuais (1..5):
+; Temas visuais (1..9):
 ;   1 = Planície Lusitana (dia)
 ;   2 = Colinas do Sol (pôr-do-sol)
 ;   3 = Gruta Subterrânea (caverna)
 ;   4 = Ponte das Nuvens (céu alto)
 ;   5 = Fortaleza Final (noite e lava)
+;   6 = Terras de Gelo (neve)
+;   7 = Cidadela do Dragão (lava e fortaleza)
+;   8 = Deserto das Pirâmides (areia e dunas)
+;   9 = Armada Aérea Final (navios no céu noturno)
 ;
 ; Tipos de inimigos:
 ;   0 = Patrulheiro (Goomba)

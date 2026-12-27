@@ -6,7 +6,7 @@
 [![Jogar Demo WebAssembly](https://img.shields.io/badge/%E2%96%B6%20Jogar%20no%20Navegador-Super%20M%C3%A1rio%20Luso%202D-22c55e?style=for-the-badge)](https://lusocodigo.org/jogos/super-mario-luso/)
 [![Licença MIT](https://img.shields.io/badge/licen%C3%A7a-MIT-e5b94e?style=for-the-badge)](LICENSE)
 
-Repositório oficial de programas de exemplo, jogos e demonstrações escritos em **LusoCódigo** (linguagem 100% Português), com compilação direta para executáveis nativos e WebAssembly sem dependências externas.
+Repositório oficial de programas de exemplo, jogos e demonstrações escritos em **LusoCódigo** (linguagem 100% Português), com compilação direta para executáveis nativos, Android (`.apk`) e WebAssembly sem dependências externas.
 
 <a href="https://lusocodigo.org/jogos/super-mario-luso/">
   <img src="jogos/super_mario_luso/preview.png" alt="Super Mário Luso 2D escrito em LusoCódigo a correr em WebAssembly" width="760" />
@@ -30,7 +30,7 @@ python -m pip install lusocodigo
 
 | Programa | Nível | Pasta | Descrição |
 |----------|-------|-------|-----------|
-| **Super Mário Luso 2D** | Nível 3 | [jogos/super_mario_luso/](jogos/super_mario_luso/README.md) | Jogo de plataformas 2D nativo e autónomo (`.luso` → `.exe` / Linux / macOS / WebAssembly sem Python nem dependências) |
+| **Super Mário Luso 2D** | Nível 3 | [jogos/super_mario_luso/](jogos/super_mario_luso/README.md) | Jogo de plataformas 2D nativo e autónomo (`.luso` → Windows / Linux / macOS / Android `.apk` / WebAssembly sem Python nem dependências) |
 
 ---
 
@@ -55,6 +55,9 @@ chmod +x super_mario_luso_2d && ./super_mario_luso_2d
 
 # Navegador Web (WebAssembly + HTML autónomo, sem dependências)
 lusocodigo compilar jogos/super_mario_luso/super_mario_luso_2d.luso formato executavel_web saida super_mario_luso_2d.html
+
+# Android (APK nativo assinado v1/v2, sem Android SDK nem Java)
+lusocodigo compilar jogos/super_mario_luso/super_mario_luso_2d.luso formato executavel_android saida super_mario_luso_2d.apk
 ```
 
 ### Verificar sintaxe e tipos de um ficheiro `.luso`

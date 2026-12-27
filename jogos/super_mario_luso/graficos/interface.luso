@@ -343,7 +343,7 @@ função desenhar_mapa_mundo(ponteiro jan, Jogo j) devolve vazio:
 
     inteiro_64 n_tot = j.total_niveis_disp
 
-    ; Ilhas temáticas dos 5 mundos.
+    ; Ilhas temáticas dos níveis no mapa.
     inteiro_64 i = 1
     enquanto i menor_ou_igual n_tot:
         inteiro_64 ix = coordenada_no_mapa(i, n_tot, verdadeiro)
