@@ -180,9 +180,9 @@ função desenhar_hud(ponteiro jan, Jogo j) devolve vazio:
         desenhar_numero(jan, 456, 256, j.jogador.pontos, 5, 0xFFFFFF)
 
 função coordenada_no_mapa(inteiro_64 idx, inteiro_64 total, booleano eixo_x) devolve inteiro_64:
-    se total menor_ou_igual 10:
+    se total menor_ou_igual 11:
         se eixo_x:
-            devolver 66 + (idx - 1) * 92
+            devolver 60 + (idx - 1) * 84
         se (idx resto 2) igual 1:
             devolver 344
         devolver 242
@@ -285,7 +285,7 @@ função desenhar_ilha_bioma(ponteiro jan, inteiro_64 idx, inteiro_64 nx, inteir
         sistema_desenhar_retângulo(jan, nx - 2, ny - 74, 4, 48, 0xCBD5E1)
         desenhar_retangulo_arredondado(jan, nx + 2, ny - 72, 22, 14, 2, 0xEF4444)
         desenhar_estrela_5_pontas(jan, nx, ny - 78, 6, 0x854D0E, 0xFACC15, 0xFFFFFF)
-    se_não:
+    se_não_se idx igual 10:
         ; Ilha 10: Estrada Estelar (nebulosa violeta, plataforma cósmica e estrela dourada).
         desenhar_elipse(jan, nx, ny + 52, 56, 10, 0x0B326B)
         desenhar_elipse(jan, nx, ny + 14, 62, 20, 0x2E1065)
@@ -293,6 +293,16 @@ função desenhar_ilha_bioma(ponteiro jan, inteiro_64 idx, inteiro_64 nx, inteir
         desenhar_esfera(jan, nx - 32, ny - 24, 9, 9, 0xA78BFA)
         desenhar_esfera(jan, nx + 32, ny - 22, 7, 7, 0xC4B5FD)
         desenhar_estrela_5_pontas(jan, nx, ny - 46, 15, 0x854D0E, 0xFDE047, 0xFFFFFF)
+    se_não:
+        ; Ilha 11: Reino dos Cogumelos (ilha esmeralda com cogumelo gigante clássico).
+        desenhar_elipse(jan, nx, ny + 26, 66, 22, 0x0B326B)
+        desenhar_elipse(jan, nx, ny + 18, 62, 20, 0x4ADE80)
+        desenhar_cupula_esfera(jan, nx, ny + 16, 52, 34, 0x16A34A)
+        sistema_desenhar_retângulo(jan, nx - 10, ny - 36, 20, 24, 0xFEF3C7)
+        desenhar_esfera(jan, nx, ny - 44, 24, 15, 0xDC2626)
+        desenhar_esfera(jan, nx - 12, ny - 47, 5, 5, 0xFFFFFF)
+        desenhar_esfera(jan, nx + 12, ny - 47, 5, 5, 0xFFFFFF)
+        desenhar_esfera(jan, nx, ny - 52, 5, 4, 0xFFFFFF)
 
 função desenhar_mapa_mundo(ponteiro jan, Jogo j) devolve vazio:
     ; Céu panorâmico e oceano com degradê contínuo.
@@ -444,7 +454,10 @@ função desenhar_mapa_mundo(ponteiro jan, Jogo j) devolve vazio:
 
     inteiro_64 esp_pip = 44
     inteiro_64 base_pip = 310
-    se n_tot maior_que 9:
+    se n_tot maior_que 10:
+        esp_pip = 27
+        base_pip = 284
+    se_não_se n_tot maior_que 9:
         esp_pip = 30
         base_pip = 286
     se_não_se n_tot maior_que 5:

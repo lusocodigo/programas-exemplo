@@ -93,7 +93,7 @@ função desenhar_fundo(ponteiro jan, Jogo j) devolve vazio:
 
     inteiro_64 cam3 = j.camara_x * 3
 
-    se j.tema igual 1 ou j.tema igual 2 ou j.tema igual 4 ou j.tema igual 8:
+    se j.tema igual 1 ou j.tema igual 2 ou j.tema igual 4 ou j.tema igual 8 ou j.tema igual 11:
         inteiro_64 cor_sol = 0xFCE040
         se j.tema igual 2:
             cor_sol = 0xFF8830
@@ -180,7 +180,7 @@ função desenhar_fundo(ponteiro jan, Jogo j) devolve vazio:
                 desenhar_montanha(jan, mx + 470, 480, 120, 120, cor_m1, cor_m2, cor_pico, 24)
             im = im + 1
 
-    se j.tema igual 1 ou j.tema igual 2 ou j.tema igual 6:
+    se j.tema igual 1 ou j.tema igual 2 ou j.tema igual 6 ou j.tema igual 11:
         inteiro_64 cor_col1 = 0x1A623B
         inteiro_64 cor_col2 = 0x2B8654
         inteiro_64 cor_col3 = 0x44C27C
@@ -258,7 +258,7 @@ função desenhar_fundo(ponteiro jan, Jogo j) devolve vazio:
             desenhar_elipse(jan, ax_c + 117, chama_y + 2, 4, 6, 0xFACC15)
             iar = iar + 1
 
-    se j.tema igual 1 ou j.tema igual 2:
+    se j.tema igual 1 ou j.tema igual 2 ou j.tema igual 11:
         inteiro_64 desloc_arb = (cam3 / 2) resto 510
         inteiro_64 iarb = -1
         enquanto iarb menor_que 3:
@@ -354,7 +354,7 @@ função desenhar_bloco(ponteiro jan, Jogo j, inteiro_64 bx, inteiro_64 by, inte
                 sistema_desenhar_retângulo(jan, sx + lx, sy + 12, 4, lh, cor_relva)
                 sistema_desenhar_retângulo(jan, sx + lx, sy + 12, 2, lh - 1, misturar_cores(cor_relva, cor_relva_topo, 1, 2))
                 lamina = lamina + 1
-            se (j.tema igual 1 ou j.tema igual 2) e (bx resto 5) igual 2 e obter_bloco(j, bx, 9) igual 0:
+            se (j.tema igual 1 ou j.tema igual 2 ou j.tema igual 11) e (bx resto 5) igual 2 e obter_bloco(j, bx, 9) igual 0:
                 sistema_desenhar_retângulo(jan, sx + 22, sy - 10, 3, 10, 0x2CA82C)
                 desenhar_esfera(jan, sx + 23, sy - 14, 6, 5, 0xFFE040)
                 desenhar_elipse(jan, sx + 23, sy - 14, 2, 2, 0xFF5050)
@@ -600,6 +600,11 @@ função desenhar_castelo(ponteiro jan, Jogo j) devolve vazio:
         c_mur = 0x4C1D95
         c_mur_s = 0x2E1065
         c_torre = 0x6D28D9
+        c_jan = 0xFDE047
+    se_não_se j.tema igual 11:
+        c_mur = 0x15803D
+        c_mur_s = 0x14532D
+        c_torre = 0x22C55E
         c_jan = 0xFDE047
 
     ; Mastro e galhardete LusoCódigo no topo da torre central.

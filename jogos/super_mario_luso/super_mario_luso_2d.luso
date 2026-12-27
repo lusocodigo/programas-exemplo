@@ -3,7 +3,7 @@
 ; ============================================================================
 ; 100% LusoCódigo puro, sem Python e sem bibliotecas externas.
 ; Módulos do projeto:
-;   - niveis/   : definição dos 10 níveis temáticos + registo para contribuições
+;   - niveis/   : definição dos 11 níveis temáticos + registo para contribuições
 ;   - audio/    : partituras completas (melodia, baixo, fanfarra, derrota)
 ;   - nucleo/   : estruturas de estado, motor de áudio e física/colisões
 ;   - graficos/ : formas suaves, brasão oficial, moedas, personagens, cenário e interface HUD

@@ -18,9 +18,10 @@ importar "nivel_07.luso"
 importar "nivel_08.luso"
 importar "nivel_09.luso"
 importar "nivel_10.luso"
+importar "nivel_11.luso"
 
 função total_niveis devolve inteiro_64:
-    devolver 10
+    devolver 11
 
 função carregar_nivel(inteiro_64 num) devolve DefinicaoNivel:
     se num igual 1:
@@ -41,4 +42,6 @@ função carregar_nivel(inteiro_64 num) devolve DefinicaoNivel:
         devolver construir_nivel_08()
     se_não_se num igual 9:
         devolver construir_nivel_09()
-    devolver construir_nivel_10()
+    se_não_se num igual 10:
+        devolver construir_nivel_10()
+    devolver construir_nivel_11()
