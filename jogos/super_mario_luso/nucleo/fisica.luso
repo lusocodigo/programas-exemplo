@@ -556,11 +556,6 @@ função atualizar_jogador(Jogo j, booleano esq, booleano dir, booleano cima, bo
     se caixa_colide_mapa(j, j.jogador.x, j.jogador.y + 1, w, h):
         j.jogador.no_chao = verdadeiro
 
-    se j.em_bonus e j.jogador.espera_tunel igual 0:
-        se obter_bloco(j, (j.jogador.x + 12) / 16, (j.jogador.y + h - 2) / 16) igual 14:
-            sair_sala_bonus(j)
-            devolver
-
     se j.jogador.y maior_ou_igual j.altura * 16:
         aplicar_dano(j, verdadeiro)
         devolver
