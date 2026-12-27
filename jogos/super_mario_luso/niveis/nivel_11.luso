@@ -1,5 +1,5 @@
 ; ============================================================================
-; Nível 11 — Reino dos Cogumelos (Tema 11: Reino dos Cogumelos Clássico)
+; Nível 11 — Selva Tropical (Tema 11: Selva e Ruínas Esmeralda)
 ; ============================================================================
 
 função construir_nivel_11 devolve DefinicaoNivel:
@@ -7,82 +7,94 @@ função construir_nivel_11 devolve DefinicaoNivel:
     inteiro_64 altura = 12
     lista[inteiro_64] mapa = criar_mapa_vazio(largura, altura)
 
-    ; Secções do Reino dos Cogumelos com abismos, pontes e chão até à meta.
-    colocar_chao(mapa, largura, 0, 66)
-    colocar_chao(mapa, largura, 70, 112)
-    colocar_chao(mapa, largura, 116, 156)
-    colocar_chao(mapa, largura, 160, 215)
+    ; Seis ilhas da selva separadas por rios e barrancos.
+    colocar_chao(mapa, largura, 0, 28)
+    colocar_chao(mapa, largura, 32, 60)
+    colocar_chao(mapa, largura, 65, 96)
+    colocar_chao(mapa, largura, 100, 130)
+    colocar_chao(mapa, largura, 135, 160)
+    colocar_chao(mapa, largura, 164, 215)
 
-    ; Secção 1: entrada clássica com blocos surpresa, poder, canos e escada.
-    mapa[indice_mapa(largura, 12, 7)] = 3
-    mapa[indice_mapa(largura, 16, 7)] = 2
-    mapa[indice_mapa(largura, 17, 7)] = 9
-    mapa[indice_mapa(largura, 18, 7)] = 2
-    mapa[indice_mapa(largura, 17, 4)] = 3
-    colocar_cano(mapa, largura, 24, 2)
-    colocar_cano(mapa, largura, 32, 3)
-    colocar_escada(mapa, largura, 40, 3)
-    preencher_faixa(mapa, largura, 7, 46, 51, 2)
-    mapa[indice_mapa(largura, 48, 7)] = 9
-    preencher_faixa(mapa, largura, 4, 47, 50, 5)
-    colocar_cano(mapa, largura, 56, 2)
+    ; Secção 1: clareira inicial com poder e pântano de canos alternados.
+    mapa[indice_mapa(largura, 10, 7)] = 3
+    mapa[indice_mapa(largura, 13, 7)] = 2
+    mapa[indice_mapa(largura, 14, 7)] = 9
+    mapa[indice_mapa(largura, 15, 7)] = 2
+    colocar_cano(mapa, largura, 20, 2)
+    colocar_cano(mapa, largura, 25, 3)
 
-    ; Secção 2: ponte aérea, estrela, bloco 1-UP oculto e cano secreto elevado.
-    colocar_arco_moedas(mapa, largura, 68, 6)
-    preencher_faixa(mapa, largura, 7, 76, 84, 2)
-    mapa[indice_mapa(largura, 80, 7)] = 12
-    preencher_faixa(mapa, largura, 4, 78, 82, 5)
-    mapa[indice_mapa(largura, 89, 7)] = 13
-    mapa[indice_mapa(largura, 96, 4)] = 11
-    preencher_faixa(mapa, largura, 7, 100, 106, 8)
-    colocar_cano_tunel_base(mapa, largura, 102, 6, 2)
-    mapa[indice_mapa(largura, 100, 4)] = 5
-    mapa[indice_mapa(largura, 105, 4)] = 5
+    ; Secção 2: copa alta da selva com dupla rota e moedas suspensas.
+    colocar_arco_moedas(mapa, largura, 30, 6)
+    preencher_faixa(mapa, largura, 7, 36, 42, 8)
+    preencher_faixa(mapa, largura, 4, 38, 41, 5)
+    mapa[indice_mapa(largura, 45, 7)] = 3
+    colocar_cano(mapa, largura, 49, 2)
+    preencher_faixa(mapa, largura, 7, 54, 58, 2)
+    mapa[indice_mapa(largura, 56, 7)] = 12
 
-    ; Secção 3: colinas centrais com cano alto, blocos de tijolo e escada dupla.
-    colocar_arco_moedas(mapa, largura, 114, 6)
-    colocar_cano(mapa, largura, 124, 3)
-    preencher_faixa(mapa, largura, 7, 132, 139, 2)
-    mapa[indice_mapa(largura, 135, 7)] = 9
-    mapa[indice_mapa(largura, 137, 7)] = 3
-    preencher_faixa(mapa, largura, 4, 134, 138, 5)
-    colocar_escada(mapa, largura, 144, 4)
-    colocar_escada_descida(mapa, largura, 149, 4)
+    ; Secção 3: ruínas antigas em degraus e cano secreto elevado.
+    colocar_arco_moedas(mapa, largura, 62, 5)
+    colocar_escada(mapa, largura, 68, 4)
+    colocar_escada_descida(mapa, largura, 73, 4)
+    preencher_faixa(mapa, largura, 7, 84, 90, 8)
+    colocar_cano_tunel_base(mapa, largura, 86, 6, 2)
+    mapa[indice_mapa(largura, 84, 4)] = 5
+    mapa[indice_mapa(largura, 89, 4)] = 5
+    mapa[indice_mapa(largura, 93, 7)] = 13
 
-    ; Secção 4: reta final com cano guardado, grande escada de 6 degraus, bandeira em x=202 e sala bónus.
-    colocar_arco_moedas(mapa, largura, 158, 5)
-    preencher_faixa(mapa, largura, 7, 169, 176, 2)
-    mapa[indice_mapa(largura, 172, 7)] = 3
-    colocar_cano(mapa, largura, 182, 2)
+    ; Secção 4: vale dos troncos com bloco 1-UP oculto e cano alto.
+    colocar_arco_moedas(mapa, largura, 98, 6)
+    colocar_cano(mapa, largura, 105, 3)
+    preencher_faixa(mapa, largura, 7, 112, 117, 2)
+    mapa[indice_mapa(largura, 114, 4)] = 11
+    preencher_faixa(mapa, largura, 7, 121, 126, 8)
+    mapa[indice_mapa(largura, 123, 4)] = 5
+    mapa[indice_mapa(largura, 124, 4)] = 5
+
+    ; Secção 5: templo da selva com poder e ponte suspensa.
+    colocar_arco_moedas(mapa, largura, 132, 6)
+    preencher_faixa(mapa, largura, 7, 139, 146, 2)
+    mapa[indice_mapa(largura, 142, 7)] = 9
+    mapa[indice_mapa(largura, 144, 7)] = 3
+    preencher_faixa(mapa, largura, 4, 140, 144, 5)
+    colocar_escada(mapa, largura, 151, 4)
+
+    ; Secção 6: reta final até à meta em x=202 e sala bónus.
+    colocar_arco_moedas(mapa, largura, 162, 5)
+    preencher_faixa(mapa, largura, 7, 171, 178, 2)
+    mapa[indice_mapa(largura, 174, 7)] = 3
+    colocar_cano(mapa, largura, 183, 2)
     colocar_escada_final(mapa, largura, 189, 6)
     colocar_bandeira(mapa, largura, 202)
 
     lista[Inimigo] inimigos = []
     colocar_sala_bonus(mapa, inimigos, largura, 218, 11)
-    adicionar_planta_cano(inimigos, 24, 2)
-    adicionar_planta_cano(inimigos, 32, 3)
-    adicionar_planta_cano(inimigos, 124, 3)
-    adicionar_planta_cano(inimigos, 182, 2)
-    adicionar_inimigo(inimigos, 15, 9, -1, 0)
-    adicionar_inimigo(inimigos, 21, 9, -1, 0)
-    adicionar_inimigo(inimigos, 29, 9, -1, 1)
-    adicionar_inimigo(inimigos, 36, 9, -1, 0)
-    adicionar_inimigo(inimigos, 48, 6, -1, 2)
-    adicionar_inimigo(inimigos, 53, 9, -1, 1)
-    adicionar_inimigo(inimigos, 61, 9, -1, 0)
-    adicionar_inimigo(inimigos, 74, 9, -1, 1)
-    adicionar_inimigo(inimigos, 80, 6, 1, 2)
-    adicionar_inimigo(inimigos, 86, 9, -1, 0)
-    adicionar_inimigo(inimigos, 93, 9, -1, 3)
-    adicionar_inimigo(inimigos, 105, 6, -1, 1)
+    adicionar_planta_cano(inimigos, 20, 2)
+    adicionar_planta_cano(inimigos, 49, 2)
+    adicionar_planta_cano(inimigos, 105, 3)
+    adicionar_planta_cano(inimigos, 183, 2)
+    adicionar_inimigo(inimigos, 17, 9, -1, 0)
+    adicionar_inimigo(inimigos, 23, 9, -1, 1)
+    adicionar_inimigo(inimigos, 35, 9, -1, 0)
+    adicionar_inimigo(inimigos, 39, 6, 1, 2)
+    adicionar_inimigo(inimigos, 44, 9, -1, 1)
+    adicionar_inimigo(inimigos, 56, 6, -1, 0)
+    adicionar_inimigo(inimigos, 58, 9, -1, 3)
+    adicionar_inimigo(inimigos, 79, 9, -1, 1)
+    adicionar_inimigo(inimigos, 88, 6, -1, 2)
+    adicionar_inimigo(inimigos, 92, 9, -1, 0)
+    adicionar_inimigo(inimigos, 102, 9, -1, 3)
+    adicionar_inimigo(inimigos, 115, 6, 1, 1)
     adicionar_inimigo(inimigos, 119, 9, -1, 0)
-    adicionar_inimigo(inimigos, 129, 9, -1, 1)
-    adicionar_inimigo(inimigos, 136, 6, 1, 2)
-    adicionar_inimigo(inimigos, 141, 9, -1, 0)
-    adicionar_inimigo(inimigos, 167, 9, -1, 1)
-    adicionar_inimigo(inimigos, 173, 6, 1, 0)
-    adicionar_inimigo(inimigos, 179, 9, -1, 3)
-    adicionar_inimigo(inimigos, 186, 9, -1, 2)
-    adicionar_inimigo(inimigos, 198, 9, -1, 0)
+    adicionar_inimigo(inimigos, 124, 6, -1, 2)
+    adicionar_inimigo(inimigos, 128, 9, -1, 3)
+    adicionar_inimigo(inimigos, 137, 9, -1, 1)
+    adicionar_inimigo(inimigos, 143, 6, 1, 2)
+    adicionar_inimigo(inimigos, 148, 9, -1, 0)
+    adicionar_inimigo(inimigos, 169, 9, -1, 1)
+    adicionar_inimigo(inimigos, 175, 6, 1, 0)
+    adicionar_inimigo(inimigos, 180, 9, -1, 3)
+    adicionar_inimigo(inimigos, 187, 9, -1, 2)
+    adicionar_inimigo(inimigos, 198, 9, -1, 3)
 
-    devolver DefinicaoNivel(11, 11, largura, altura, 202, 400, mapa, inimigos, 218, 164)
+    devolver DefinicaoNivel(11, 11, largura, altura, 202, 400, mapa, inimigos, 218, 166)

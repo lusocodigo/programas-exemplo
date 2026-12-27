@@ -294,15 +294,15 @@ função desenhar_ilha_bioma(ponteiro jan, inteiro_64 idx, inteiro_64 nx, inteir
         desenhar_esfera(jan, nx + 32, ny - 22, 7, 7, 0xC4B5FD)
         desenhar_estrela_5_pontas(jan, nx, ny - 46, 15, 0x854D0E, 0xFDE047, 0xFFFFFF)
     se_não:
-        ; Ilha 11: Reino dos Cogumelos (ilha esmeralda com cogumelo gigante clássico).
+        ; Ilha 11: Selva Tropical (mata verde densa, palmeira e templo esmeralda).
         desenhar_elipse(jan, nx, ny + 26, 66, 22, 0x0B326B)
-        desenhar_elipse(jan, nx, ny + 18, 62, 20, 0x4ADE80)
-        desenhar_cupula_esfera(jan, nx, ny + 16, 52, 34, 0x16A34A)
-        sistema_desenhar_retângulo(jan, nx - 10, ny - 36, 20, 24, 0xFEF3C7)
-        desenhar_esfera(jan, nx, ny - 44, 24, 15, 0xDC2626)
-        desenhar_esfera(jan, nx - 12, ny - 47, 5, 5, 0xFFFFFF)
-        desenhar_esfera(jan, nx + 12, ny - 47, 5, 5, 0xFFFFFF)
-        desenhar_esfera(jan, nx, ny - 52, 5, 4, 0xFFFFFF)
+        desenhar_elipse(jan, nx, ny + 18, 62, 20, 0x10B981)
+        desenhar_cupula_esfera(jan, nx, ny + 16, 52, 34, 0x047857)
+        desenhar_degrade_horizontal(jan, nx - 16, ny - 36, 32, 26, 0x10B981, 0x064E3B, 4)
+        desenhar_retangulo_arredondado(jan, nx - 12, ny - 44, 24, 10, 2, 0x34D399)
+        sistema_desenhar_retângulo(jan, nx + 28, ny - 34, 6, 36, 0x78350F)
+        desenhar_esfera(jan, nx + 22, ny - 38, 12, 6, 0x16A34A)
+        desenhar_esfera(jan, nx + 36, ny - 36, 12, 6, 0x22C55E)
 
 função desenhar_mapa_mundo(ponteiro jan, Jogo j) devolve vazio:
     ; Céu panorâmico e oceano com degradê contínuo.

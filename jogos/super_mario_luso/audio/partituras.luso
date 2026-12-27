@@ -580,50 +580,50 @@ função criar_baixo_estrelas devolve lista:
     anexar_trecho(bx, be_d)
     devolver bx
 
-função criar_melodia_original devolve lista:
-    ; Tema 11 — Reino dos Cogumelos (inspirado no Overworld do jogo original, Dó Maior, 384 tempos).
+função criar_melodia_selva devolve lista:
+    ; Tema 11 — Selva Tropical (melodia original em Ré Dórico, 384 tempos).
     lista mel = []
-    lista o_a = [659, 659, 0, 659, 0, 523, 659, 0, 784, 0, 0, 0, 392, 0, 0, 0, 523, 0, 0, 392, 0, 0, 330, 0, 0, 440, 0, 494, 0, 466, 440, 0]
-    lista o_b = [392, 659, 784, 880, 0, 698, 784, 0, 659, 0, 523, 587, 494, 0, 0, 0, 659, 659, 0, 659, 0, 523, 659, 0, 784, 0, 0, 0, 392, 0, 0, 0]
-    lista o_c = [440, 523, 659, 0, 587, 523, 440, 0, 392, 440, 523, 587, 0, 440, 392, 0, 659, 784, 880, 0, 698, 659, 587, 0, 523, 587, 659, 784, 0, 698, 659, 0]
-    lista o_d = [659, 523, 440, 392, 0, 440, 523, 0, 659, 587, 523, 440, 0, 392, 440, 0, 392, 523, 659, 784, 698, 659, 587, 0, 523, 659, 784, 880, 0, 784, 698, 0]
-    lista o_e = [523, 659, 784, 698, 659, 587, 523, 0, 440, 523, 659, 587, 440, 392, 440, 0, 392, 440, 523, 587, 659, 587, 523, 494, 0, 440, 392, 440, 0, 392, 0, 0]
-    lista o_f = [659, 784, 659, 587, 523, 0, 587, 659, 587, 523, 494, 0, 440, 494, 440, 0, 392, 440, 523, 392, 330, 392, 440, 0, 392, 330, 392, 440, 523, 0, 523, 0]
-    anexar_trecho(mel, o_a)
-    anexar_trecho(mel, o_b)
-    anexar_trecho(mel, o_a)
-    anexar_trecho(mel, o_b)
-    anexar_trecho(mel, o_c)
-    anexar_trecho(mel, o_d)
-    anexar_trecho(mel, o_e)
-    anexar_trecho(mel, o_f)
-    anexar_trecho(mel, o_a)
-    anexar_trecho(mel, o_b)
-    anexar_trecho(mel, o_c)
-    anexar_trecho(mel, o_d)
+    lista j_a = [587, 0, 659, 0, 698, 784, 880, 0, 784, 0, 698, 659, 587, 0, 440, 0, 523, 0, 587, 0, 659, 698, 784, 0, 659, 0, 587, 523, 440, 0, 0, 0]
+    lista j_b = [587, 698, 880, 0, 784, 0, 698, 0, 659, 587, 523, 0, 440, 0, 523, 0, 587, 0, 659, 698, 784, 0, 880, 0, 784, 698, 659, 523, 587, 0, 0, 0]
+    lista j_c = [440, 0, 523, 0, 587, 0, 659, 698, 784, 0, 698, 0, 659, 587, 523, 0, 440, 523, 587, 659, 698, 0, 784, 0, 880, 0, 784, 698, 659, 0, 0, 0]
+    lista j_d = [880, 0, 784, 698, 659, 0, 587, 0, 523, 0, 587, 659, 698, 0, 587, 0, 523, 0, 440, 0, 392, 0, 440, 523, 587, 0, 440, 0, 587, 0, 0, 0]
+    lista j_e = [698, 0, 784, 880, 784, 698, 659, 0, 587, 0, 659, 698, 659, 587, 523, 0, 440, 0, 523, 587, 659, 0, 698, 784, 659, 0, 587, 523, 440, 0, 0, 0]
+    lista j_f = [587, 0, 440, 523, 587, 0, 698, 0, 659, 0, 587, 523, 440, 0, 392, 0, 440, 523, 587, 659, 698, 0, 784, 0, 698, 659, 587, 523, 587, 0, 0, 0]
+    anexar_trecho(mel, j_a)
+    anexar_trecho(mel, j_b)
+    anexar_trecho(mel, j_a)
+    anexar_trecho(mel, j_b)
+    anexar_trecho(mel, j_c)
+    anexar_trecho(mel, j_d)
+    anexar_trecho(mel, j_e)
+    anexar_trecho(mel, j_f)
+    anexar_trecho(mel, j_a)
+    anexar_trecho(mel, j_b)
+    anexar_trecho(mel, j_c)
+    anexar_trecho(mel, j_d)
     devolver mel
 
-função criar_baixo_original devolve lista:
-    ; Baixo caminhante em Dó Maior — Reino dos Cogumelos (384 tempos).
+função criar_baixo_selva devolve lista:
+    ; Baixo tribal sincopado em Ré Dórico — Selva Tropical (384 tempos).
     lista bx = []
-    lista ob_a = [131, 0, 196, 0, 131, 0, 196, 0, 147, 0, 220, 0, 147, 0, 220, 0, 131, 0, 196, 0, 131, 0, 196, 0, 147, 0, 220, 0, 147, 0, 220, 0]
-    lista ob_b = [165, 0, 247, 0, 165, 0, 247, 0, 175, 0, 262, 0, 175, 0, 262, 0, 165, 0, 247, 0, 165, 0, 247, 0, 175, 0, 262, 0, 175, 0, 262, 0]
-    lista ob_c = [196, 0, 294, 0, 196, 0, 294, 0, 220, 0, 330, 0, 220, 0, 330, 0, 196, 0, 294, 0, 196, 0, 294, 0, 220, 0, 330, 0, 220, 0, 330, 0]
-    lista ob_d = [147, 0, 220, 0, 147, 0, 220, 0, 131, 0, 196, 0, 131, 0, 196, 0, 165, 0, 247, 0, 165, 0, 247, 0, 147, 0, 220, 0, 147, 0, 220, 0]
-    lista ob_e = [131, 0, 196, 0, 131, 0, 196, 0, 110, 0, 165, 0, 110, 0, 165, 0, 131, 0, 196, 0, 131, 0, 196, 0, 110, 0, 165, 0, 110, 0, 165, 0]
-    lista ob_f = [147, 0, 220, 0, 147, 0, 220, 0, 165, 0, 247, 0, 165, 0, 247, 0, 131, 0, 196, 0, 131, 0, 196, 0, 147, 0, 220, 0, 147, 0, 220, 0]
-    anexar_trecho(bx, ob_a)
-    anexar_trecho(bx, ob_b)
-    anexar_trecho(bx, ob_a)
-    anexar_trecho(bx, ob_b)
-    anexar_trecho(bx, ob_c)
-    anexar_trecho(bx, ob_d)
-    anexar_trecho(bx, ob_e)
-    anexar_trecho(bx, ob_f)
-    anexar_trecho(bx, ob_a)
-    anexar_trecho(bx, ob_b)
-    anexar_trecho(bx, ob_c)
-    anexar_trecho(bx, ob_d)
+    lista jb_a = [147, 0, 0, 220, 147, 0, 220, 0, 147, 0, 0, 220, 131, 0, 196, 0, 131, 0, 0, 196, 131, 0, 196, 0, 147, 0, 220, 0, 147, 0, 0, 0]
+    lista jb_b = [175, 0, 0, 262, 175, 0, 262, 0, 165, 0, 0, 247, 147, 0, 220, 0, 131, 0, 0, 196, 147, 0, 220, 0, 165, 0, 220, 0, 147, 0, 0, 0]
+    lista jb_c = [220, 0, 0, 294, 220, 0, 294, 0, 196, 0, 0, 294, 196, 0, 262, 0, 175, 0, 0, 262, 165, 0, 247, 0, 147, 0, 220, 0, 147, 0, 0, 0]
+    lista jb_d = [147, 0, 0, 220, 175, 0, 262, 0, 196, 0, 0, 294, 175, 0, 220, 0, 165, 0, 0, 247, 131, 0, 196, 0, 147, 0, 220, 0, 147, 0, 0, 0]
+    lista jb_e = [175, 0, 0, 262, 196, 0, 294, 0, 220, 0, 0, 294, 196, 0, 262, 0, 175, 0, 0, 262, 147, 0, 220, 0, 131, 0, 196, 0, 147, 0, 0, 0]
+    lista jb_f = [147, 0, 0, 220, 131, 0, 196, 0, 165, 0, 0, 247, 147, 0, 220, 0, 175, 0, 0, 262, 196, 0, 294, 0, 165, 0, 220, 0, 147, 0, 0, 0]
+    anexar_trecho(bx, jb_a)
+    anexar_trecho(bx, jb_b)
+    anexar_trecho(bx, jb_a)
+    anexar_trecho(bx, jb_b)
+    anexar_trecho(bx, jb_c)
+    anexar_trecho(bx, jb_d)
+    anexar_trecho(bx, jb_e)
+    anexar_trecho(bx, jb_f)
+    anexar_trecho(bx, jb_a)
+    anexar_trecho(bx, jb_b)
+    anexar_trecho(bx, jb_c)
+    anexar_trecho(bx, jb_d)
     devolver bx
 
 função criar_melodia_tema(inteiro_64 tema) devolve lista:
@@ -646,7 +646,7 @@ função criar_melodia_tema(inteiro_64 tema) devolve lista:
     se_não_se tema igual 10:
         devolver criar_melodia_estrelas()
     se_não_se tema igual 11:
-        devolver criar_melodia_original()
+        devolver criar_melodia_selva()
     devolver criar_melodia_completa()
 
 função criar_baixo_tema(inteiro_64 tema) devolve lista:
@@ -669,5 +669,5 @@ função criar_baixo_tema(inteiro_64 tema) devolve lista:
     se_não_se tema igual 10:
         devolver criar_baixo_estrelas()
     se_não_se tema igual 11:
-        devolver criar_baixo_original()
+        devolver criar_baixo_selva()
     devolver criar_baixo_completo()

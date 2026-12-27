@@ -96,7 +96,7 @@ jogos/super_mario_luso/
 
 ## Funcionalidades
 
-- **Mapa do Mundo e 11 Níveis Desbloqueáveis:** Planície Lusitana (1), Colinas do Sol (2), Gruta Subterrânea (3), Ponte das Nuvens (4), Fortaleza Final (5), Terras de Gelo (6), Cidadela do Dragão (7), Deserto das Pirâmides (8), Armada Aérea Final (9), Estrada Estelar (10) e Reino dos Cogumelos (11), com progresso guardado localmente (`sistema_guardar_valor` / `sistema_ler_valor`)
+- **Mapa do Mundo e 11 Níveis Desbloqueáveis:** Planície Lusitana (1), Colinas do Sol (2), Gruta Subterrânea (3), Ponte das Nuvens (4), Fortaleza Final (5), Terras de Gelo (6), Cidadela do Dragão (7), Deserto das Pirâmides (8), Armada Aérea Final (9), Estrada Estelar (10) e Selva Tropical (11), com progresso guardado localmente (`sistema_guardar_valor` / `sistema_ler_valor`)
 - **11 Salas Bónus Distintas e Entradas Secretas:** cada nível tem uma câmara bónus própria (1-UP, estrela, multi-moedas e desafios) com entradas escondidas em canos guardados ou plataformas elevadas
 - **Arquitetura Modular para Contribuições (`niveis/`):** qualquer pessoa pode criar um novo nível (ex.: `niveis/nivel_10.luso`), registá-lo em [`niveis/registo_niveis.luso`](niveis/registo_niveis.luso) e abrir um *Pull Request* — vê o guia em [`niveis/README.md`](niveis/README.md)
 - **Motor 100% autónomo:** usa as chamadas ao sistema operativo do LusoCódigo (`sistema_criar_janela`, `sistema_janela_ativa`, `sistema_limpar_janela`, `sistema_desenhar_retângulo`, `sistema_mostrar_janela`, `sistema_tecla_premida`, `sistema_esperar_milissegundos`, `sistema_tocar_som`, `sistema_guardar_valor`, `sistema_ler_valor`)
