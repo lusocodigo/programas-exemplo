@@ -60,7 +60,7 @@ função atualizar_audio(Jogo j) devolve vazio:
     se j.ecra igual 1:
         se j.tema igual 5:
             passo_ritmo = 3
-        se_não_se j.tema igual 2 ou j.tema igual 3 ou j.tema igual 6 ou j.tema igual 7 ou j.tema igual 8 ou j.tema igual 9:
+        se_não_se j.tema igual 2 ou j.tema igual 3 ou j.tema igual 6 ou j.tema igual 7 ou j.tema igual 8 ou j.tema igual 9 ou j.tema igual 10:
             passo_ritmo = 4
         se j.tempo_restante menor_ou_igual 100 e passo_ritmo maior_que 2:
             passo_ritmo = passo_ritmo - 1
@@ -74,7 +74,9 @@ função atualizar_audio(Jogo j) devolve vazio:
         se_não_se passo_ritmo igual 4:
             dur_base = 120
         inteiro_64 tag_timbre = j.tema
-        se tag_timbre menor_que 1 ou tag_timbre maior_que 9:
+        se tag_timbre igual 10:
+            tag_timbre = 6
+        se_não_se tag_timbre menor_que 1 ou tag_timbre maior_que 9:
             tag_timbre = 1
         inteiro_64 dur_mel = dur_base + tag_timbre
         inteiro_64 dur_bx = dur_base + 10 + tag_timbre

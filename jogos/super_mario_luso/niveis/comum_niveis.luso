@@ -267,6 +267,18 @@ função colocar_sala_bonus(lista[inteiro_64] mapa, lista[Inimigo] inimigos, int
         mapa[indice_mapa(largura, bx_ini + 12, 3)] = 12
         adicionar_inimigo(inimigos, bx_ini + 11, 9, -1, 1)
         adicionar_inimigo(inimigos, bx_ini + 6, 5, 1, 0)
+    se_não_se variante igual 10:
+        ; Variante 10: Observatório Estelar com plataformas cósmicas e constelação de moedas.
+        preencher_faixa(mapa, largura, 7, bx_ini + 3, bx_ini + 6, 8)
+        preencher_faixa(mapa, largura, 5, bx_ini + 8, bx_ini + 12, 8)
+        preencher_faixa(mapa, largura, 8, bx_ini + 11, bx_ini + 14, 8)
+        preencher_faixa(mapa, largura, 6, bx_ini + 4, bx_ini + 5, 5)
+        preencher_faixa(mapa, largura, 4, bx_ini + 8, bx_ini + 12, 5)
+        mapa[indice_mapa(largura, bx_ini + 5, 4)] = 9
+        mapa[indice_mapa(largura, bx_ini + 10, 5)] = 12
+        mapa[indice_mapa(largura, bx_ini + 13, 4)] = 11
+        adicionar_inimigo(inimigos, bx_ini + 8, 9, -1, 2)
+        adicionar_inimigo(inimigos, bx_ini + 13, 9, -1, 3)
     se_não:
         ; Variante 1: Câmara Clássica de moedas e poder.
         colocar_teto(mapa, largura, bx_ini + 1, bx_ini + 18, 2)

@@ -124,30 +124,33 @@ função desenhar_hud(ponteiro jan, Jogo j) devolve vazio:
         desenhar_elipse(jan, 113, 20, 4, 4, 0x334155)
 
     ; Cápsula mundo-nível (1 - N).
-    desenhar_retangulo_arredondado(jan, 138, 7, 58, 26, 7, 0x1E293B)
+    desenhar_retangulo_arredondado(jan, 138, 7, 68, 26, 7, 0x1E293B)
     desenhar_digito(jan, 148, 13, 1, 0x80E0FF)
-    sistema_desenhar_retângulo(jan, 162, 19, 8, 3, 0x94A3B8)
-    desenhar_digito(jan, 175, 13, j.nivel_atual, 0x80E0FF)
+    sistema_desenhar_retângulo(jan, 161, 19, 8, 3, 0x94A3B8)
+    se j.nivel_atual maior_ou_igual 10:
+        desenhar_numero(jan, 173, 13, j.nivel_atual, 2, 0x80E0FF)
+    se_não:
+        desenhar_digito(jan, 175, 13, j.nivel_atual, 0x80E0FF)
 
     ; Cápsula de moedas.
-    desenhar_retangulo_arredondado(jan, 204, 7, 74, 26, 7, 0x1E293B)
-    desenhar_brasao_mini(jan, 219, 20)
-    desenhar_x_pequeno(jan, 233, 17, 0x94A3B8)
-    desenhar_numero(jan, 245, 13, j.jogador.moedas, 2, 0xFFD700)
+    desenhar_retangulo_arredondado(jan, 214, 7, 74, 26, 7, 0x1E293B)
+    desenhar_brasao_mini(jan, 229, 20)
+    desenhar_x_pequeno(jan, 243, 17, 0x94A3B8)
+    desenhar_numero(jan, 255, 13, j.jogador.moedas, 2, 0xFFD700)
 
     ; Cápsula de pontuação.
-    desenhar_retangulo_arredondado(jan, 286, 7, 78, 26, 7, 0x1E293B)
-    desenhar_numero(jan, 296, 13, j.jogador.pontos, 5, 0xFFFFFF)
+    desenhar_retangulo_arredondado(jan, 296, 7, 78, 26, 7, 0x1E293B)
+    desenhar_numero(jan, 306, 13, j.jogador.pontos, 5, 0xFFFFFF)
 
     ; Barra de progresso até à meta.
-    desenhar_retangulo_arredondado(jan, 374, 12, 438, 16, 5, 0x1E293B)
-    desenhar_retangulo_arredondado(jan, 376, 14, 434, 12, 4, 0x262C44)
-    inteiro_64 prog = (j.jogador.x * 434) / (j.meta_x * 16)
-    se prog maior_que 434:
-        prog = 434
+    desenhar_retangulo_arredondado(jan, 384, 12, 428, 16, 5, 0x1E293B)
+    desenhar_retangulo_arredondado(jan, 386, 14, 424, 12, 4, 0x262C44)
+    inteiro_64 prog = (j.jogador.x * 424) / (j.meta_x * 16)
+    se prog maior_que 424:
+        prog = 424
     se prog maior_que 6:
-        desenhar_degrade_vertical(jan, 376, 14, prog, 12, 0x4ADE80, 0x16A34A, 3)
-    desenhar_esfera(jan, 376 + prog, 20, 6, 6, 0xEF4444)
+        desenhar_degrade_vertical(jan, 386, 14, prog, 12, 0x4ADE80, 0x16A34A, 3)
+    desenhar_esfera(jan, 386 + prog, 20, 6, 6, 0xEF4444)
     sistema_desenhar_retângulo(jan, 808, 8, 4, 24, 0xFFD700)
     desenhar_retangulo_arredondado(jan, 812, 9, 10, 8, 2, 0x10B981)
 
@@ -177,9 +180,9 @@ função desenhar_hud(ponteiro jan, Jogo j) devolve vazio:
         desenhar_numero(jan, 456, 256, j.jogador.pontos, 5, 0xFFFFFF)
 
 função coordenada_no_mapa(inteiro_64 idx, inteiro_64 total, booleano eixo_x) devolve inteiro_64:
-    se total menor_ou_igual 9:
+    se total menor_ou_igual 10:
         se eixo_x:
-            devolver 72 + (idx - 1) * 102
+            devolver 66 + (idx - 1) * 92
         se (idx resto 2) igual 1:
             devolver 344
         devolver 242
@@ -272,7 +275,7 @@ função desenhar_ilha_bioma(ponteiro jan, inteiro_64 idx, inteiro_64 nx, inteir
         sistema_desenhar_retângulo(jan, nx + 34, ny - 32, 6, 36, 0x78350F)
         desenhar_esfera(jan, nx + 28, ny - 36, 12, 6, 0x16A34A)
         desenhar_esfera(jan, nx + 42, ny - 34, 12, 6, 0x22C55E)
-    se_não:
+    se_não_se idx igual 9:
         ; Ilha 9: Armada Aérea Final (nuvens tempestuosas, galeão e mastro dourado).
         desenhar_elipse(jan, nx, ny + 54, 56, 10, 0x0B326B)
         desenhar_esfera(jan, nx - 28, ny + 16, 28, 14, 0x334155)
@@ -282,6 +285,14 @@ função desenhar_ilha_bioma(ponteiro jan, inteiro_64 idx, inteiro_64 nx, inteir
         sistema_desenhar_retângulo(jan, nx - 2, ny - 74, 4, 48, 0xCBD5E1)
         desenhar_retangulo_arredondado(jan, nx + 2, ny - 72, 22, 14, 2, 0xEF4444)
         desenhar_estrela_5_pontas(jan, nx, ny - 78, 6, 0x854D0E, 0xFACC15, 0xFFFFFF)
+    se_não:
+        ; Ilha 10: Estrada Estelar (nebulosa violeta, plataforma cósmica e estrela dourada).
+        desenhar_elipse(jan, nx, ny + 52, 56, 10, 0x0B326B)
+        desenhar_elipse(jan, nx, ny + 14, 62, 20, 0x2E1065)
+        desenhar_cupula_esfera(jan, nx, ny + 12, 50, 32, 0x6D28D9)
+        desenhar_esfera(jan, nx - 32, ny - 24, 9, 9, 0xA78BFA)
+        desenhar_esfera(jan, nx + 32, ny - 22, 7, 7, 0xC4B5FD)
+        desenhar_estrela_5_pontas(jan, nx, ny - 46, 15, 0x854D0E, 0xFDE047, 0xFFFFFF)
 
 função desenhar_mapa_mundo(ponteiro jan, Jogo j) devolve vazio:
     ; Céu panorâmico e oceano com degradê contínuo.
@@ -319,13 +330,13 @@ função desenhar_mapa_mundo(ponteiro jan, Jogo j) devolve vazio:
     desenhar_x_pequeno(jan, 85, 18, 0x94A3B8)
     desenhar_numero(jan, 98, 14, j.jogador.vidas, 2, 0xFFFFFF)
 
-    desenhar_retangulo_arredondado(jan, 144, 8, 68, 27, 7, 0x1E293B)
+    desenhar_retangulo_arredondado(jan, 144, 8, 96, 27, 7, 0x1E293B)
     inteiro_64 disp_desbloq = j.nivel_desbloqueado
     se disp_desbloq maior_que j.total_niveis_disp:
         disp_desbloq = j.total_niveis_disp
-    desenhar_digito(jan, 156, 14, disp_desbloq, 0xFFD700)
-    sistema_desenhar_retângulo(jan, 172, 20, 10, 3, 0x94A3B8)
-    desenhar_digito(jan, 188, 14, j.total_niveis_disp, 0x80E0FF)
+    desenhar_numero(jan, 156, 14, disp_desbloq, 2, 0xFFD700)
+    sistema_desenhar_retângulo(jan, 184, 20, 10, 3, 0x94A3B8)
+    desenhar_numero(jan, 200, 14, j.total_niveis_disp, 2, 0x80E0FF)
 
     desenhar_retangulo_arredondado(jan, 436, 8, 88, 27, 7, 0x1E293B)
     desenhar_numero(jan, 450, 14, j.jogador.pontos, 5, 0xFFFFFF)
@@ -425,12 +436,18 @@ função desenhar_mapa_mundo(ponteiro jan, Jogo j) devolve vazio:
     desenhar_brasao_lusocodigo(jan, 160, 505)
 
     desenhar_digito(jan, 214, 513, 1, 0x80E0FF)
-    sistema_desenhar_retângulo(jan, 229, 519, 9, 3, 0x94A3B8)
-    desenhar_digito(jan, 244, 513, j.nivel_selecionado, 0xFFD700)
+    sistema_desenhar_retângulo(jan, 228, 519, 8, 3, 0x94A3B8)
+    se j.nivel_selecionado maior_ou_igual 10:
+        desenhar_numero(jan, 240, 513, j.nivel_selecionado, 2, 0xFFD700)
+    se_não:
+        desenhar_digito(jan, 242, 513, j.nivel_selecionado, 0xFFD700)
 
     inteiro_64 esp_pip = 44
     inteiro_64 base_pip = 310
-    se n_tot maior_que 5:
+    se n_tot maior_que 9:
+        esp_pip = 30
+        base_pip = 286
+    se_não_se n_tot maior_que 5:
         esp_pip = 36
         base_pip = 294
 

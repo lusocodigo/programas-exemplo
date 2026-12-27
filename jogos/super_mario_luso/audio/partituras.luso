@@ -534,6 +534,52 @@ função criar_baixo_armada devolve lista:
     anexar_trecho(bx, ba_d)
     devolver bx
 
+função criar_melodia_estrelas devolve lista:
+    ; Tema 10 — Estrada Estelar (tema espacial brilhante em Lá Maior, 384 tempos).
+    lista mel = []
+    lista e_a = [880, 0, 1109, 1319, 1760, 0, 1480, 1319, 1109, 0, 988, 1109, 1319, 0, 880, 0, 988, 1109, 1319, 1480, 1661, 0, 1480, 1319, 1109, 0, 988, 0, 880, 0, 0, 0]
+    lista e_b = [1109, 0, 1319, 1480, 1760, 0, 1661, 1480, 1319, 0, 1109, 1319, 1480, 0, 1109, 0, 1319, 1480, 1661, 1760, 1976, 0, 1760, 1661, 1480, 0, 1319, 0, 1109, 0, 0, 0]
+    lista e_c = [1480, 0, 1319, 1109, 988, 0, 1109, 1319, 1480, 0, 1661, 0, 1760, 0, 1319, 0, 1109, 1319, 1480, 1661, 1760, 0, 1480, 1319, 1109, 988, 880, 988, 1109, 0, 0, 0]
+    lista e_d = [1760, 0, 1661, 1480, 1319, 0, 1480, 1661, 1760, 0, 1976, 0, 1760, 0, 1480, 0, 1319, 1480, 1661, 1480, 1319, 0, 1109, 988, 880, 0, 988, 0, 880, 0, 0, 0]
+    lista e_e = [1319, 1480, 1760, 1480, 1319, 1109, 988, 1109, 1319, 1480, 1661, 1480, 1319, 0, 1109, 0, 1480, 1661, 1760, 1976, 1760, 1661, 1480, 1319, 1109, 988, 880, 1109, 1319, 0, 0, 0]
+    lista e_f = [1760, 1976, 2217, 0, 1976, 1760, 1661, 1480, 1319, 1480, 1661, 1760, 1480, 0, 1319, 0, 1109, 1319, 1480, 1661, 1760, 0, 1661, 1480, 1319, 1109, 988, 880, 880, 0, 0, 0]
+    anexar_trecho(mel, e_a)
+    anexar_trecho(mel, e_b)
+    anexar_trecho(mel, e_a)
+    anexar_trecho(mel, e_b)
+    anexar_trecho(mel, e_c)
+    anexar_trecho(mel, e_d)
+    anexar_trecho(mel, e_e)
+    anexar_trecho(mel, e_f)
+    anexar_trecho(mel, e_a)
+    anexar_trecho(mel, e_b)
+    anexar_trecho(mel, e_c)
+    anexar_trecho(mel, e_d)
+    devolver mel
+
+função criar_baixo_estrelas devolve lista:
+    ; Baixo estelar pulsante em Lá Maior — Estrada Estelar (384 tempos).
+    lista bx = []
+    lista be_a = [220, 0, 330, 0, 220, 0, 330, 0, 196, 0, 294, 0, 220, 0, 330, 0, 247, 0, 330, 0, 277, 0, 330, 0, 220, 0, 294, 0, 220, 0, 0, 0]
+    lista be_b = [277, 0, 330, 0, 220, 0, 330, 0, 247, 0, 330, 0, 277, 0, 330, 0, 294, 0, 370, 0, 247, 0, 330, 0, 220, 0, 277, 0, 220, 0, 0, 0]
+    lista be_c = [294, 0, 370, 0, 247, 0, 330, 0, 220, 0, 330, 0, 277, 0, 330, 0, 294, 0, 370, 0, 247, 0, 330, 0, 220, 0, 294, 0, 220, 0, 0, 0]
+    lista be_d = [220, 0, 330, 0, 277, 0, 330, 0, 247, 0, 370, 0, 294, 0, 370, 0, 220, 0, 330, 0, 247, 0, 330, 0, 196, 0, 294, 0, 220, 0, 0, 0]
+    lista be_e = [220, 0, 277, 0, 247, 0, 294, 0, 277, 0, 330, 0, 247, 0, 220, 0, 294, 0, 370, 0, 247, 0, 330, 0, 220, 0, 294, 0, 220, 0, 0, 0]
+    lista be_f = [277, 0, 370, 0, 247, 0, 330, 0, 220, 0, 330, 0, 294, 0, 247, 0, 220, 0, 330, 0, 294, 0, 247, 0, 220, 0, 294, 0, 220, 0, 0, 0]
+    anexar_trecho(bx, be_a)
+    anexar_trecho(bx, be_b)
+    anexar_trecho(bx, be_a)
+    anexar_trecho(bx, be_b)
+    anexar_trecho(bx, be_c)
+    anexar_trecho(bx, be_d)
+    anexar_trecho(bx, be_e)
+    anexar_trecho(bx, be_f)
+    anexar_trecho(bx, be_a)
+    anexar_trecho(bx, be_b)
+    anexar_trecho(bx, be_c)
+    anexar_trecho(bx, be_d)
+    devolver bx
+
 função criar_melodia_tema(inteiro_64 tema) devolve lista:
     se tema igual 2:
         devolver criar_melodia_colinas()
@@ -551,6 +597,8 @@ função criar_melodia_tema(inteiro_64 tema) devolve lista:
         devolver criar_melodia_deserto()
     se_não_se tema igual 9:
         devolver criar_melodia_armada()
+    se_não_se tema igual 10:
+        devolver criar_melodia_estrelas()
     devolver criar_melodia_completa()
 
 função criar_baixo_tema(inteiro_64 tema) devolve lista:
@@ -570,4 +618,6 @@ função criar_baixo_tema(inteiro_64 tema) devolve lista:
         devolver criar_baixo_deserto()
     se_não_se tema igual 9:
         devolver criar_baixo_armada()
+    se_não_se tema igual 10:
+        devolver criar_baixo_estrelas()
     devolver criar_baixo_completo()

@@ -144,6 +144,8 @@ função desenhar_goomba_tema(ponteiro jan, inteiro_64 sx, inteiro_64 sy, inteir
         c_corpo = 0x3B82F6
     se_não_se tema igual 7:
         c_corpo = 0x881337
+    se_não_se tema igual 10:
+        c_corpo = 0x7C3AED
 
     ; Pés com sola, tronco creme, chapéu em cúpula, sobrancelhas, olhos e presas.
     desenhar_esfera(jan, sx + 9 + dp, sy + 38, 8, 4, 0x3B1D0C)
@@ -272,6 +274,8 @@ função desenhar_planta_cano(ponteiro jan, inteiro_64 sx, inteiro_64 sy, inteir
     inteiro_64 c_cab = 0xDC2626
     se tema igual 3:
         c_cab = 0x0EA5E9
+    se_não_se tema igual 10:
+        c_cab = 0xA855F7
     desenhar_degrade_horizontal(jan, sx + 15, sy + 18, 8, 24, 0x4ADE80, 0x15803D, 4)
     desenhar_esfera(jan, sx + 9, sy + 30, 7, 4, 0x22C55E)
     desenhar_esfera(jan, sx + 28, sy + 30, 7, 4, 0x22C55E)

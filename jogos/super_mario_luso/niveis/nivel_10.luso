@@ -1,0 +1,95 @@
+; ============================================================================
+; Nível 10 — Estrada Estelar (Tema 10: Galáxia / Star Road)
+; ============================================================================
+
+função construir_nivel_10 devolve DefinicaoNivel:
+    inteiro_64 largura = 240
+    inteiro_64 altura = 12
+    lista[inteiro_64] mapa = criar_mapa_vazio(largura, altura)
+
+    ; Ilhas estelares separadas por abismos cósmicos.
+    colocar_chao(mapa, largura, 0, 32)
+    colocar_chao(mapa, largura, 36, 68)
+    colocar_chao(mapa, largura, 72, 110)
+    colocar_chao(mapa, largura, 114, 154)
+    colocar_chao(mapa, largura, 158, 215)
+
+    ; Secção 1: entrada com blocos estelares, poder e dois canos guardados.
+    mapa[indice_mapa(largura, 10, 7)] = 3
+    mapa[indice_mapa(largura, 14, 7)] = 2
+    mapa[indice_mapa(largura, 15, 7)] = 9
+    mapa[indice_mapa(largura, 16, 7)] = 2
+    mapa[indice_mapa(largura, 15, 4)] = 3
+    colocar_cano(mapa, largura, 20, 2)
+    colocar_cano(mapa, largura, 26, 3)
+
+    ; Secção 2: observatório suspenso com cano secreto elevado e escada dupla.
+    colocar_arco_moedas(mapa, largura, 34, 6)
+    preencher_faixa(mapa, largura, 7, 42, 49, 8)
+    colocar_cano_tunel_base(mapa, largura, 45, 6, 2)
+    mapa[indice_mapa(largura, 42, 4)] = 5
+    mapa[indice_mapa(largura, 43, 4)] = 5
+    mapa[indice_mapa(largura, 48, 4)] = 5
+    mapa[indice_mapa(largura, 49, 4)] = 5
+    colocar_escada(mapa, largura, 53, 4)
+    colocar_escada_descida(mapa, largura, 58, 4)
+    preencher_faixa(mapa, largura, 7, 63, 67, 2)
+    mapa[indice_mapa(largura, 65, 7)] = 3
+
+    ; Secção 3: ponte central com estrela, bloco multi-moeda e bloco 1-UP oculto.
+    colocar_arco_moedas(mapa, largura, 70, 6)
+    preencher_faixa(mapa, largura, 7, 78, 85, 2)
+    mapa[indice_mapa(largura, 81, 7)] = 12
+    preencher_faixa(mapa, largura, 4, 80, 83, 5)
+    mapa[indice_mapa(largura, 90, 7)] = 13
+    colocar_cano(mapa, largura, 97, 2)
+    mapa[indice_mapa(largura, 104, 4)] = 11
+    preencher_faixa(mapa, largura, 7, 104, 109, 8)
+
+    ; Secção 4: bastião cósmico com cano alto e passadiço de poder.
+    colocar_arco_moedas(mapa, largura, 112, 6)
+    colocar_cano(mapa, largura, 126, 3)
+    preencher_faixa(mapa, largura, 7, 134, 142, 2)
+    mapa[indice_mapa(largura, 137, 7)] = 9
+    mapa[indice_mapa(largura, 139, 7)] = 3
+    preencher_faixa(mapa, largura, 4, 136, 140, 5)
+    colocar_escada(mapa, largura, 148, 4)
+
+    ; Secção 5: reta final com grande escada de 6 degraus, bandeira em x=202 e sala bónus.
+    colocar_arco_moedas(mapa, largura, 156, 5)
+    preencher_faixa(mapa, largura, 7, 169, 176, 2)
+    mapa[indice_mapa(largura, 172, 7)] = 3
+    colocar_cano(mapa, largura, 183, 2)
+    colocar_escada_final(mapa, largura, 189, 6)
+    colocar_bandeira(mapa, largura, 202)
+
+    lista[Inimigo] inimigos = []
+    colocar_sala_bonus(mapa, inimigos, largura, 218, 10)
+    adicionar_planta_cano(inimigos, 20, 2)
+    adicionar_planta_cano(inimigos, 26, 3)
+    adicionar_planta_cano(inimigos, 126, 3)
+    adicionar_planta_cano(inimigos, 183, 2)
+    adicionar_inimigo(inimigos, 17, 9, -1, 0)
+    adicionar_inimigo(inimigos, 24, 9, -1, 3)
+    adicionar_inimigo(inimigos, 39, 9, -1, 1)
+    adicionar_inimigo(inimigos, 48, 6, -1, 2)
+    adicionar_inimigo(inimigos, 51, 9, -1, 3)
+    adicionar_inimigo(inimigos, 65, 6, -1, 0)
+    adicionar_inimigo(inimigos, 67, 9, -1, 2)
+    adicionar_inimigo(inimigos, 75, 9, -1, 3)
+    adicionar_inimigo(inimigos, 81, 6, 1, 1)
+    adicionar_inimigo(inimigos, 87, 9, -1, 0)
+    adicionar_inimigo(inimigos, 93, 9, -1, 3)
+    adicionar_inimigo(inimigos, 106, 6, -1, 2)
+    adicionar_inimigo(inimigos, 117, 9, -1, 1)
+    adicionar_inimigo(inimigos, 122, 9, -1, 3)
+    adicionar_inimigo(inimigos, 131, 9, -1, 0)
+    adicionar_inimigo(inimigos, 138, 6, 1, 2)
+    adicionar_inimigo(inimigos, 145, 9, -1, 3)
+    adicionar_inimigo(inimigos, 167, 9, -1, 1)
+    adicionar_inimigo(inimigos, 173, 6, 1, 0)
+    adicionar_inimigo(inimigos, 180, 9, -1, 3)
+    adicionar_inimigo(inimigos, 187, 9, -1, 2)
+    adicionar_inimigo(inimigos, 198, 9, -1, 3)
+
+    devolver DefinicaoNivel(10, 10, largura, altura, 202, 400, mapa, inimigos, 218, 164)
