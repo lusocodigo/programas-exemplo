@@ -1,8 +1,12 @@
 ; ============================================================================
 ; Núcleo: Física, Colisões, Poderes e Inimigos — Super Mário Luso 2D
 ; ============================================================================
+; Durações 91..99 ms em sistema_tocar_som identificam efeitos curtos específicos
+; (91/92 = salto, 93 = tijolo partido, 94 = bloco sólido, 95 = impacto/casco,
+;  96 = bola de fogo, 98 = fogo de artifício, 99 = descida da bandeira).
 
 função caixa_colide_mapa(Jogo j, inteiro_64 x, inteiro_64 y, inteiro_64 w, inteiro_64 h) devolve booleano:
+    ; Verifica se o retângulo (x, y, w, h) em coordenadas lógicas interseta algum bloco sólido.
     se x menor_que 0 ou x + w maior_que j.largura * 16:
         devolver verdadeiro
     inteiro_64 bx1 = x / 16
@@ -137,6 +141,7 @@ função verificar_coletaveis_e_meta(Jogo j) devolve vazio:
         by = by + 1
 
 função ativar_bloco_por_baixo(Jogo j, inteiro_64 bx, inteiro_64 by) devolve vazio:
+    ; Trata a colisão da cabeça do jogador por baixo de tijolos, blocos surpresa, invisíveis e multi-moeda.
     inteiro_64 bloco = obter_bloco(j, bx, by)
     j.batida_bloco_x = bx
     j.batida_bloco_y = by
@@ -301,6 +306,7 @@ função lancar_bola_fogo(Jogo j) devolve vazio:
             devolver
 
 função sair_sala_bonus(Jogo j) devolve vazio:
+    ; Regressa da sala bónus ao cano de retorno do nível principal.
     j.em_bonus = falso
     se j.tema diferente j.tema_principal:
         j.tema = j.tema_principal
@@ -330,6 +336,7 @@ função sair_sala_bonus(Jogo j) devolve vazio:
     tocar_efeito_lista(j, [392, 294, 196, 392, 294, 196, 392, 294, 196], 1, 14)
 
 função entrar_tunel_se_cano(Jogo j, inteiro_64 h) devolve booleano:
+    ; Entra numa sala bónus (cano 10), sai dela (cano 14) ou atravessa até ao próximo cano do nível.
     inteiro_64 bx_centro = (j.jogador.x + 6) / 16
     inteiro_64 by_pe = (j.jogador.y + h) / 16
     inteiro_64 cod_pe = obter_bloco(j, bx_centro, by_pe)
@@ -404,6 +411,7 @@ função entrar_tunel_se_cano(Jogo j, inteiro_64 h) devolve booleano:
     devolver verdadeiro
 
 função atualizar_jogador(Jogo j, booleano esq, booleano dir, booleano cima, booleano baixo, booleano saltar, booleano correr, booleano disparar) devolve vazio:
+    ; Atualiza aceleração, atrito, margem de salto, reserva de salto e colisões sub-píxel por eixo.
     se j.jogador.invencivel maior_que 0:
         j.jogador.invencivel = j.jogador.invencivel - 1
     se j.jogador.tempo_estrela maior_que 0:
@@ -695,6 +703,7 @@ função atualizar_bolas_fogo(Jogo j) devolve vazio:
                     quebrar
 
 função atualizar_inimigos(Jogo j, booleano correr) devolve vazio:
+    ; Atualiza patrulha, plantas carnívoras, cascos (parado, deslizando, segurado) e colisões com o jogador.
     inteiro_64 jh = altura_jogador(j.jogador)
     para_cada Inimigo ini em j.inimigos:
         se ini.esmagado maior_que 0:

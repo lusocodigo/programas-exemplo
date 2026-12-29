@@ -15,12 +15,12 @@
 ;   8 = Pedra sólida (escadas e plataformas)
 ;   9 = Bloco surpresa (?) com cogumelo/flor/estrela
 ;  10 = Cano com entrada de túnel
-;  11 = Bloco invisível com Cogumelo 1-UP
+;  11 = Bloco invisível com Cogumelo Vida Extra
 ;  12 = Tijolo secreto com Estrela Invencível
 ;  13 = Tijolo secreto multi-moeda (6 moedas)
 ;  14 = Cano de saída da sala bónus
 ;
-; Temas visuais (1..9):
+; Temas visuais (1..11):
 ;   1 = Planície Lusitana (dia)
 ;   2 = Colinas do Sol (pôr-do-sol)
 ;   3 = Gruta Subterrânea (caverna)
@@ -30,12 +30,14 @@
 ;   7 = Cidadela do Dragão (lava e fortaleza)
 ;   8 = Deserto das Pirâmides (areia e dunas)
 ;   9 = Armada Aérea Final (navios no céu noturno)
+;  10 = Estrada Estelar (céu cósmico)
+;  11 = Selva Tropical (selva e ruínas esmeralda)
 ;
 ; Tipos de inimigos:
-;   0 = Patrulheiro (Goomba)
-;   1 = Tartaruga (Koopa)
-;   2 = Tartaruga Alada (Paratroopa saltitante)
-;   3 = Besouro Blindado (Buzzy Beetle, imune a bolas de fogo)
+;   0 = Patrulheiro
+;   1 = Tartaruga
+;   2 = Tartaruga Alada (saltitante)
+;   3 = Besouro Blindado (imune a bolas de fogo)
 ;   4 = Planta Carnívora (emerge e recolhe na boca dos canos)
 ; ============================================================================
 
@@ -172,7 +174,7 @@ função colocar_cano_saida(lista[inteiro_64] mapa, inteiro_64 largura, inteiro_
         by = by + 1
 
 função colocar_sala_bonus(lista[inteiro_64] mapa, lista[Inimigo] inimigos, inteiro_64 largura, inteiro_64 bx_ini, inteiro_64 variante) devolve vazio:
-    ; Câmara bónus de 20 blocos isolada por parede sólida com 9 variantes temáticas.
+    ; Câmara bónus de 20 blocos isolada por parede sólida com 11 variantes temáticas.
     colocar_pilar(mapa, largura, bx_ini - 1, 0, 11, 8)
     colocar_pilar(mapa, largura, bx_ini, 0, 11, 8)
     colocar_pilar(mapa, largura, bx_ini + 19, 0, 11, 8)
@@ -226,7 +228,6 @@ função colocar_sala_bonus(lista[inteiro_64] mapa, lista[Inimigo] inimigos, int
         preencher_faixa(mapa, largura, 8, bx_ini + 4, bx_ini + 6, 8)
         preencher_faixa(mapa, largura, 6, bx_ini + 8, bx_ini + 12, 8)
         preencher_faixa(mapa, largura, 4, bx_ini + 8, bx_ini + 12, 5)
-        mapa[indice_mapa(largura, bx_ini + 10, 3)] = 5
         mapa[indice_mapa(largura, bx_ini + 10, 5)] = 5
         mapa[indice_mapa(largura, bx_ini + 10, 3)] = 11
         mapa[indice_mapa(largura, bx_ini + 5, 5)] = 9

@@ -6,7 +6,7 @@
 ;   - niveis/   : definição dos 11 níveis temáticos + registo para contribuições
 ;   - audio/    : partituras completas (melodia, baixo, fanfarra, derrota)
 ;   - nucleo/   : estruturas de estado, motor de áudio e física/colisões
-;   - graficos/ : formas suaves, brasão oficial, moedas, personagens, cenário e interface HUD
+;   - graficos/ : formas suaves, brasão oficial, moedas, personagens, cenário e painel de estado
 ; ============================================================================
 
 importar "niveis/registo_niveis.luso"
@@ -28,6 +28,7 @@ função principal devolve inteiro_64:
     Jogo jogo = criar_jogo()
 
     enquanto sistema_janela_ativa(jan):
+        ; Leitura das teclas globais: Esc (27) alterna entre o nível e o mapa; M (77) silencia a música.
         booleano tecla_esc = sistema_tecla_premida(27)
         booleano esc_nova = tecla_esc e não jogo.esc_anterior
         jogo.esc_anterior = tecla_esc
@@ -49,6 +50,7 @@ função principal devolve inteiro_64:
             jogo.musica_ativa = não jogo.musica_ativa
         jogo.tecla_m_anterior = tecla_m
 
+        ; Leitura dos controlos de movimento: setas (37..40) / WASD (65, 68, 87, 83), Espaço (32) e Enter (13).
         booleano esq = sistema_tecla_premida(37) ou sistema_tecla_premida(65)
         booleano dir = sistema_tecla_premida(39) ou sistema_tecla_premida(68)
         booleano cima = sistema_tecla_premida(38) ou sistema_tecla_premida(87)
@@ -56,6 +58,7 @@ função principal devolve inteiro_64:
         booleano saltar = sistema_tecla_premida(32)
         booleano confirmar = saltar ou sistema_tecla_premida(13) ou cima
 
+        ; Ecrã 0 = Mapa do Mundo (seleção de nível); Ecrã 1 = Nível em curso.
         se jogo.ecra igual 0:
             booleano esq_novo = esq e não jogo.esq_anterior
             booleano dir_novo = dir e não jogo.dir_anterior
@@ -80,6 +83,7 @@ função principal devolve inteiro_64:
             jogo.quadro = jogo.quadro + 1
             desenhar_mapa_mundo(jan, jogo)
         se_não:
+            ; Ecrã 1: reinício rápido com R (82), correr com 1/vírgula (49/188) e fogo com 2/ponto (50/190).
             jogo.esq_anterior = esq
             jogo.dir_anterior = dir
             jogo.confirmar_anterior = confirmar
@@ -123,6 +127,7 @@ função principal devolve inteiro_64:
             jogo.quadro = jogo.quadro + 1
             desenhar_tudo(jan, jogo)
 
+        ; Compasso fixo de ~30 quadros por segundo (33 ms por iteração).
         sistema_esperar_milissegundos(33)
 
     devolver 0

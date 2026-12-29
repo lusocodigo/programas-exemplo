@@ -28,7 +28,7 @@ função construir_nivel_01 devolve DefinicaoNivel:
     colocar_cano(mapa, largura, 46, 3)
     colocar_cano_tunel(mapa, largura, 57, 3)
 
-    ; Secção 2: 1.º fosso, bloco invisível 1-UP, passadiço aéreo e blocos secretos.
+    ; Secção 2: 1.º fosso, bloco invisível Vida Extra, passadiço aéreo e blocos secretos.
     mapa[indice_mapa(largura, 64, 7)] = 11
     colocar_arco_moedas(mapa, largura, 70, 6)
     mapa[indice_mapa(largura, 77, 7)] = 2

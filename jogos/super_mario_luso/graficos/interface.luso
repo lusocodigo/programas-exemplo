@@ -1,5 +1,5 @@
 ; ============================================================================
-; Módulo Gráfico: HUD, Dígitos e Mapa do Mundo — Super Mário Luso 2D
+; Módulo Gráfico: Painel de Estado, Dígitos e Mapa do Mundo — Super Mário Luso 2D
 ; ============================================================================
 
 função desenhar_digito_camada(ponteiro jan, inteiro_64 x, inteiro_64 y, inteiro_64 d, inteiro_64 cor) devolve vazio:
@@ -67,7 +67,7 @@ função desenhar_x_pequeno(ponteiro jan, inteiro_64 x, inteiro_64 y, inteiro_64
     sistema_desenhar_retângulo(jan, x + 5, y + 5, 2, 2, cor)
 
 função desenhar_icone_vida(ponteiro jan, inteiro_64 cx, inteiro_64 cy) devolve vazio:
-    desenhar_coracao_suave(jan, cx, cy, 8, 0xEF4444)
+    desenhar_coracao_suave(jan, cx, cy, 0xEF4444)
 
 função desenhar_icone_musica(ponteiro jan, inteiro_64 x, inteiro_64 y, inteiro_64 cor) devolve vazio:
     sistema_desenhar_retângulo(jan, x + 4, y + 2, 3, 12, cor)
@@ -94,11 +94,11 @@ função desenhar_numero(ponteiro jan, inteiro_64 x, inteiro_64 y, inteiro_64 va
         pos = pos - 1
 
 
-função desenhar_hud(ponteiro jan, Jogo j) devolve vazio:
+função desenhar_painel_estado(ponteiro jan, Jogo j) devolve vazio:
     desenhar_degrade_vertical(jan, 0, 0, 960, 40, 0x161E34, 0x0B0F1C, 5)
     sistema_desenhar_retângulo(jan, 0, 39, 960, 3, 0xE5B94E)
 
-    ; Cápsula de vidas (coração + x + 2 dígitos, sem sobreposição acima de 3 vidas).
+    ; Cápsula de vidas (coração, multiplicador e contador de 2 dígitos).
     desenhar_retangulo_arredondado(jan, 10, 7, 78, 26, 7, 0x1E293B)
     desenhar_icone_vida(jan, 25, 20)
     desenhar_x_pequeno(jan, 41, 17, 0x94A3B8)
@@ -192,7 +192,7 @@ função coordenada_no_mapa(inteiro_64 idx, inteiro_64 total, booleano eixo_x) d
     devolver 268 + ((idx resto 2) * 56)
 
 função desenhar_ilha_bioma(ponteiro jan, inteiro_64 idx, inteiro_64 nx, inteiro_64 ny, inteiro_64 quadro) devolve vazio:
-    ; Desenha a ilha orgânica e os elementos temáticos de cada um dos 5 mundos.
+    ; Desenha a ilha orgânica e os elementos temáticos de cada um dos 11 níveis.
     se idx igual 1:
         ; Ilha 1: Planície Lusitana (praia elíptica, colina verde, árvore em esfera e cano).
         desenhar_elipse(jan, nx, ny + 26, 68, 22, 0x0B326B)
@@ -452,21 +452,21 @@ função desenhar_mapa_mundo(ponteiro jan, Jogo j) devolve vazio:
     se_não:
         desenhar_digito(jan, 242, 513, j.nivel_selecionado, 0xFFD700)
 
-    inteiro_64 esp_pip = 44
-    inteiro_64 base_pip = 310
+    inteiro_64 esp_marcador = 44
+    inteiro_64 base_marcador = 310
     se n_tot maior_que 10:
-        esp_pip = 27
-        base_pip = 284
+        esp_marcador = 27
+        base_marcador = 284
     se_não_se n_tot maior_que 9:
-        esp_pip = 30
-        base_pip = 286
+        esp_marcador = 30
+        base_marcador = 286
     se_não_se n_tot maior_que 5:
-        esp_pip = 36
-        base_pip = 294
+        esp_marcador = 36
+        base_marcador = 294
 
     inteiro_64 ip = 1
     enquanto ip menor_ou_igual n_tot:
-        inteiro_64 px_b = base_pip + (ip - 1) * esp_pip
+        inteiro_64 px_b = base_marcador + (ip - 1) * esp_marcador
         inteiro_64 c_ind = 0x334155
         se ip menor_que j.nivel_desbloqueado:
             c_ind = 0x22C55E
@@ -485,10 +485,10 @@ função desenhar_mapa_mundo(ponteiro jan, Jogo j) devolve vazio:
     sistema_desenhar_retângulo(jan, 658, 518, 12, 6, 0xE2E8F0)
     sistema_desenhar_retângulo(jan, 668, 520, 6, 3, 0xE2E8F0)
 
-    inteiro_64 cor_play = 0x16A34A
+    inteiro_64 cor_jogar = 0x16A34A
     se ((j.quadro / 10) resto 2) igual 1:
-        cor_play = 0x22C55E
-    desenhar_retangulo_arredondado(jan, 704, 504, 92, 34, 8, cor_play)
+        cor_jogar = 0x22C55E
+    desenhar_retangulo_arredondado(jan, 704, 504, 92, 34, 8, cor_jogar)
     sistema_desenhar_retângulo(jan, 742, 512, 6, 18, 0xFFFFFF)
     sistema_desenhar_retângulo(jan, 748, 515, 6, 12, 0xFFFFFF)
     sistema_desenhar_retângulo(jan, 754, 518, 6, 6, 0xFFFFFF)
@@ -548,6 +548,6 @@ função desenhar_tudo(ponteiro jan, Jogo j) devolve vazio:
     desenhar_bolas_fogo(jan, j)
     desenhar_inimigos(jan, j)
     desenhar_jogador(jan, j)
-    desenhar_hud(jan, j)
+    desenhar_painel_estado(jan, j)
     sistema_mostrar_janela(jan)
 

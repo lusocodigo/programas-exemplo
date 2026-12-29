@@ -168,7 +168,7 @@ função desenhar_escudo_suave(ponteiro jan, inteiro_64 cx, inteiro_64 topo_y, i
         sistema_desenhar_retângulo(jan, cx - mw, topo_y + alt_ret + dy, mw * 2, passo, cor_l)
         dy = dy + passo
 
-função desenhar_coracao_suave(ponteiro jan, inteiro_64 cx, inteiro_64 cy, inteiro_64 raio, inteiro_64 cor) devolve vazio:
+função desenhar_coracao_suave(ponteiro jan, inteiro_64 cx, inteiro_64 cy, inteiro_64 cor) devolve vazio:
     ; Coração clássico cheio, com contorno escuro contínuo, preenchimento uniforme e brilho.
     inteiro_64 c_borda = escurecer_cor(cor, 55)
     inteiro_64 c_sombra = escurecer_cor(cor, 28)

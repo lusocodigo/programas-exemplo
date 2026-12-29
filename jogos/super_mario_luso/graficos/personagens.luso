@@ -1,5 +1,5 @@
 ; ============================================================================
-; Módulo Gráfico: Sprites dos Personagens e Poderes — Super Mário Luso 2D
+; Módulo Gráfico: Figuras dos Personagens e Poderes — Super Mário Luso 2D
 ; ============================================================================
 ; Personagens construídos com esferas sombreadas, elipses, degradês e
 ; contornos suaves.
@@ -125,7 +125,7 @@ função desenhar_mario(ponteiro jan, inteiro_64 sx, inteiro_64 sy, inteiro_64 h
         desenhar_esfera(jan, sx + 31 - passo / 2, sy + 31, 4, 5, c_roupa)
         desenhar_esfera(jan, sx + 31 - passo / 2, sy + 36, 4, 4, 0xFFFFFF)
 
-função desenhar_goomba_esmagado(ponteiro jan, inteiro_64 sx, inteiro_64 sy) devolve vazio:
+função desenhar_patrulheiro_esmagado(ponteiro jan, inteiro_64 sx, inteiro_64 sy) devolve vazio:
     desenhar_esfera(jan, sx + 18, sy + 34, 17, 6, 0x9C4C1C)
     desenhar_elipse(jan, sx + 11, sy + 33, 3, 2, 0xFFFFFF)
     desenhar_elipse(jan, sx + 25, sy + 33, 3, 2, 0xFFFFFF)
@@ -134,7 +134,7 @@ função desenhar_goomba_esmagado(ponteiro jan, inteiro_64 sx, inteiro_64 sy) de
     desenhar_esfera(jan, sx + 9, sy + 40, 7, 3, 0x3B1D0C)
     desenhar_esfera(jan, sx + 27, sy + 40, 7, 3, 0x3B1D0C)
 
-função desenhar_goomba_tema(ponteiro jan, inteiro_64 sx, inteiro_64 sy, inteiro_64 dp, inteiro_64 tema) devolve vazio:
+função desenhar_patrulheiro_tema(ponteiro jan, inteiro_64 sx, inteiro_64 sy, inteiro_64 dp, inteiro_64 tema) devolve vazio:
     inteiro_64 c_corpo = 0xA85A24
     se tema igual 3:
         c_corpo = 0x2E7FAE
@@ -192,7 +192,7 @@ função desenhar_casco_generico(ponteiro jan, inteiro_64 sx, inteiro_64 sy, int
             desenhar_esfera(jan, cx - 11, cy + 6, 3, 3, c_aro)
             desenhar_esfera(jan, cx + 11, cy + 6, 3, 3, c_aro)
 
-função desenhar_koopa_cores(ponteiro jan, inteiro_64 sx, inteiro_64 sy, inteiro_64 vx, inteiro_64 dp, inteiro_64 c_casco, inteiro_64 asas, inteiro_64 quadro) devolve vazio:
+função desenhar_tartaruga_cores(ponteiro jan, inteiro_64 sx, inteiro_64 sy, inteiro_64 vx, inteiro_64 dp, inteiro_64 c_casco, inteiro_64 asas, inteiro_64 quadro) devolve vazio:
     inteiro_64 dir = 1
     se vx menor_que 0:
         dir = -1
@@ -218,13 +218,13 @@ função desenhar_koopa_cores(ponteiro jan, inteiro_64 sx, inteiro_64 sy, inteir
         esfera_esp(jan, sx, dir, 6, asa_y - 4, 6, 4, 0xE2E8F0)
         esfera_esp(jan, sx, dir, 3, asa_y - 7, 4, 3, 0xCBD5E1)
 
-função desenhar_koopa(ponteiro jan, inteiro_64 sx, inteiro_64 sy, inteiro_64 vx, inteiro_64 dp) devolve vazio:
-    desenhar_koopa_cores(jan, sx, sy, vx, dp, 0x16A34A, 0, 0)
+função desenhar_tartaruga(ponteiro jan, inteiro_64 sx, inteiro_64 sy, inteiro_64 vx, inteiro_64 dp) devolve vazio:
+    desenhar_tartaruga_cores(jan, sx, sy, vx, dp, 0x16A34A, 0, 0)
 
-função desenhar_paratroopa(ponteiro jan, inteiro_64 sx, inteiro_64 sy, inteiro_64 vx, inteiro_64 dp, inteiro_64 quadro) devolve vazio:
-    desenhar_koopa_cores(jan, sx, sy, vx, dp, 0xDC2626, 1, quadro)
+função desenhar_tartaruga_alada(ponteiro jan, inteiro_64 sx, inteiro_64 sy, inteiro_64 vx, inteiro_64 dp, inteiro_64 quadro) devolve vazio:
+    desenhar_tartaruga_cores(jan, sx, sy, vx, dp, 0xDC2626, 1, quadro)
 
-função desenhar_casco_koopa(ponteiro jan, inteiro_64 sx, inteiro_64 sy, inteiro_64 estado, inteiro_64 tempo_reviver, inteiro_64 quadro) devolve vazio:
+função desenhar_casco_tartaruga(ponteiro jan, inteiro_64 sx, inteiro_64 sy, inteiro_64 estado, inteiro_64 tempo_reviver, inteiro_64 quadro) devolve vazio:
     desenhar_casco_generico(jan, sx, sy + 3, 0x16A34A, 0xF7E3AE, estado, tempo_reviver, quadro)
 
 função desenhar_besouro(ponteiro jan, inteiro_64 sx, inteiro_64 sy, inteiro_64 vx, inteiro_64 dp) devolve vazio:

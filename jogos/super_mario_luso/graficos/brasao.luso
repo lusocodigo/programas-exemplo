@@ -2,10 +2,10 @@
 ; Módulo Gráfico: Brasão Oficial e Moedas — Super Mário Luso 2D (Nível 3)
 ; ============================================================================
 ; Símbolos oficiais da LusoCódigo desenhados com escudos suaves, degradês
-; metálicos, pistas de circuito e as 5 quinas em forma de microchip.
+; metálicos, pistas de circuito e as 5 quinas em forma de circuito integrado.
 
-função desenhar_quina_chip(ponteiro jan, inteiro_64 x, inteiro_64 y) devolve vazio:
-    ; Quina em forma de microchip (10x10 px) com pinos dourados e 5 besantes.
+função desenhar_quina_circuito(ponteiro jan, inteiro_64 x, inteiro_64 y) devolve vazio:
+    ; Quina em forma de circuito integrado (10x10 px) com pinos dourados e 5 besantes.
     sistema_desenhar_retângulo(jan, x + 2, y, 6, 10, 0xD4AF37)
     sistema_desenhar_retângulo(jan, x, y + 2, 10, 6, 0xD4AF37)
     sistema_desenhar_retângulo(jan, x + 1, y + 1, 8, 8, 0x111827)
@@ -19,7 +19,7 @@ função desenhar_quina_chip(ponteiro jan, inteiro_64 x, inteiro_64 y) devolve v
     sistema_desenhar_retângulo(jan, x + 4, y + 4, 1, 1, 0xFFFFFF)
 
 função desenhar_brasao_lusocodigo_grande(ponteiro jan, inteiro_64 x, inteiro_64 y) devolve vazio:
-    ; Brasão oficial LusoCódigo (64x70 px) com escudo curvo suave, PCB verde e 5 quinas.
+    ; Brasão oficial LusoCódigo (64x70 px) com escudo curvo suave, placa de circuito impresso verde e 5 quinas.
     inteiro_64 cx = x + 32
     desenhar_escudo_suave(jan, cx, y, 32, 34, 36, 0x5C3D06, 0x3E2804)
     desenhar_escudo_suave(jan, cx, y + 2, 30, 33, 33, 0xFDE68A, 0xCA8A04)
@@ -51,11 +51,11 @@ função desenhar_brasao_lusocodigo_grande(ponteiro jan, inteiro_64 x, inteiro_6
     desenhar_escudo_suave(jan, cx, y + 14, 17, 19, 17, 0xFDE047, 0xB45309)
     desenhar_escudo_suave(jan, cx, y + 16, 15, 17, 15, 0x1E293B, 0x0F172A)
 
-    desenhar_quina_chip(jan, x + 27, y + 17)
-    desenhar_quina_chip(jan, x + 18, y + 26)
-    desenhar_quina_chip(jan, x + 27, y + 26)
-    desenhar_quina_chip(jan, x + 36, y + 26)
-    desenhar_quina_chip(jan, x + 27, y + 36)
+    desenhar_quina_circuito(jan, x + 27, y + 17)
+    desenhar_quina_circuito(jan, x + 18, y + 26)
+    desenhar_quina_circuito(jan, x + 27, y + 26)
+    desenhar_quina_circuito(jan, x + 36, y + 26)
+    desenhar_quina_circuito(jan, x + 27, y + 36)
 
 função desenhar_brasao_lusocodigo(ponteiro jan, inteiro_64 x, inteiro_64 y) devolve vazio:
     ; Versão compacta (28x32 px) fiel ao brasão oficial com as 5 quinas.
@@ -79,7 +79,7 @@ função desenhar_brasao_lusocodigo(ponteiro jan, inteiro_64 x, inteiro_64 y) de
     sistema_desenhar_retângulo(jan, x + 13, y + 16, 2, 2, 0xFDE047)
 
 função desenhar_brasao_mini(ponteiro jan, inteiro_64 cx, inteiro_64 cy) devolve vazio:
-    ; Micro-brasão suave (16x18 px) para o HUD e detalhes arquitetónicos.
+    ; Micro-brasão suave (16x18 px) para o painel de estado e detalhes arquitetónicos.
     desenhar_escudo_suave(jan, cx, cy - 9, 8, 9, 9, 0xFDE68A, 0xB45309)
     desenhar_escudo_suave(jan, cx, cy - 7, 6, 7, 7, 0x0D9488, 0x064E3B)
     desenhar_escudo_suave(jan, cx, cy - 5, 4, 4, 5, 0x1E293B, 0x0F172A)

@@ -1,5 +1,5 @@
 ; ============================================================================
-; Nível 10 — Estrada Estelar (Tema 10: Galáxia / Star Road)
+; Nível 10 — Estrada Estelar (Tema 10: Galáxia e Estrada Estelar)
 ; ============================================================================
 
 função construir_nivel_10 devolve DefinicaoNivel:
@@ -36,7 +36,7 @@ função construir_nivel_10 devolve DefinicaoNivel:
     preencher_faixa(mapa, largura, 7, 63, 67, 2)
     mapa[indice_mapa(largura, 65, 7)] = 3
 
-    ; Secção 3: ponte central com estrela, bloco multi-moeda e bloco 1-UP oculto.
+    ; Secção 3: ponte central com estrela, bloco multi-moeda e bloco Vida Extra oculto.
     colocar_arco_moedas(mapa, largura, 70, 6)
     preencher_faixa(mapa, largura, 7, 78, 85, 2)
     mapa[indice_mapa(largura, 81, 7)] = 12

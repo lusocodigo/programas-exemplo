@@ -1,11 +1,11 @@
 ; ============================================================================
 ; Registo Central de Níveis — Super Mário Luso 2D (LusoCódigo Nível 3)
 ; ============================================================================
-; Para adicionar um novo nível criado pela comunidade (ex.: nivel_08.luso):
-;   1. Cria o ficheiro `niveis/nivel_08.luso` com `função construir_nivel_08`
-;   2. Adiciona `importar "nivel_08.luso"` abaixo
+; Para adicionar um novo nível criado pela comunidade (ex.: nivel_12.luso):
+;   1. Cria o ficheiro `niveis/nivel_12.luso` com `função construir_nivel_12`
+;   2. Adiciona `importar "nivel_12.luso"` abaixo
 ;   3. Incrementa o valor devolvido em `total_niveis()`
-;   4. Adiciona o ramo `se num igual 8: devolver construir_nivel_08()` em `carregar_nivel()`
+;   4. Adiciona o ramo `se_não_se num igual 12: devolver construir_nivel_12()` em `carregar_nivel()`
 ; ============================================================================
 importar "comum_niveis.luso"
 importar "nivel_01.luso"

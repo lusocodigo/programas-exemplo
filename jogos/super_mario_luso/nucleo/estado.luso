@@ -1,6 +1,8 @@
 ; ============================================================================
 ; Núcleo: Estruturas de Estado e Inicialização — Super Mário Luso 2D
 ; ============================================================================
+; Todas as posições e dimensões do motor usam unidades lógicas de 16x16 por
+; bloco (desenhadas na escala 3x para 960x576 px).
 
 estrutura Jogador:
     inteiro_64 x
@@ -9,6 +11,7 @@ estrutura Jogador:
     inteiro_64 vy
     inteiro_64 dir
     booleano grande
+    ; poder: 0 = pequeno/normal, 1 = grande (cogumelo), 2 = flor de fogo.
     inteiro_64 poder
     inteiro_64 tempo_estrela
     booleano fogo_anterior
@@ -34,6 +37,7 @@ estrutura Jogador:
 
 estrutura Cogumelo:
     booleano ativo
+    ; tipo: 0 = cogumelo de crescimento, 1 = flor de fogo, 2 = estrela, 3 = cogumelo vida extra.
     inteiro_64 tipo
     inteiro_64 x
     inteiro_64 y
@@ -225,6 +229,7 @@ função iniciar_nivel(Jogo j, inteiro_64 num_nivel, booleano manter_poder) devo
     guardar_progresso_local(j)
 
 função guardar_progresso_local(Jogo j) devolve vazio:
+    ; Chaves persistentes 1..5: nível desbloqueado, nível selecionado, vidas, moedas e pontos.
     sistema_guardar_valor(1, j.nivel_desbloqueado)
     sistema_guardar_valor(2, j.nivel_selecionado)
     sistema_guardar_valor(3, j.jogador.vidas)

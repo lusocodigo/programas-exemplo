@@ -382,33 +382,33 @@ função criar_melodia_estrelas devolve lista:
     ; Tema 10 — Estrada Estelar (260 tempos com arpejos celestes).
     lista mel = []
     lista e_intro = [587, 0, 659, 0, 1175, 0, 0, 0, 0, 0, 1109, 1047, 988, 0, 0, 0, 0, 0, 0, 0]
-    lista e_sky1 = [392, 0, 0, 0, 784, 0, 0, 0, 0, 0, 0, 0, 392, 0, 0, 0, 415, 0, 0, 0, 831, 0, 0, 0, 0, 0, 0, 0, 932, 0, 0, 0]
-    lista e_sky2 = [784, 0, 0, 0, 392, 0, 0, 0, 0, 0, 0, 0, 784, 0, 0, 0, 698, 0, 0, 0, 415, 0, 0, 0, 0, 0, 0, 0, 466, 0, 440, 415]
-    lista e_star = [1568, 0, 0, 988, 0, 0, 1245, 0, 0, 988, 0, 0, 1568, 0, 0, 988, 0, 0, 1245, 0, 0, 1397, 0, 0, 1661, 0, 0, 1047, 0, 0, 1319, 0, 0, 1047, 0, 0, 1661, 0, 0, 1047, 0, 0, 1319, 0, 0, 1480, 0, 0]
+    lista e_ceu1 = [392, 0, 0, 0, 784, 0, 0, 0, 0, 0, 0, 0, 392, 0, 0, 0, 415, 0, 0, 0, 831, 0, 0, 0, 0, 0, 0, 0, 932, 0, 0, 0]
+    lista e_ceu2 = [784, 0, 0, 0, 392, 0, 0, 0, 0, 0, 0, 0, 784, 0, 0, 0, 698, 0, 0, 0, 415, 0, 0, 0, 0, 0, 0, 0, 466, 0, 440, 415]
+    lista e_estrela = [1568, 0, 0, 988, 0, 0, 1245, 0, 0, 988, 0, 0, 1568, 0, 0, 988, 0, 0, 1245, 0, 0, 1397, 0, 0, 1661, 0, 0, 1047, 0, 0, 1319, 0, 0, 1047, 0, 0, 1661, 0, 0, 1047, 0, 0, 1319, 0, 0, 1480, 0, 0]
     anexar_trecho(mel, e_intro)
-    anexar_trecho(mel, e_sky1)
-    anexar_trecho(mel, e_sky2)
-    anexar_trecho(mel, e_sky1)
-    anexar_trecho(mel, e_sky2)
-    anexar_trecho(mel, e_star)
-    anexar_trecho(mel, e_sky1)
-    anexar_trecho(mel, e_sky2)
+    anexar_trecho(mel, e_ceu1)
+    anexar_trecho(mel, e_ceu2)
+    anexar_trecho(mel, e_ceu1)
+    anexar_trecho(mel, e_ceu2)
+    anexar_trecho(mel, e_estrela)
+    anexar_trecho(mel, e_ceu1)
+    anexar_trecho(mel, e_ceu2)
     devolver mel
 
 função criar_baixo_estrelas devolve lista:
     lista bx = []
     lista be_intro = [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0]
-    lista be_sky1 = [131, 0, 196, 0, 196, 0, 262, 0, 262, 0, 330, 0, 330, 0, 196, 0, 139, 0, 208, 0, 208, 0, 277, 0, 277, 0, 349, 0, 349, 0, 208, 0]
-    lista be_sky2 = [131, 0, 196, 0, 196, 0, 262, 0, 262, 0, 330, 0, 330, 0, 196, 0, 139, 0, 208, 0, 208, 0, 277, 0, 277, 0, 349, 0, 349, 0, 208, 0]
-    lista be_star = [196, 0, 0, 247, 0, 0, 311, 0, 0, 247, 0, 0, 196, 0, 0, 247, 0, 0, 311, 0, 0, 349, 0, 0, 208, 0, 0, 262, 0, 0, 330, 0, 0, 262, 0, 0, 208, 0, 0, 262, 0, 0, 330, 0, 0, 247, 0, 0]
+    lista be_ceu1 = [131, 0, 196, 0, 196, 0, 262, 0, 262, 0, 330, 0, 330, 0, 196, 0, 139, 0, 208, 0, 208, 0, 277, 0, 277, 0, 349, 0, 349, 0, 208, 0]
+    lista be_ceu2 = [131, 0, 196, 0, 196, 0, 262, 0, 262, 0, 330, 0, 330, 0, 196, 0, 139, 0, 208, 0, 208, 0, 277, 0, 277, 0, 349, 0, 349, 0, 208, 0]
+    lista be_estrela = [196, 0, 0, 247, 0, 0, 311, 0, 0, 247, 0, 0, 196, 0, 0, 247, 0, 0, 311, 0, 0, 349, 0, 0, 208, 0, 0, 262, 0, 0, 330, 0, 0, 262, 0, 0, 208, 0, 0, 262, 0, 0, 330, 0, 0, 247, 0, 0]
     anexar_trecho(bx, be_intro)
-    anexar_trecho(bx, be_sky1)
-    anexar_trecho(bx, be_sky2)
-    anexar_trecho(bx, be_sky1)
-    anexar_trecho(bx, be_sky2)
-    anexar_trecho(bx, be_star)
-    anexar_trecho(bx, be_sky1)
-    anexar_trecho(bx, be_sky2)
+    anexar_trecho(bx, be_ceu1)
+    anexar_trecho(bx, be_ceu2)
+    anexar_trecho(bx, be_ceu1)
+    anexar_trecho(bx, be_ceu2)
+    anexar_trecho(bx, be_estrela)
+    anexar_trecho(bx, be_ceu1)
+    anexar_trecho(bx, be_ceu2)
     devolver bx
 
 função criar_melodia_selva devolve lista:
@@ -539,7 +539,7 @@ função criar_baixo_tema(inteiro_64 tema) devolve lista:
         devolver criar_baixo_selva()
     devolver criar_baixo_completo()
 
-função indice_loop_tema(inteiro_64 tema) devolve inteiro_64:
+função indice_repeticao_tema(inteiro_64 tema) devolve inteiro_64:
     se tema igual 2:
         devolver 16
     se_não_se tema igual 6:

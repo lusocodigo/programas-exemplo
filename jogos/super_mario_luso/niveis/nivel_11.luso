@@ -42,7 +42,7 @@ função construir_nivel_11 devolve DefinicaoNivel:
     mapa[indice_mapa(largura, 89, 4)] = 5
     mapa[indice_mapa(largura, 93, 7)] = 13
 
-    ; Secção 4: vale dos troncos com bloco 1-UP oculto e cano alto.
+    ; Secção 4: vale dos troncos com bloco Vida Extra oculto e cano alto.
     colocar_arco_moedas(mapa, largura, 98, 6)
     colocar_cano(mapa, largura, 105, 3)
     preencher_faixa(mapa, largura, 7, 112, 117, 2)

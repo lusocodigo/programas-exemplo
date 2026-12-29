@@ -13,6 +13,7 @@ função desenhar_nuvem(ponteiro jan, inteiro_64 x, inteiro_64 y, inteiro_64 cor
     desenhar_elipse(jan, x + 62, y + 33, 56, 10, cor)
 
 função desenhar_fundo(ponteiro jan, Jogo j) devolve vazio:
+    ; Desenha o céu em degradê e camadas com paralaxe na escala 3x (960x576 px).
     inteiro_64 c1 = 0x2F66DC
     inteiro_64 c2 = 0x427DF0
     inteiro_64 c3 = 0x5A96FC
@@ -233,9 +234,9 @@ função desenhar_fundo(ponteiro jan, Jogo j) devolve vazio:
             se j.tema igual 10:
                 cor_nuv = 0xC4B5FD
                 cor_nuv_s = 0x6D28D9
-            se_não_se j.tema igual 11:
-                cor_nuv = 0xA7F3D0
-                cor_nuv_s = 0x047857
+        se_não_se j.tema igual 11:
+            cor_nuv = 0xA7F3D0
+            cor_nuv_s = 0x047857
         inteiro_64 desloc_nuv = (cam3 / 5) resto 450
         inteiro_64 inuv = -1
         enquanto inuv menor_que 4:
@@ -292,6 +293,7 @@ função desenhar_fundo(ponteiro jan, Jogo j) devolve vazio:
             iarb = iarb + 1
 
 função desenhar_bloco(ponteiro jan, Jogo j, inteiro_64 bx, inteiro_64 by, inteiro_64 cod) devolve vazio:
+    ; Converte coordenadas lógicas (16x16) para ecrã na escala 3x (blocos 48x48 px).
     inteiro_64 sx = bx * 48 - j.camara_x * 3
     inteiro_64 sy = by * 48
     se j.batida_vida maior_que 0 e bx igual j.batida_bloco_x e by igual j.batida_bloco_y:
@@ -724,19 +726,19 @@ função desenhar_inimigos(ponteiro jan, Jogo j) devolve vazio:
             dp = -3
 
         se ini.esmagado maior_que 0:
-            desenhar_goomba_esmagado(jan, sx, sy)
+            desenhar_patrulheiro_esmagado(jan, sx, sy)
         se_não_se ini.tipo igual 3 e ini.estado_casco maior_que 0:
             desenhar_casco_besouro(jan, sx, sy, ini.estado_casco, ini.tempo_reviver, j.quadro)
         se_não_se ini.tipo igual 3:
             desenhar_besouro(jan, sx, sy, ini.vx, dp)
         se_não_se ini.tipo igual 1 e ini.estado_casco maior_que 0:
-            desenhar_casco_koopa(jan, sx, sy, ini.estado_casco, ini.tempo_reviver, j.quadro)
+            desenhar_casco_tartaruga(jan, sx, sy, ini.estado_casco, ini.tempo_reviver, j.quadro)
         se_não_se ini.tipo igual 2:
-            desenhar_paratroopa(jan, sx, sy, ini.vx, dp, j.quadro)
+            desenhar_tartaruga_alada(jan, sx, sy, ini.vx, dp, j.quadro)
         se_não_se ini.tipo igual 1:
-            desenhar_koopa(jan, sx, sy, ini.vx, dp)
+            desenhar_tartaruga(jan, sx, sy, ini.vx, dp)
         se_não:
-            desenhar_goomba_tema(jan, sx, sy, dp, j.tema)
+            desenhar_patrulheiro_tema(jan, sx, sy, dp, j.tema)
 
 função desenhar_jogador(ponteiro jan, Jogo j) devolve vazio:
     se j.jogador.invencivel maior_que 0 e ((j.jogador.invencivel / 3) resto 2) igual 1:

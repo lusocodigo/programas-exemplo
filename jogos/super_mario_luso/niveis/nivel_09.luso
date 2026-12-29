@@ -1,5 +1,5 @@
 ; ============================================================================
-; Nível 9 — Armada Aérea Final (Tema 9: Armada, inspirado no Mundo 8 Airship de SMB3)
+; Nível 9 — Armada Aérea Final (Tema 9: Armada Aérea)
 ; ============================================================================
 
 função construir_nivel_09 devolve DefinicaoNivel:

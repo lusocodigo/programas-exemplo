@@ -1,5 +1,5 @@
 ; ============================================================================
-; Nível 8 — Deserto das Pirâmides (Tema 8: Deserto, inspirado no Mundo 2 de SMB3)
+; Nível 8 — Deserto das Pirâmides (Tema 8: Deserto)
 ; ============================================================================
 
 função construir_nivel_08 devolve DefinicaoNivel:

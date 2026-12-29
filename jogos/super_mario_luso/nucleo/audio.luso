@@ -2,7 +2,8 @@
 ; Núcleo: Motor de Áudio em 2 Canais — Super Mário Luso 2D
 ; ============================================================================
 
-função duracao_nota_musical(lista notas, inteiro_64 idx, inteiro_64 passo_ritmo, inteiro_64 tag_timbre) devolve inteiro_64:
+; Durações >= 110 ms identificam notas musicais e o último dígito (dur % 10) seleciona o timbre.
+função duracao_nota_musical(lista notas, inteiro_64 idx, inteiro_64 passo_ritmo, inteiro_64 codigo_timbre) devolve inteiro_64:
     inteiro_64 n = comprimento(notas)
     inteiro_64 dur_base = 110
     se passo_ritmo maior_ou_igual 5:
@@ -22,7 +23,7 @@ função duracao_nota_musical(lista notas, inteiro_64 idx, inteiro_64 passo_ritm
                 dur_base = 150
             se_não:
                 dur_base = 140
-    devolver dur_base + tag_timbre
+    devolver dur_base + codigo_timbre
 
 função atualizar_audio(Jogo j) devolve vazio:
     ; Canal 1: efeitos sonoros de ação (< 110 ms), em paralelo com a música.
@@ -33,12 +34,12 @@ função atualizar_audio(Jogo j) devolve vazio:
         se (j.quadro resto cad) igual 0:
             inteiro_64 total_ef = comprimento(j.efeito_notas)
             se j.efeito_passo menor_ou_igual total_ef:
-                inteiro_64 freq_sfx = j.efeito_notas[j.efeito_passo - 1]
-                se freq_sfx maior_que 0:
-                    inteiro_64 dur_sfx = 80
+                inteiro_64 freq_efeito = j.efeito_notas[j.efeito_passo - 1]
+                se freq_efeito maior_que 0:
+                    inteiro_64 dur_efeito = 80
                     se cad igual 1:
-                        dur_sfx = 55
-                    sistema_tocar_som(freq_sfx, dur_sfx)
+                        dur_efeito = 55
+                    sistema_tocar_som(freq_efeito, dur_efeito)
                 j.efeito_passo = j.efeito_passo + 1
                 se j.efeito_passo maior_que total_ef:
                     j.efeito_passo = 0
@@ -110,22 +111,22 @@ função atualizar_audio(Jogo j) devolve vazio:
             j.indice_nota = 0
         inteiro_64 freq = j.melodia[j.indice_nota]
         inteiro_64 freq_bx = j.baixo[j.indice_nota]
-        inteiro_64 tag_timbre = j.tema
-        se tag_timbre igual 8:
-            tag_timbre = 1
-        se_não_se tag_timbre igual 10:
-            tag_timbre = 6
-        se_não_se tag_timbre igual 11:
-            tag_timbre = 2
-        se_não_se tag_timbre menor_que 1 ou tag_timbre maior_que 9:
-            tag_timbre = 1
+        inteiro_64 codigo_timbre = j.tema
+        se codigo_timbre igual 8:
+            codigo_timbre = 1
+        se_não_se codigo_timbre igual 10:
+            codigo_timbre = 6
+        se_não_se codigo_timbre igual 11:
+            codigo_timbre = 2
+        se_não_se codigo_timbre menor_que 1 ou codigo_timbre maior_que 9:
+            codigo_timbre = 1
         se freq maior_que 0:
-            inteiro_64 dur_mel = duracao_nota_musical(j.melodia, j.indice_nota, passo_ritmo, tag_timbre)
+            inteiro_64 dur_mel = duracao_nota_musical(j.melodia, j.indice_nota, passo_ritmo, codigo_timbre)
             sistema_tocar_som(freq, dur_mel)
         se freq_bx maior_que 0:
-            inteiro_64 dur_bx = duracao_nota_musical(j.baixo, j.indice_nota, passo_ritmo, tag_timbre)
+            inteiro_64 dur_bx = duracao_nota_musical(j.baixo, j.indice_nota, passo_ritmo, codigo_timbre)
             sistema_tocar_som(freq_bx, dur_bx)
         j.indice_nota = j.indice_nota + 1
         se j.indice_nota maior_ou_igual n_notas:
             ; Ciclo contínuo: regressa ao ponto de repetição do tema ativo.
-            j.indice_nota = indice_loop_tema(j.tema)
+            j.indice_nota = indice_repeticao_tema(j.tema)
