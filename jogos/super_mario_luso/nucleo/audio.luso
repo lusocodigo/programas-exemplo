@@ -2,6 +2,28 @@
 ; Núcleo: Motor de Áudio em 2 Canais — Super Mário Luso 2D
 ; ============================================================================
 
+função duracao_nota_musical(lista notas, inteiro_64 idx, inteiro_64 passo_ritmo, inteiro_64 tag_timbre) devolve inteiro_64:
+    inteiro_64 n = comprimento(notas)
+    inteiro_64 dur_base = 110
+    se passo_ritmo maior_ou_igual 5:
+        dur_base = 130
+    se idx + 1 menor_que n e notas[idx + 1] igual 0:
+        se idx + 2 menor_que n e notas[idx + 2] igual 0:
+            se passo_ritmo maior_ou_igual 5:
+                dur_base = 180
+            se_não_se passo_ritmo igual 4:
+                dur_base = 170
+            se_não:
+                dur_base = 160
+        se_não:
+            se passo_ritmo maior_ou_igual 5:
+                dur_base = 160
+            se_não_se passo_ritmo igual 4:
+                dur_base = 150
+            se_não:
+                dur_base = 140
+    devolver dur_base + tag_timbre
+
 função atualizar_audio(Jogo j) devolve vazio:
     ; Canal 1: efeitos sonoros de ação (< 110 ms), em paralelo com a música.
     se j.efeito_passo maior_que 0:
@@ -23,7 +45,7 @@ função atualizar_audio(Jogo j) devolve vazio:
             se_não:
                 j.efeito_passo = 0
 
-    ; Canal 2: fanfarra da bandeira, melodia de Game Over ou música de fundo.
+    ; Canal 2: fanfarra da bandeira, melodia de derrota, estrela ou música de fundo.
     se não j.musica_ativa:
         devolver
     se j.pausa_musica maior_que 0:
@@ -32,15 +54,25 @@ função atualizar_audio(Jogo j) devolve vazio:
     se j.ecra igual 1 e j.jogador.vitoria:
         se (j.quadro resto 3) igual 0 e j.indice_fanfarra menor_que comprimento(j.fanfarra_vitoria):
             inteiro_64 fn = j.fanfarra_vitoria[j.indice_fanfarra]
+            inteiro_64 fbn = j.baixo_fanfarra[j.indice_fanfarra]
             se fn maior_que 0:
-                sistema_tocar_som(fn, 125)
+                inteiro_64 dur_fn = duracao_nota_musical(j.fanfarra_vitoria, j.indice_fanfarra, 3, 1)
+                sistema_tocar_som(fn, dur_fn)
+            se fbn maior_que 0:
+                inteiro_64 dur_fbn = duracao_nota_musical(j.baixo_fanfarra, j.indice_fanfarra, 3, 1)
+                sistema_tocar_som(fbn, dur_fbn)
             j.indice_fanfarra = j.indice_fanfarra + 1
         devolver
     se j.ecra igual 1 e j.jogador.fim_jogo:
-        se (j.quadro resto 5) igual 0 e j.indice_fanfarra menor_que comprimento(j.melodia_derrota):
+        se (j.quadro resto 4) igual 0 e j.indice_fanfarra menor_que comprimento(j.melodia_derrota):
             inteiro_64 fd = j.melodia_derrota[j.indice_fanfarra]
+            inteiro_64 fbd = j.baixo_derrota[j.indice_fanfarra]
             se fd maior_que 0:
-                sistema_tocar_som(fd, 130)
+                inteiro_64 dur_fd = duracao_nota_musical(j.melodia_derrota, j.indice_fanfarra, 4, 1)
+                sistema_tocar_som(fd, dur_fd)
+            se fbd maior_que 0:
+                inteiro_64 dur_fbd = duracao_nota_musical(j.baixo_derrota, j.indice_fanfarra, 4, 1)
+                sistema_tocar_som(fbd, dur_fbd)
             j.indice_fanfarra = j.indice_fanfarra + 1
         devolver
     se j.ecra igual 1 e j.jogador.tempo_estrela maior_que 0:
@@ -49,48 +81,51 @@ função atualizar_audio(Jogo j) devolve vazio:
             inteiro_64 fe = j.melodia_estrela[j.indice_estrela]
             inteiro_64 fbe = j.baixo_estrela[j.indice_estrela]
             se fe maior_que 0:
-                sistema_tocar_som(fe, 110)
+                inteiro_64 dur_fe = duracao_nota_musical(j.melodia_estrela, j.indice_estrela, 3, 1)
+                sistema_tocar_som(fe, dur_fe)
             se fbe maior_que 0:
-                sistema_tocar_som(fbe, 120)
+                inteiro_64 dur_fbe = duracao_nota_musical(j.baixo_estrela, j.indice_estrela, 3, 1)
+                sistema_tocar_som(fbe, dur_fbe)
             j.indice_estrela = j.indice_estrela + 1
             se j.indice_estrela maior_ou_igual n_est:
                 j.indice_estrela = 0
         devolver
+
     inteiro_64 passo_ritmo = 5
     se j.ecra igual 1:
-        se j.tema igual 5:
+        se j.tema igual 2:
+            passo_ritmo = 6
+        se_não_se j.tema igual 1 ou j.tema igual 7:
+            passo_ritmo = 5
+        se_não_se j.tema igual 3 ou j.tema igual 5 ou j.tema igual 8:
             passo_ritmo = 3
-        se_não_se j.tema igual 2 ou j.tema igual 3 ou j.tema igual 6 ou j.tema igual 7 ou j.tema igual 8 ou j.tema igual 9 ou j.tema igual 10 ou j.tema igual 11:
+        se_não:
             passo_ritmo = 4
         se j.tempo_restante menor_ou_igual 100 e passo_ritmo maior_que 2:
             passo_ritmo = passo_ritmo - 1
+
     se (j.quadro resto passo_ritmo) igual 0:
         inteiro_64 n_notas = comprimento(j.melodia)
+        se j.indice_nota maior_ou_igual n_notas:
+            j.indice_nota = 0
         inteiro_64 freq = j.melodia[j.indice_nota]
         inteiro_64 freq_bx = j.baixo[j.indice_nota]
-        inteiro_64 dur_base = 140
-        se passo_ritmo menor_ou_igual 3:
-            dur_base = 110
-        se_não_se passo_ritmo igual 4:
-            dur_base = 120
         inteiro_64 tag_timbre = j.tema
-        se tag_timbre igual 10:
+        se tag_timbre igual 8:
+            tag_timbre = 1
+        se_não_se tag_timbre igual 10:
             tag_timbre = 6
         se_não_se tag_timbre igual 11:
             tag_timbre = 2
         se_não_se tag_timbre menor_que 1 ou tag_timbre maior_que 9:
             tag_timbre = 1
-        inteiro_64 dur_mel = dur_base + tag_timbre
-        inteiro_64 dur_bx = dur_base + 10 + tag_timbre
         se freq maior_que 0:
+            inteiro_64 dur_mel = duracao_nota_musical(j.melodia, j.indice_nota, passo_ritmo, tag_timbre)
             sistema_tocar_som(freq, dur_mel)
         se freq_bx maior_que 0:
+            inteiro_64 dur_bx = duracao_nota_musical(j.baixo, j.indice_nota, passo_ritmo, tag_timbre)
             sistema_tocar_som(freq_bx, dur_bx)
         j.indice_nota = j.indice_nota + 1
         se j.indice_nota maior_ou_igual n_notas:
-            ; Loop contínuo: Tema 1 regressa após a introdução (índice 16); restantes temas ao índice 0.
-            se j.tema igual 1:
-                j.indice_nota = 16
-            se_não:
-                j.indice_nota = 0
-
+            ; Ciclo contínuo: regressa ao ponto de repetição do tema ativo.
+            j.indice_nota = indice_loop_tema(j.tema)

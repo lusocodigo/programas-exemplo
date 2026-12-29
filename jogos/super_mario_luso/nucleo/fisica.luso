@@ -114,6 +114,15 @@ função verificar_coletaveis_e_meta(Jogo j) devolve vazio:
                 j.jogador.dir = 1
                 j.tempo_vitoria = 0
                 j.indice_fanfarra = 0
+                se j.nivel_atual igual j.total_niveis_disp:
+                    j.fanfarra_vitoria = criar_melodia_final()
+                    j.baixo_fanfarra = criar_baixo_final()
+                se_não_se j.tema_principal igual 5 ou j.tema_principal igual 7 ou j.tema_principal igual 9:
+                    j.fanfarra_vitoria = criar_fanfarra_castelo()
+                    j.baixo_fanfarra = criar_baixo_fanfarra_castelo()
+                se_não:
+                    j.fanfarra_vitoria = criar_fanfarra_vitoria()
+                    j.baixo_fanfarra = criar_baixo_fanfarra_vitoria()
                 j.jogador.pontos = j.jogador.pontos + 1000 + j.jogador.vidas * 500 + j.jogador.moedas * 50 + j.tempo_restante * 5
                 se j.nivel_atual maior_ou_igual j.nivel_desbloqueado e j.nivel_desbloqueado menor_ou_igual j.total_niveis_disp:
                     j.nivel_desbloqueado = j.nivel_atual + 1
@@ -244,9 +253,9 @@ função aplicar_dano(Jogo j, booleano queda_abismo) devolve vazio:
     se j.jogador.vidas maior_que 0:
         iniciar_nivel(j, j.nivel_atual, falso)
         j.jogador.invencivel = 45
-        tocar_efeito_lista(j, [494, 698, 0, 698, 698, 659, 587, 523, 330, 0, 330, 262], 3, 38)
+        tocar_efeito_lista(j, [494, 698, 0, 698, 698, 659, 0, 587, 523, 0, 330, 0, 330, 262], 3, 44)
     se_não:
-        tocar_efeito_lista(j, [494, 698, 0, 698, 698, 659, 587, 523, 330, 0, 330, 262], 3, 38)
+        tocar_efeito_lista(j, [494, 698, 0, 698, 698, 659, 0, 587, 523, 0, 330, 0, 330, 262], 3, 44)
         j.jogador.fim_jogo = verdadeiro
         j.indice_fanfarra = 0
         j.tempo_vitoria = 0
@@ -293,7 +302,13 @@ função lancar_bola_fogo(Jogo j) devolve vazio:
 
 função sair_sala_bonus(Jogo j) devolve vazio:
     j.em_bonus = falso
-    j.tema = j.tema_principal
+    se j.tema diferente j.tema_principal:
+        j.tema = j.tema_principal
+        j.melodia = criar_melodia_tema(j.tema)
+        j.baixo = criar_baixo_tema(j.tema)
+        j.indice_nota = 0
+    se_não:
+        j.tema = j.tema_principal
     inteiro_64 rx = j.retorno_x * 16 + 2
     inteiro_64 h_jog = altura_jogador(j.jogador)
     inteiro_64 ry = 6 * 16
@@ -335,6 +350,10 @@ função entrar_tunel_se_cano(Jogo j, inteiro_64 h) devolve booleano:
             j.tema = j.nivel_atual
         se_não:
             j.tema = 3
+        se j.tema diferente j.tema_principal:
+            j.melodia = criar_melodia_tema(j.tema)
+            j.baixo = criar_baixo_tema(j.tema)
+            j.indice_nota = 0
         j.jogador.x = (j.bonus_x + 2) * 16
         j.jogador.y = 3 * 16
         j.camara_x = j.bonus_x * 16

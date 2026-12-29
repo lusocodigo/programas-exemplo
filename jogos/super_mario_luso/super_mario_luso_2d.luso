@@ -35,6 +35,11 @@ função principal devolve inteiro_64:
         se esc_nova:
             se jogo.ecra igual 1:
                 jogo.ecra = 0
+                se jogo.tema diferente 1:
+                    jogo.tema = 1
+                    jogo.melodia = criar_melodia_tema(1)
+                    jogo.baixo = criar_baixo_tema(1)
+                    jogo.indice_nota = 0
             se_não:
                 sistema_tocar_som(0, 0)
                 quebrar
@@ -84,11 +89,19 @@ função principal devolve inteiro_64:
 
             se jogo.jogador.vitoria ou jogo.jogador.fim_jogo:
                 jogo.tempo_vitoria = jogo.tempo_vitoria + 1
-                se jogo.tempo_vitoria maior_que 110 ou (confirmar e jogo.tempo_vitoria maior_que 30):
+                inteiro_64 limite_espera = 135
+                se jogo.jogador.vitoria e jogo.nivel_atual igual jogo.total_niveis_disp:
+                    limite_espera = 165
+                se jogo.tempo_vitoria maior_que limite_espera ou (confirmar e jogo.tempo_vitoria maior_que 30):
                     se jogo.jogador.fim_jogo:
                         reiniciar_jogo_completo(jogo)
                     se_não:
                         jogo.ecra = 0
+                        se jogo.tema diferente 1:
+                            jogo.tema = 1
+                            jogo.melodia = criar_melodia_tema(1)
+                            jogo.baixo = criar_baixo_tema(1)
+                            jogo.indice_nota = 0
             se_não:
                 booleano correr = sistema_tecla_premida(49) ou sistema_tecla_premida(188)
                 booleano disparar = sistema_tecla_premida(50) ou sistema_tecla_premida(190)
@@ -100,7 +113,7 @@ função principal devolve inteiro_64:
                 se (jogo.quadro resto 30) igual 29 e jogo.tempo_restante maior_que 0:
                     jogo.tempo_restante = jogo.tempo_restante - 1
                     se jogo.tempo_restante igual 100:
-                        tocar_efeito_lista(jogo, [392, 415, 440, 466, 494, 523, 554, 587, 622, 659, 698, 740, 784], 1, 16)
+                        tocar_efeito_lista(jogo, [330, 587, 0, 587, 587, 0, 349, 622, 0, 622, 622, 0, 370, 659, 0, 659, 659, 0, 698, 0, 698, 698], 3, 68)
                     se jogo.tempo_restante igual 0:
                         jogo.jogador.vidas = 1
                         aplicar_dano(jogo, verdadeiro)
