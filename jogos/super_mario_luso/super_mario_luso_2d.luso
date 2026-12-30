@@ -130,4 +130,5 @@ função principal devolve inteiro_64:
         ; Compasso fixo de ~30 quadros por segundo (33 ms por iteração).
         sistema_esperar_milissegundos(33)
 
+    guardar_progresso_local(jogo)
     devolver 0
